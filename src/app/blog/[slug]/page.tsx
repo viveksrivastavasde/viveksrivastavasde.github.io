@@ -38,6 +38,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   };
   return (
     <>
+      <div className="reading-progress" aria-hidden="true" />
       <Nav />
       <main id="main" className="mx-auto max-w-2xl px-4 pb-24 pt-32 sm:px-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
