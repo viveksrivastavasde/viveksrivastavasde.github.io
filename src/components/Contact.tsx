@@ -14,6 +14,7 @@ const reasons = ["Full-time role", "Contract / freelance", "Consulting", "Just s
 export function Contact() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [reason, setReason] = useState(reasons[0]);
+  const [copied, setCopied] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -84,6 +85,20 @@ export function Contact() {
               </span>
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(person.email).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              });
+              track("email_copy");
+            }}
+            className="w-full rounded-xl border border-dashed border-line px-4 py-2.5 text-xs text-muted transition-colors hover:border-ember/50 hover:text-fg"
+            aria-live="polite"
+          >
+            {copied ? "✓ Email copied to clipboard" : "Copy email address"}
+          </button>
           <div className="card p-5 text-sm text-muted">
             <p className="text-fg">Recruiter quick facts</p>
             <ul className="mt-3 space-y-1.5">
