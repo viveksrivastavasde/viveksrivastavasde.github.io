@@ -19,7 +19,14 @@ export function Footer() {
           <a href={`mailto:${person.email}`} aria-label="Email" className="hover:text-fg"><Mail /></a>
         </nav>
       </div>
-      <p className="pb-8 text-center font-mono text-[11px] text-faint">© {new Date().getFullYear()} · Press ⌘K anywhere</p>
+      <p className="pb-8 text-center font-mono text-[11px] text-faint">
+        © {new Date().getFullYear()} · Last updated{" "}
+        {/* Rendered at build time, so it reflects the latest deploy. */}
+        <time dateTime={new Date().toISOString().slice(0, 10)}>
+          {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+        </time>{" "}
+        · Press ⌘K anywhere
+      </p>
     </footer>
   );
 }
