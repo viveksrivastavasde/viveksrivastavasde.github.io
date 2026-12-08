@@ -74,7 +74,7 @@ export function Contact() {
               key={c.label}
               href={c.href}
               target={c.href.startsWith("http") ? "_blank" : undefined}
-              rel="noopener noreferrer"
+              rel={c.href.startsWith("http") ? "me noopener noreferrer" : undefined}
               className="card card-hover flex items-center gap-4 p-5"
             >
               <span className="grid h-10 w-10 place-items-center rounded-xl border border-line text-muted">{c.icon}</span>

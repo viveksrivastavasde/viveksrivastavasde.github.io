@@ -14,8 +14,8 @@ export function Footer() {
           <Link href="/resume" className="hover:text-fg">Resume</Link>
           <Link href="/blog" className="hover:text-fg">Writing</Link>
           <a href="/rss.xml" className="hover:text-fg">RSS</a>
-          <a href={person.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-fg"><GitHubIcon /></a>
-          <a href={person.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-fg"><LinkedInIcon /></a>
+          <a href={person.socials.github} target="_blank" rel="me noopener noreferrer" aria-label="GitHub" className="hover:text-fg"><GitHubIcon /></a>
+          <a href={person.socials.linkedin} target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn" className="hover:text-fg"><LinkedInIcon /></a>
           <a href={`mailto:${person.email}`} aria-label="Email" className="hover:text-fg"><Mail /></a>
         </nav>
       </div>
