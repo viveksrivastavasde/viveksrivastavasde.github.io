@@ -11,6 +11,7 @@ const links = [
   { href: "/#ai", label: "AI" },
   { href: "/#github", label: "GitHub" },
   { href: "/blog", label: "Writing" },
+  { href: "/resume", label: "Resume" },
   { href: "/#contact", label: "Contact" },
 ];
 
