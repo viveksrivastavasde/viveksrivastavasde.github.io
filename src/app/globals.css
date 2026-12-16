@@ -149,6 +149,12 @@ html {
 .prose-blog pre { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto; margin: 1.5rem 0; }
 .prose-blog pre code { background: none; padding: 0; }
 .prose-blog blockquote { border-left: 2px solid var(--color-ember); padding-left: 1rem; color: var(--color-muted); }
+.prose-blog a:hover { text-decoration-thickness: 2px; color: #ff9a6e; }
+.prose-blog img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--color-line); margin: 1.5rem 0; }
+.prose-blog hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.5rem 0; }
+.prose-blog table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; display: block; overflow-x: auto; }
+.prose-blog th, .prose-blog td { border-bottom: 1px solid var(--color-line); padding: 0.5rem 0.75rem; text-align: left; }
+.prose-blog th { color: #fff; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
