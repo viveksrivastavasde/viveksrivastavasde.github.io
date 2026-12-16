@@ -53,6 +53,12 @@ body {
   overflow-x: hidden;
 }
 
+/* Even line lengths in headings and no lonely last words in body copy. */
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+}
+
 ::selection {
   background: var(--color-ember);
   color: #0b0b0b;
