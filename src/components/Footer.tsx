@@ -25,7 +25,9 @@ export function Footer() {
         <time dateTime={new Date().toISOString().slice(0, 10)}>
           {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
         </time>{" "}
-        · Press ⌘K anywhere
+        · Press <kbd className="rounded border border-line px-1">⌘K</kbd> /{" "}
+        <kbd className="rounded border border-line px-1">Ctrl K</kbd> anywhere ·{" "}
+        <a href="#top" className="hover:text-fg">Back to top ↑</a>
       </p>
     </footer>
   );
