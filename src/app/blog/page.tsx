@@ -24,7 +24,10 @@ export default function BlogIndex() {
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group block py-6">
                 <p className="font-mono text-xs text-faint">
-                  {new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · {p.readingMinutes} min read
+                  <time dateTime={p.date}>
+                    {new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                  </time>{" "}
+                  · {p.readingMinutes} min read
                   {p.draft ? " · draft" : ""}
                 </p>
                 <h2 className="mt-2 text-xl font-medium group-hover:text-ember">{p.title}</h2>

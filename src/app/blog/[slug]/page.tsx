@@ -44,13 +44,20 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
         <Link href="/blog" className="text-sm text-muted hover:text-fg">← All writing</Link>
         <p className="mt-8 font-mono text-xs text-faint">
-          {new Date(post.meta.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · {post.meta.readingMinutes} min read
+          <time dateTime={post.meta.date}>
+            {new Date(post.meta.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+          </time>{" "}
+          · {post.meta.readingMinutes} min read
         </p>
         <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">{post.meta.title}</h1>
         <div className="mt-4 flex flex-wrap gap-2">
           {post.meta.tags.map((t) => <span key={t} className="chip">{t}</span>)}
         </div>
         <article className="prose-blog mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="mt-16 flex items-center justify-between border-t border-line pt-6 text-sm text-muted">
+          <Link href="/blog" className="hover:text-fg">← All writing</Link>
+          <a href="#top" className="hover:text-fg">Back to top ↑</a>
+        </div>
       </main>
       <Footer />
     </>
