@@ -65,6 +65,11 @@ export function CommandPalette() {
     }
   }, [open]);
 
+  // Keep the highlighted option visible when arrowing through a long list.
+  useEffect(() => {
+    if (open) document.getElementById(`cmd-opt-${i}`)?.scrollIntoView({ block: "nearest" });
+  }, [i, open]);
+
   const choose = (it?: Item) => {
     if (!it) return;
     setOpen(false);
@@ -83,6 +88,7 @@ export function CommandPalette() {
         >
           <motion.div
             role="dialog"
+            aria-modal="true"
             aria-label="Command palette"
             initial={{ scale: 0.97, y: -8 }}
             animate={{ scale: 1, y: 0 }}
@@ -106,10 +112,14 @@ export function CommandPalette() {
               placeholder="Type a command or search…"
               className="w-full border-b border-line bg-transparent px-5 py-4 text-sm outline-none placeholder:text-faint"
               aria-label="Search commands"
+              role="combobox"
+              aria-expanded="true"
+              aria-controls="cmd-list"
+              aria-activedescendant={filtered[i] ? `cmd-opt-${i}` : undefined}
             />
-            <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
+            <ul id="cmd-list" className="max-h-80 overflow-y-auto p-2" role="listbox" aria-label="Commands">
               {filtered.map((it, idx) => (
-                <li key={it.label} role="option" aria-selected={idx === i}>
+                <li key={it.label} id={`cmd-opt-${idx}`} role="option" aria-selected={idx === i}>
                   <button
                     onMouseEnter={() => setI(idx)}
                     onClick={() => choose(it)}
