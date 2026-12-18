@@ -24,6 +24,13 @@ export function Nav() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  // Let keyboard users dismiss the mobile menu with Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header
@@ -68,7 +75,8 @@ export function Nav() {
             className="grid h-9 w-9 place-items-center rounded-lg border border-line md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            aria-label="Toggle menu"
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
           >
             <span className="flex flex-col gap-1">
               <span className={`h-px w-4 bg-fg transition ${open ? "translate-y-[2.5px] rotate-45" : ""}`} />
@@ -78,7 +86,7 @@ export function Nav() {
         </div>
       </nav>
       {open && (
-        <ul className="border-t border-line bg-bg/95 px-4 py-3 backdrop-blur-xl md:hidden">
+        <ul id="mobile-menu" className="border-t border-line bg-bg/95 px-4 py-3 backdrop-blur-xl md:hidden">
           {links.map((l) => (
             <li key={l.href}>
               <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-3 text-muted hover:text-fg">
