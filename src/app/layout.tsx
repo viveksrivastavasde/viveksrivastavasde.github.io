@@ -39,6 +39,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#08080a",
+  // Tell the browser up front so native UI (scrollbars, form controls) renders dark before CSS loads.
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
