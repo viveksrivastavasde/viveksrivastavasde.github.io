@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { openChat } from "./ui";
 import { Sparkle } from "./Icons";
@@ -32,6 +33,30 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Track which home-page section sits mid-viewport so its nav link can light up.
+  const pathname = usePathname();
+  const [section, setSection] = useState<string | null>(null);
+  useEffect(() => {
+    if (pathname !== "/") return setSection(null);
+    const ids = links.filter((l) => l.href.startsWith("/#")).map((l) => l.href.slice(2));
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setSection(e.target.id);
+          else setSection((s) => (s === e.target.id ? null : s));
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+  const current = (href: string) =>
+    href.startsWith("/#")
+      ? section === href.slice(2) ? ("location" as const) : undefined
+      : pathname.startsWith(href) ? ("page" as const) : undefined;
+
   return (
     <header
       className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -49,7 +74,11 @@ export function Nav() {
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg">
+              <Link
+                href={l.href}
+                aria-current={current(l.href)}
+                className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current]:text-fg"
+              >
                 {l.label}
               </Link>
             </li>
