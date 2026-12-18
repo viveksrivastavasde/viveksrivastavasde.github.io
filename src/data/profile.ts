@@ -70,7 +70,7 @@ export const about = {
     "I started as an intern at XenonStack in 2021, rebuilding React components across five large projects. The lesson that stuck: users feel milliseconds, and teams feel architecture.",
     "At BridgeNext I led a six-person team across fintech, logistics, insurance and retail clients — migrating a 40,000-line Polymer codebase to React, designing Node.js and FastAPI services, and shipping some of our earliest LLM features in 2023.",
     "At Concentrix Catalyst I owned full-stack and GenAI delivery for a telecom identity platform serving more than a million users: a production RAG system, LangGraph-orchestrated automation, and a monolith-to-microservices migration that cut latency by 40%.",
-    "Today, at Enterprise Minds AI, I build enterprise GenAI applications end to end — retrieval, agents, APIs, evaluation and the UI people actually touch.",
+    "Today, at Enterprise Minds AI, I lead a team of 6–10 engineers building an AI-assisted HR and payroll data-migration platform — Gemini code generation with hybrid RAG, guardrails, evaluation and the full-stack product around it.",
   ],
   mission:
     "Make AI genuinely useful inside real businesses: grounded in their data, secure by default, measurable, and fast enough that nobody notices the model.",
@@ -111,18 +111,24 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: "Enterprise Minds AI",
+    client: "Global HCM software company",
     role: "AI Engineer / GenAI Full-Stack Engineer",
     period: "Jul 2026 — Present",
     start: "2026-07",
     location: "India",
     summary:
-      "Building enterprise Generative AI applications for business automation and knowledge intelligence.",
+      "Own architecture and delivery of an AI-assisted HR and payroll data-migration platform, leading 6–10 engineers and working with the client's implementation consultants and product owners.",
     highlights: [
-      "Building enterprise GenAI applications with Python, FastAPI, React, LLM APIs, RAG pipelines, vector search and agent workflows.",
-      "Designing backend services and secure API integrations for document ingestion, retrieval, authentication and workflow orchestration.",
-      "Driving production readiness: prompt design, retrieval-quality improvements, observability, security controls and cost-aware LLM usage.",
+      "Designed a microservices platform (React/TypeScript frontend, FastAPI backend with 140+ REST APIs, two independently deployed AI services) that turns payroll exports from multiple vendors into four ready-to-load employee, deduction, direct-deposit and earnings files.",
+      "Built the Python transformation engine: date and ID normalisation, de-duplication and merges on employee/company keys, with complex columns routed to calculated-field rules across six rule types.",
+      "Designed a Google Gemini code-generation pipeline that makes one LLM call per business rule instead of per employee row; approved functions are reused via exact-match lookup at zero LLM cost.",
+      "New fields use hybrid RAG over a PostgreSQL catalog (cosine similarity plus operation and column overlap) with an LLM reranker, caching and timeout fallback; embeddings run locally on CPU with FastEmbed, bge-small and ONNX for offline, zero-cost retrieval.",
+      "Secured generated code with five checks — test quality, schema groundedness, complexity limits, AST security rules and sandboxed execution of model-generated unit tests — with automatic retries that feed exact errors back to the model.",
+      "Added input guardrails that mask PII (SSN, bank details, date of birth, contact details) and block prompt injection before data reaches the LLM; set up golden-dataset evaluation with Hit@3, groundedness, execution accuracy, DeepEval and Langfuse tracing.",
+      "Drove reliability and cost control for long-running jobs: de-duplication of paid AI runs, sample-before-full extraction, caching and per-field failure isolation; orchestrated stages end to end with n8n and Python validation scripts.",
+      "Validated output cell-by-cell against a reference workbook with a JSON validation report; reviewed 50+ pull requests across 1,650+ automated tests, deployed in the client environment on Google Cloud Storage and led technical handover.",
     ],
-    stack: ["Python", "FastAPI", "React", "LLM APIs", "RAG", "Vector Search", "AI Agents"],
+    stack: ["Python", "FastAPI", "React", "TypeScript", "Google Gemini", "Hybrid RAG", "PostgreSQL", "FastEmbed / ONNX", "n8n", "DeepEval", "Langfuse", "Google Cloud Storage"],
   },
   {
     company: "Concentrix Catalyst",
