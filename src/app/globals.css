@@ -81,7 +81,11 @@ html {
 :focus-visible {
   outline: 2px solid var(--color-ember);
   outline-offset: 3px;
-  border-radius: 6px;
+}
+/* Soften the ring on plain text links. Kept in the base layer so pills, circles
+   and cards hold on to their own radius while focused. */
+@layer base {
+  :focus-visible { border-radius: 6px; }
 }
 
 /* Subtle engineering-paper grid that fades out toward the edges */
