@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/profile";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { Section } from "./Section";
@@ -117,6 +117,29 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
     };
   }, [project, onClose]);
 
+  // Move focus into the dialog, keep Tab cycling inside it, and hand focus back to the card on close.
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = panel.current;
+    if (!project || !el) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const focusable = () => Array.from(el.querySelectorAll<HTMLElement>("a[href], button"));
+    focusable()[0]?.focus({ preventScroll: true });
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      const edge = e.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement !== edge && el.contains(document.activeElement)) return;
+      e.preventDefault();
+      (e.shiftKey ? items[items.length - 1] : items[0])?.focus();
+    };
+    document.addEventListener("keydown", onTab);
+    return () => {
+      document.removeEventListener("keydown", onTab);
+      opener?.focus({ preventScroll: true });
+    };
+  }, [project]);
+
   return (
     <AnimatePresence>
       {project && (
@@ -128,6 +151,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
           onClick={onClose}
         >
           <motion.div
+            ref={panel}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-title"
