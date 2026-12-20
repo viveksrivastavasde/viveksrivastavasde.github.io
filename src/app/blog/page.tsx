@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { getPosts } from "@/lib/blog";
-import { socialMeta } from "@/lib/seo";
+import { rssAlternate, socialMeta } from "@/lib/seo";
 
 const description = "Notes on production AI, RAG, LLM agents, system design and full-stack engineering by Vivek Kumar Srivastava.";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Writing",
   description,
   ...socialMeta({ title: "Writing", description, path: "/blog" }),
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog", types: rssAlternate },
 };
 
 export default function BlogIndex() {

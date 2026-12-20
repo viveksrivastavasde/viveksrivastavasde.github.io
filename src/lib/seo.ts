@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "@/data/profile";
 
+/** Feed autodiscovery. `alternates` is also replaced per route, so blog pages must restate it. */
+export const rssAlternate = { "application/rss+xml": "/rss.xml" };
+
 /**
  * Open Graph + Twitter tags for a sub-page. Next.js replaces (not merges) these
  * objects per route, so each page must restate its title, URL and image or link
