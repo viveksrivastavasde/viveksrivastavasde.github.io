@@ -34,12 +34,11 @@ export function Projects() {
         title="Problems worth solving, with receipts."
         lede="Each project opens into problem, solution, architecture, challenges and impact. Client work is described without confidential detail."
       />
-      <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
         {filters.map((f) => (
           <button
             key={f.key}
-            role="tab"
-            aria-selected={filter === f.key}
+            aria-pressed={filter === f.key}
             onClick={() => setFilter(f.key)}
             className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
               filter === f.key ? "bg-fg text-bg" : "border border-line text-muted hover:text-fg"
