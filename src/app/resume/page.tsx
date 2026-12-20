@@ -31,6 +31,7 @@ export default function ResumePage() {
         </div>
       </div>
 
+      <main id="main">
       <article className="mx-auto max-w-[820px] bg-white px-8 py-10 font-sans text-[13px] leading-[1.5] shadow-sm sm:px-12 print:max-w-none print:p-0 print:shadow-none">
         <header className="border-b border-neutral-200 pb-4">
           <h1 className="text-[26px] font-bold tracking-tight">{person.name}</h1>
@@ -97,6 +98,7 @@ export default function ResumePage() {
           </ul>
         </Section>
       </article>
+      </main>
     </div>
   );
 }
