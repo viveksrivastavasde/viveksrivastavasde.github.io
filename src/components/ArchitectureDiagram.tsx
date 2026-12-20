@@ -71,10 +71,11 @@ export function ArchitectureDiagram({ nodes, accent = "#ff7a45" }: { nodes: stri
               width={w}
               height={38}
               rx={10}
-              fill={on ? "rgba(255,122,69,0.14)" : "#121216"}
+              fill={on ? accent : "#121216"}
+              fillOpacity={on ? 0.14 : 1}
               stroke={on ? accent : "rgba(255,255,255,0.14)"}
             />
-            <text x={p.x - w / 2 + 10} y={p.y - 24} fontSize="9" fill="#5e606b" fontFamily="var(--font-mono)">
+            <text x={p.x - w / 2 + 10} y={p.y - 24} fontSize="9" fill="var(--color-faint)" fontFamily="var(--font-mono)">
               {String(i + 1).padStart(2, "0")}
             </text>
             <text
