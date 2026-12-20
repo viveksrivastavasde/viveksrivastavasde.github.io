@@ -59,12 +59,12 @@ export function Hero() {
           <div style={{ animationDelay: "0.3s" }} className="enter-fade mt-8"
           >
             <p className="eyebrow mb-3">Hiring for</p>
-            <div role="tablist" aria-label="Choose the role you are hiring for" className="flex flex-wrap gap-2">
+            <div role="group" aria-label="Choose the role you are hiring for" className="flex flex-wrap gap-2">
               {lenses.map((l) => (
                 <button
                   key={l.key}
-                  role="tab"
-                  aria-selected={lens === l.key}
+                  type="button"
+                  aria-pressed={lens === l.key}
                   onClick={() => {
                     setLens(l.key);
                     track("lens_change", { lens: l.key });
@@ -80,7 +80,7 @@ export function Hero() {
                 </button>
               ))}
             </div>
-            <div className="mt-4 min-h-[3rem] max-w-xl">
+            <div className="mt-4 min-h-[3rem] max-w-xl" aria-live="polite">
               <AnimatePresence mode="wait">
                 <motion.p
                   key={active.key}
