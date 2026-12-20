@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { person, site } from "@/data/profile";
 import { getPost, getPosts } from "@/lib/blog";
+import { socialMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }));
@@ -14,11 +15,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
+  const social = socialMeta({ title: post.meta.title, description: post.meta.description, path: `/blog/${slug}` });
   return {
     title: post.meta.title,
     description: post.meta.description,
     alternates: { canonical: `/blog/${slug}` },
-    openGraph: { type: "article", title: post.meta.title, description: post.meta.description, publishedTime: post.meta.date, authors: [person.name] },
+    ...social,
+    openGraph: { ...social.openGraph, type: "article", publishedTime: post.meta.date, authors: [person.name] },
   };
 }
 

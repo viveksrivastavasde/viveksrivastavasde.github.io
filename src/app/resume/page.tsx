@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { awards, certifications, education, experience, person, projects, site, skillGroups } from "@/data/profile";
+import { socialMeta } from "@/lib/seo";
 import { PrintButton } from "./PrintButton";
+
+const description = `ATS-friendly resume of ${person.name}, AI Engineer and Full-Stack Engineer.`;
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: `ATS-friendly resume of ${person.name}, AI Engineer and Full-Stack Engineer.`,
+  description,
+  ...socialMeta({ title: "Resume", description, path: "/resume" }),
   alternates: { canonical: "/resume" },
 };
 

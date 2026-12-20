@@ -3,10 +3,14 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { getPosts } from "@/lib/blog";
+import { socialMeta } from "@/lib/seo";
+
+const description = "Notes on production AI, RAG, LLM agents, system design and full-stack engineering by Vivek Kumar Srivastava.";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes on production AI, RAG, LLM agents, system design and full-stack engineering by Vivek Kumar Srivastava.",
+  description,
+  ...socialMeta({ title: "Writing", description, path: "/blog" }),
   alternates: { canonical: "/blog" },
 };
 
