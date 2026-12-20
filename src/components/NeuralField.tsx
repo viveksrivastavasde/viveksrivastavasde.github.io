@@ -104,13 +104,18 @@ export function NeuralField({ className = "" }: { className?: string }) {
     };
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
     const idleId = ric ? ric(start, { timeout: 2500 }) : window.setTimeout(start, 1200);
-    window.addEventListener("resize", resize);
+    // Resizing clears the canvas; with reduced motion no loop is running to repaint it.
+    const onResize = () => {
+      resize();
+      if (reduce) draw();
+    };
+    window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       if (!ric) clearTimeout(idleId);
       io.disconnect();
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);
     };
   }, []);
