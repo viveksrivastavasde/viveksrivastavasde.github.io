@@ -41,11 +41,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   };
   return (
     <>
-      <div className="reading-progress" aria-hidden="true" />
+      <div className="reading-progress no-print" aria-hidden="true" />
       <Nav />
       <main id="main" className="mx-auto max-w-2xl px-4 pb-24 pt-32 sm:px-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-        <Link href="/blog" className="text-sm text-muted hover:text-fg">← All writing</Link>
+        <Link href="/blog" className="no-print text-sm text-muted hover:text-fg">← All writing</Link>
         <p className="mt-8 font-mono text-xs text-faint">
           <time dateTime={post.meta.date}>
             {new Date(post.meta.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
@@ -57,7 +57,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           {post.meta.tags.map((t) => <span key={t} className="chip">{t}</span>)}
         </div>
         <article className="prose-blog mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
-        <div className="mt-16 flex items-center justify-between border-t border-line pt-6 text-sm text-muted">
+        <div className="no-print mt-16 flex items-center justify-between border-t border-line pt-6 text-sm text-muted">
           <Link href="/blog" className="hover:text-fg">← All writing</Link>
           <a href="#top" className="hover:text-fg">Back to top ↑</a>
         </div>

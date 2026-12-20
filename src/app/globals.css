@@ -180,6 +180,20 @@ html {
   @page { size: A4; margin: 14mm; }
   .no-print { display: none !important; }
   body { background: #fff !important; color: #111 !important; }
+  /* Flip the dark-theme greys so blog posts stay readable on white paper. */
+  :root {
+    --color-fg: #111;
+    --color-muted: #444;
+    --color-faint: #555;
+    --color-line: rgb(0 0 0 / 0.15);
+    --color-surface: #f6f6f7;
+  }
+  .prose-blog { color: #222; }
+  .prose-blog :is(h2, h3, strong, th) { color: #111; }
+  .prose-blog :is(h2, h3) { break-after: avoid; }
+  .prose-blog code { background: rgb(0 0 0 / 0.05); }
+  .prose-blog pre { white-space: pre-wrap; break-inside: avoid; }
+  .prose-blog pre code { background: none; }
 }
 
 /* ── Zero-JS motion ──────────────────────────────────────────────────────
