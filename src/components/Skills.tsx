@@ -13,6 +13,21 @@ export function Skills() {
   const ordered = [...skillGroups].sort((a, b) => Number(b.key === lens) - Number(a.key === lens));
   const [active, setActive] = useState<string | null>(null);
   const group = skillGroups.find((g) => g.name === active) ?? ordered[0];
+
+  // Standard tab behaviour: one Tab stop, arrows/Home/End move between groups.
+  const onTabKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const i = ordered.indexOf(group);
+    const last = ordered.length - 1;
+    let next: number;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = i === last ? 0 : i + 1;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = i === 0 ? last : i - 1;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = last;
+    else return;
+    e.preventDefault();
+    setActive(ordered[next].name);
+    document.getElementById(`skill-tab-${ordered[next].key}`)?.focus();
+  };
   const lensLabel = lenses.find((l) => l.key === lens)?.label;
 
   return (
@@ -29,14 +44,17 @@ export function Skills() {
         }
       />
       <Reveal className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <div role="tablist" aria-label="Skill groups" className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+        <div role="tablist" aria-label="Skill groups" onKeyDown={onTabKey} className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
           {ordered.map((g) => {
             const on = g.name === group.name;
             return (
               <button
                 key={g.name}
+                id={`skill-tab-${g.key}`}
                 role="tab"
                 aria-selected={on}
+                aria-controls="skill-panel"
+                tabIndex={on ? 0 : -1}
                 onClick={() => setActive(g.name)}
                 className={`flex shrink-0 items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
                   on ? "border-ember/50 bg-ember-soft text-fg" : "border-line text-muted hover:text-fg"
@@ -48,7 +66,7 @@ export function Skills() {
             );
           })}
         </div>
-        <div className="card p-6 sm:p-8" role="tabpanel">
+        <div id="skill-panel" className="card p-6 sm:p-8" role="tabpanel" aria-labelledby={`skill-tab-${group.key}`} tabIndex={0}>
           <ul className="space-y-5">
             {group.skills.map((s, i) => (
               <li key={`${group.name}-${s.name}`}>
