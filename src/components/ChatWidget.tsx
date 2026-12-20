@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Close, Send, Sparkle } from "./Icons";
 import { track } from "./PostHog";
@@ -120,7 +120,7 @@ export function ChatWidget() {
   }, [open]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {!open && (
           <motion.button
@@ -224,7 +224,7 @@ export function ChatWidget() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 }
 
