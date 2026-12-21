@@ -78,6 +78,13 @@ export async function GitHubSection() {
           <div className="overflow-x-auto pb-1" dir="rtl">
             <Heatmap days={gh.contributions.days} total={gh.contributions.total} />
           </div>
+          <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-faint" aria-hidden="true">
+            <span className="mr-0.5">Less</span>
+            {levelFill.map((fill) => (
+              <span key={fill} className="h-[11px] w-[11px] rounded-[2px]" style={{ background: fill }} />
+            ))}
+            <span className="ml-0.5">More</span>
+          </div>
         </Reveal>
       )}
 
