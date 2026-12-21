@@ -35,7 +35,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     headline: post.meta.title,
     description: post.meta.description,
     datePublished: post.meta.date,
-    author: { "@type": "Person", name: person.name, url: site.url },
+    url: `${site.url}/blog/${slug}`,
+    image: `${site.url}/og.png`,
+    inLanguage: "en",
+    // Same @id as the site-wide Person node in JsonLd.tsx, so search engines link the two.
+    author: { "@type": "Person", "@id": `${site.url}/#person`, name: person.name, url: site.url },
     mainEntityOfPage: `${site.url}/blog/${slug}`,
     keywords: post.meta.tags.join(", "),
   };
