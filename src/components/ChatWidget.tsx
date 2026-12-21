@@ -36,6 +36,9 @@ export function ChatWidget() {
   const [busy, setBusy] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const msgsRef = useRef<Msg[]>([]);
   msgsRef.current = msgs;
 
@@ -99,10 +102,10 @@ export function ChatWidget() {
 
   useEffect(() => {
     const onOpen = (e: Event) => {
+      openerRef.current = document.activeElement as HTMLElement | null;
       setOpen(true);
       const q = (e as CustomEvent<{ question?: string }>).detail?.question;
       if (q) setTimeout(() => ask(q), 150);
-      else setTimeout(() => inputRef.current?.focus(), 200);
     };
     window.addEventListener("open-chat", onOpen);
     return () => window.removeEventListener("open-chat", onOpen);
@@ -111,6 +114,24 @@ export function ChatWidget() {
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
   }, [msgs]);
+
+  // Move focus into the panel when it opens and hand it back when it closes, so
+  // keyboard users don't get dropped at the top of the page. The launcher is
+  // unmounted while the panel is open, so it is looked up again on close.
+  useEffect(() => {
+    if (!open) return;
+    // On touch screens focus the panel itself: the on-screen keyboard would hide the starter questions.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    (touch ? panelRef : inputRef).current?.focus({ preventScroll: true });
+    return () => {
+      const opener = openerRef.current;
+      openerRef.current = null;
+      setTimeout(() => {
+        const target = opener?.isConnected && opener !== document.body ? opener : launcherRef.current;
+        target?.focus({ preventScroll: true });
+      }, 0);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -124,6 +145,7 @@ export function ChatWidget() {
       <AnimatePresence>
         {!open && (
           <motion.button
+            ref={launcherRef}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
@@ -141,13 +163,15 @@ export function ChatWidget() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             role="dialog"
             aria-label="AI recruiter assistant"
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="no-print fixed inset-x-3 bottom-3 z-[70] flex h-[min(640px,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line-strong bg-surface/95 shadow-2xl shadow-black/70 backdrop-blur-2xl sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[420px]"
+            className="no-print outline-none fixed inset-x-3 bottom-3 z-[70] flex h-[min(640px,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line-strong bg-surface/95 shadow-2xl shadow-black/70 backdrop-blur-2xl sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[420px]"
           >
             <header className="flex items-center justify-between border-b border-line px-4 py-3">
               <div className="flex items-center gap-3">
