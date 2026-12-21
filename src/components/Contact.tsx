@@ -127,20 +127,20 @@ export function Contact() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="sr-only">Name</span>
+                <span className="mb-1.5 block text-xs text-muted">Name</span>
                 <input name="name" required maxLength={100} placeholder="Your name" className={field} autoComplete="name" />
               </label>
               <label className="block">
-                <span className="sr-only">Email</span>
+                <span className="mb-1.5 block text-xs text-muted">Email</span>
                 <input name="email" type="email" required maxLength={200} placeholder="you@company.com" className={field} autoComplete="email" />
               </label>
             </div>
             <label className="block">
-              <span className="sr-only">Company</span>
-              <input name="company" maxLength={120} placeholder="Company & role (optional)" className={field} autoComplete="organization" />
+              <span className="mb-1.5 block text-xs text-muted">Company &amp; role <span className="text-faint">(optional)</span></span>
+              <input name="company" maxLength={120} placeholder="Acme — Senior AI Engineer" className={field} autoComplete="organization" />
             </label>
             <label className="block">
-              <span className="sr-only">Message</span>
+              <span className="mb-1.5 block text-xs text-muted">Message</span>
               <textarea name="message" required minLength={10} maxLength={4000} rows={5} placeholder="What are you building, and how can I help?" className={`${field} resize-none`} />
             </label>
             {/* Honeypot: hidden from humans, bots fill it */}
