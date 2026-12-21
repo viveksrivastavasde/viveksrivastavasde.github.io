@@ -20,7 +20,23 @@ const HELP = `Available commands:
   contact       how to reach me
   ask <question>  ask the AI assistant
   open <github|linkedin|leetcode>
-  clear         clear the screen`;
+  clear         clear the screen
+
+Tip: Tab completes a command, ↑/↓ browse history.`;
+
+const COMPLETIONS = [
+  "help", "whoami", "experience", "projects", "skills ai", "skills backend", "skills frontend", "awards", "stack",
+  "resume", "contact", "ask ", "open github", "open linkedin", "open leetcode", "clear",
+];
+
+/** Longest unambiguous completion for what's typed, or null when there is nothing to add. */
+function complete(typed: string): string | null {
+  const matches = typed ? COMPLETIONS.filter((c) => c.startsWith(typed.toLowerCase())) : [];
+  if (!matches.length) return null;
+  let prefix = matches[0];
+  for (const m of matches) while (!m.startsWith(prefix)) prefix = prefix.slice(0, -1);
+  return prefix.length > typed.length ? prefix : null;
+}
 
 function run(raw: string): string | null {
   const [cmd, ...rest] = raw.trim().split(/\s+/);
@@ -149,6 +165,10 @@ export function TerminalSection() {
                     const n = h - 1;
                     setH(Math.max(n, -1));
                     setValue(n >= 0 ? history[n] : "");
+                  } else if (e.key === "Tab" && !e.shiftKey) {
+                    // Only intercept Tab when it completes something, so it still moves focus otherwise.
+                    const next = complete(value);
+                    if (next) { e.preventDefault(); setValue(next); }
                   }
                 }}
                 className="flex-1 bg-transparent text-fg caret-ember outline-none"
