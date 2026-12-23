@@ -64,7 +64,7 @@ export function Contact() {
     }
   }
 
-  const field = "w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-sm outline-none transition-colors placeholder:text-faint focus:border-ember/60";
+  const field = "w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-sm outline-none transition placeholder:text-faint hover:border-line-strong focus:border-ember/60 focus:ring-2 focus:ring-ember/25";
 
   return (
     <Section id="contact">
@@ -152,7 +152,7 @@ export function Contact() {
             </label>
             <label className="block">
               <span className="mb-1.5 block text-xs text-muted">Message</span>
-              <textarea name="message" required minLength={10} maxLength={4000} rows={5} placeholder="What are you building, and how can I help?" className={`${field} resize-none`} />
+              <textarea name="message" required minLength={10} maxLength={4000} rows={5} placeholder="What are you building, and how can I help?" className={`${field} min-h-32 resize-y`} />
             </label>
             {/* Honeypot: hidden from humans, bots fill it */}
             <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
