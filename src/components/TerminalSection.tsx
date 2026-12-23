@@ -104,6 +104,11 @@ export function TerminalSection() {
     body.current?.scrollTo({ top: body.current.scrollHeight });
   }, [lines]);
 
+  // Clicking anywhere focuses the prompt, unless the visitor is selecting output to copy.
+  const focusPrompt = () => {
+    if (window.getSelection()?.isCollapsed !== false) input.current?.focus();
+  };
+
   const submit = (cmd: string) => {
     track("terminal_command", { cmd: cmd.split(" ")[0] });
     if (cmd.trim() === "clear") {
@@ -130,7 +135,7 @@ export function TerminalSection() {
         lede="A tiny shell over my profile. Try whoami, projects, skills ai, or ask followed by any question."
       />
       <Reveal>
-        <div className="overflow-hidden rounded-2xl border border-line bg-[#0b0b0e] shadow-2xl shadow-black/50" onClick={() => input.current?.focus()}>
+        <div className="overflow-hidden rounded-2xl border border-line bg-[#0b0b0e] shadow-2xl shadow-black/50" onClick={focusPrompt}>
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
             <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
             <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
