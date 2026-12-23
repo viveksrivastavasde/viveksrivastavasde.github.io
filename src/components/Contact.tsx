@@ -16,6 +16,16 @@ export function Contact() {
   const [reason, setReason] = useState(reasons[0]);
   const [copied, setCopied] = useState(false);
 
+  // Standard radio behaviour: one Tab stop, arrow keys move the selection.
+  function onReasonKey(e: React.KeyboardEvent<HTMLDivElement>) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (reasons.indexOf(reason) + step + reasons.length) % reasons.length;
+    setReason(reasons[next]);
+    (e.currentTarget.children[next] as HTMLElement).focus();
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -111,13 +121,14 @@ export function Contact() {
 
         <Reveal delay={0.05}>
           <form onSubmit={onSubmit} className="card space-y-4 p-6 sm:p-8">
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Reason for reaching out">
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Reason for reaching out" onKeyDown={onReasonKey}>
               {reasons.map((r) => (
                 <button
                   type="button"
                   key={r}
                   role="radio"
                   aria-checked={reason === r}
+                  tabIndex={reason === r ? 0 : -1}
                   onClick={() => setReason(r)}
                   className={`rounded-full px-3 py-1.5 text-xs transition-colors ${reason === r ? "bg-fg text-bg" : "border border-line text-muted hover:text-fg"}`}
                 >
