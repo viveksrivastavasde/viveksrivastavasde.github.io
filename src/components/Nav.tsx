@@ -120,7 +120,12 @@ export function Nav() {
         <ul id="mobile-menu" className="border-t border-line bg-bg/95 px-4 py-3 backdrop-blur-xl md:hidden">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-3 text-muted hover:text-fg">
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={current(l.href)}
+                className="block rounded-lg px-2 py-3 text-muted transition-colors hover:text-fg aria-[current]:text-ember"
+              >
                 {l.label}
               </Link>
             </li>
