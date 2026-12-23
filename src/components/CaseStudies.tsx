@@ -16,13 +16,13 @@ export function CaseStudies() {
         {caseStudies.map((c, i) => (
           <Reveal key={c.slug} delay={i * 0.05}>
             <details className="card group overflow-hidden" open={i === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 p-6 sm:p-8 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-6 transition-colors hover:bg-white/[0.02] focus-visible:-outline-offset-2 sm:p-8 [&::-webkit-details-marker]:hidden">
                 <div>
                   <p className="font-mono text-xs text-faint">{c.context}</p>
                   <h3 className="mt-2 text-lg font-semibold tracking-tight sm:text-xl">{c.title}</h3>
                   <p className="mt-1 text-sm italic text-muted">“{c.question}”</p>
                 </div>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform group-open:rotate-45">+</span>
               </summary>
               <div className="grid gap-8 border-t border-line p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
                 <div>
