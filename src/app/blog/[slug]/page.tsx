@@ -29,6 +29,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) notFound();
+  // Posts are sorted newest first, so the next index is the older post.
+  const posts = getPosts();
+  const at = posts.findIndex((p) => p.slug === slug);
+  const newer = posts[at - 1];
+  const older = at >= 0 ? posts[at + 1] : undefined;
   const ld = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -61,7 +66,19 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           {post.meta.tags.map((t) => <span key={t} className="chip">{t}</span>)}
         </div>
         <article className="prose-blog mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
-        <div className="no-print mt-16 flex items-center justify-between border-t border-line pt-6 text-sm text-muted">
+        {(newer || older) && (
+          <nav aria-label="More posts" className="no-print mt-16 grid gap-4 sm:grid-cols-2">
+            {[{ label: "Newer post", p: newer }, { label: "Older post", p: older }].map(({ label, p }) =>
+              p ? (
+                <Link key={label} href={`/blog/${p.slug}`} className="card card-hover group p-5 only:sm:col-span-2">
+                  <span className="block font-mono text-xs text-faint">{label}</span>
+                  <span className="mt-2 block text-sm font-medium leading-snug transition-colors group-hover:text-ember">{p.title}</span>
+                </Link>
+              ) : null,
+            )}
+          </nav>
+        )}
+        <div className="no-print mt-10 flex items-center justify-between border-t border-line pt-6 text-sm text-muted">
           <Link href="/blog" className="hover:text-fg">← All writing</Link>
           <a href="#top" className="hover:text-fg">Back to top ↑</a>
         </div>
