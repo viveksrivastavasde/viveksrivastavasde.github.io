@@ -88,6 +88,11 @@ html {
   :focus-visible { border-radius: 6px; }
 }
 
+/* iOS Safari zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) {
+  input, textarea { font-size: 16px; }
+}
+
 /* Subtle engineering-paper grid that fades out toward the edges */
 .bg-grid {
   background-image:
