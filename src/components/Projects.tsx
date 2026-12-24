@@ -86,7 +86,7 @@ export function Projects() {
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
                 {p.impact.slice(0, 3).map((m) => (
                   <li key={m} className="font-mono text-xs text-fg/80">
-                    <span className="text-ember">▲</span> {m}
+                    <span aria-hidden="true" className="text-ember">▲</span> {m}
                   </li>
                 ))}
               </ul>
@@ -201,7 +201,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
                 <ul className="space-y-2">
                   {project.impact.map((m) => (
                     <li key={m} className="font-mono text-sm text-fg/90">
-                      <span className="text-ember">▲</span> {m}
+                      <span aria-hidden="true" className="text-ember">▲</span> {m}
                     </li>
                   ))}
                 </ul>

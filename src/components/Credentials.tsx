@@ -14,7 +14,7 @@ export function Credentials() {
               <li key={`${a.name}-${a.year}`} className="rounded-xl border border-line bg-bg/40 p-4">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="font-medium">
-                    <span className="text-ember">★</span> {a.name}
+                    <span aria-hidden="true" className="text-ember">★</span> {a.name}
                   </p>
                   <span className="font-mono text-xs text-faint">{a.year}</span>
                 </div>
@@ -34,7 +34,7 @@ export function Credentials() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {certifications.map((c) => (
             <li key={c.name} className="card card-hover p-5">
-              <div className="mb-4 grid h-9 w-9 place-items-center rounded-lg border border-line font-mono text-xs text-ember">✓</div>
+              <div aria-hidden="true" className="mb-4 grid h-9 w-9 place-items-center rounded-lg border border-line font-mono text-xs text-ember">✓</div>
               <p className="text-sm font-medium leading-snug">{c.name}</p>
               <p className="mt-1 text-xs text-muted">{c.issuer}{c.year ? ` · ${c.year}` : ""}</p>
             </li>

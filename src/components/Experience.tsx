@@ -45,7 +45,7 @@ export function Experience() {
                   {e.stack.map((s) => (
                     <span key={s} className="chip">{s}</span>
                   ))}
-                  {e.award ? <span className="chip border-ember/40 text-ember">★ {e.award}</span> : null}
+                  {e.award ? <span className="chip border-ember/40 text-ember"><span aria-hidden="true">★</span> {e.award}</span> : null}
                 </div>
               </article>
             </Reveal>
