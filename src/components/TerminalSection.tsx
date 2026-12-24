@@ -71,7 +71,7 @@ function run(raw: string): string | null {
     case "contact":
       return `email    ${person.email}\nlinkedin ${person.socials.linkedin}\ngithub   ${person.socials.github}`;
     case "open": {
-      const url = person.socials[arg as keyof typeof person.socials];
+      const url = person.socials[arg.toLowerCase() as keyof typeof person.socials];
       if (!url) return "Usage: open <github|linkedin|leetcode>";
       window.open(url, "_blank", "noopener");
       return `Opening ${url}`;
@@ -111,7 +111,7 @@ export function TerminalSection() {
 
   const submit = (cmd: string) => {
     track("terminal_command", { cmd: cmd.split(" ")[0] });
-    if (cmd.trim() === "clear") {
+    if (cmd.trim().toLowerCase() === "clear") {
       setLines([]);
     } else {
       const out = run(cmd);
@@ -179,6 +179,8 @@ export function TerminalSection() {
                 className="flex-1 bg-transparent text-fg caret-ember outline-none"
                 aria-label="Terminal input"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
               />
             </form>
