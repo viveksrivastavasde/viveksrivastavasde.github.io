@@ -10,12 +10,12 @@ export function BlogPreview() {
   return (
     <Section id="writing">
       <SectionHeader index="09" eyebrow="Writing" title="Notes from production." />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className={`grid gap-4 ${posts.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {posts.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.05}>
             <Link href={`/blog/${p.slug}`} className="card card-hover group flex h-full flex-col p-6">
               <p className="font-mono text-xs text-faint">
-                {new Date(p.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })} · {p.readingMinutes} min
+                <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</time> · {p.readingMinutes} min
               </p>
               <h3 className="mt-3 flex-1 font-medium leading-snug group-hover:text-ember">{p.title}</h3>
               <p className="mt-2 text-sm text-muted">{p.description}</p>
