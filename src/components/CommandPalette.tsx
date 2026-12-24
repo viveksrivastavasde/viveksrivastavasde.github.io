@@ -64,11 +64,16 @@ export function CommandPalette() {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      setQ("");
-      setI(0);
-      setTimeout(() => inputRef.current?.focus(), 30);
-    }
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    setQ("");
+    setI(0);
+    const t = setTimeout(() => inputRef.current?.focus(), 30);
+    // Hand focus back on close so keyboard users keep their place on the page.
+    return () => {
+      clearTimeout(t);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
   }, [open]);
 
   // Keep the highlighted option visible when arrowing through a long list.
