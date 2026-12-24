@@ -128,7 +128,7 @@ export function CommandPalette() {
               aria-controls="cmd-list"
               aria-activedescendant={filtered[i] ? `cmd-opt-${i}` : undefined}
             />
-            <ul id="cmd-list" className="max-h-80 overflow-y-auto p-2" role="listbox" aria-label="Commands">
+            <ul id="cmd-list" className="max-h-80 overflow-y-auto overscroll-contain p-2" role="listbox" aria-label="Commands">
               {filtered.map((it, idx) => (
                 <li key={it.label} id={`cmd-opt-${idx}`} role="option" aria-selected={idx === i}>
                   <button

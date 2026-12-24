@@ -160,7 +160,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
             exit={{ y: 40, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 sm:rounded-3xl sm:p-10"
+            className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-3xl border border-line bg-surface p-6 sm:rounded-3xl sm:p-10"
           >
             <div className="flex items-start justify-between gap-4">
               <div>

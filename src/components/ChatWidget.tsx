@@ -186,7 +186,7 @@ export function ChatWidget() {
               </button>
             </header>
 
-            <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto p-4" aria-live="polite">
+            <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4" aria-live="polite">
               {msgs.length === 0 && (
                 <div className="space-y-3">
                   <p className="text-sm leading-relaxed text-muted">
