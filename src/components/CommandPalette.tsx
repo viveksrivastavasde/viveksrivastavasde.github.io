@@ -6,7 +6,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { person } from "@/data/profile";
 import { openChat } from "./ui";
 
-type Item = { label: string; hint: string; run: () => void };
+/** `keywords` are extra search terms that are not shown, e.g. "projects" for "Selected work". */
+type Item = { label: string; hint: string; keywords?: string; run: () => void };
 
 /** ⌘K / Ctrl+K palette for jumping around the site and firing actions. */
 export function CommandPalette() {
@@ -20,26 +21,31 @@ export function CommandPalette() {
     const go = (hash: string) => () => router.push(`/${hash}`);
     const ext = (url: string) => () => window.open(url, "_blank", "noopener");
     return [
-      { label: "Ask the AI assistant", hint: "AI", run: () => openChat() },
-      { label: "Selected work", hint: "Section", run: go("#work") },
-      { label: "Experience timeline", hint: "Section", run: go("#experience") },
-      { label: "AI engineering", hint: "Section", run: go("#ai") },
-      { label: "Skill map", hint: "Section", run: go("#skills") },
-      { label: "Case studies & system design", hint: "Section", run: go("#case-studies") },
-      { label: "GitHub dashboard", hint: "Section", run: go("#github") },
-      { label: "Terminal", hint: "Section", run: go("#terminal") },
-      { label: "Contact", hint: "Section", run: go("#contact") },
-      { label: "Interactive resume", hint: "Page", run: () => router.push("/resume") },
-      { label: "Writing", hint: "Page", run: () => router.push("/blog") },
-      { label: "Download resume (PDF)", hint: "File", run: ext(person.resumePdf) },
+      { label: "Ask the AI assistant", keywords: "chat question bot", hint: "AI", run: () => openChat() },
+      { label: "Selected work", keywords: "projects portfolio", hint: "Section", run: go("#work") },
+      { label: "Experience timeline", keywords: "jobs career roles companies", hint: "Section", run: go("#experience") },
+      { label: "AI engineering", keywords: "rag llm agents", hint: "Section", run: go("#ai") },
+      { label: "Skill map", keywords: "skills tech stack", hint: "Section", run: go("#skills") },
+      { label: "Case studies & system design", keywords: "architecture trade-offs", hint: "Section", run: go("#case-studies") },
+      { label: "GitHub dashboard", keywords: "repositories open source contributions", hint: "Section", run: go("#github") },
+      { label: "Terminal", keywords: "shell command line", hint: "Section", run: go("#terminal") },
+      { label: "Contact", keywords: "email hire message", hint: "Section", run: go("#contact") },
+      { label: "Interactive resume", keywords: "cv", hint: "Page", run: () => router.push("/resume") },
+      { label: "Writing", keywords: "blog posts articles", hint: "Page", run: () => router.push("/blog") },
+      { label: "Download resume (PDF)", keywords: "cv", hint: "File", run: ext(person.resumePdf) },
       { label: "Copy email address", hint: "Action", run: () => navigator.clipboard?.writeText(person.email) },
       { label: "GitHub profile", hint: "Link", run: ext(person.socials.github) },
       { label: "LinkedIn profile", hint: "Link", run: ext(person.socials.linkedin) },
-      { label: "LeetCode profile", hint: "Link", run: ext(person.socials.leetcode) },
+      { label: "LeetCode profile", keywords: "dsa algorithms coding", hint: "Link", run: ext(person.socials.leetcode) },
     ];
   }, [router]);
 
-  const filtered = items.filter((it) => it.label.toLowerCase().includes(q.toLowerCase()));
+  // Every typed word has to match somewhere, in any order.
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const filtered = items.filter((it) => {
+    const text = `${it.label} ${it.hint} ${it.keywords ?? ""}`.toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
