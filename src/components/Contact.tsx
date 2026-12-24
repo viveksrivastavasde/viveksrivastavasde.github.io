@@ -40,7 +40,7 @@ export function Contact() {
 — ${data.name} <${data.email}>`;
       window.location.href = `mailto:${person.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       track("contact_submit", { reason, via: "mailto" });
-      return setStatus({ state: "sent", message: "Opening your email app — just press send." });
+      return setStatus({ state: "sent", message: `Opening your email app — just press send. Nothing opened? Write to ${person.email}.` });
     }
     try {
       const res = await fetch("/api/contact", {
