@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "@/data/profile";
 
+/** Absolute URL of a page. The static export serves pages at trailing-slash URLs, so link those directly to avoid redirects. */
+export const pageUrl = (path: string) => `${site.url}${path}${process.env.STATIC_EXPORT === "1" ? "/" : ""}`;
+
 /** Feed autodiscovery. `alternates` is also replaced per route, so blog pages must restate it. */
 export const rssAlternate = { "application/rss+xml": "/rss.xml" };
 

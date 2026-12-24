@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { person, site } from "@/data/profile";
 import { getPost, getPosts } from "@/lib/blog";
-import { rssAlternate, socialMeta } from "@/lib/seo";
+import { pageUrl, rssAlternate, socialMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }));
@@ -35,12 +35,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     headline: post.meta.title,
     description: post.meta.description,
     datePublished: post.meta.date,
-    url: `${site.url}/blog/${slug}`,
+    url: pageUrl(`/blog/${slug}`),
     image: `${site.url}/og.png`,
     inLanguage: "en",
     // Same @id as the site-wide Person node in JsonLd.tsx, so search engines link the two.
     author: { "@type": "Person", "@id": `${site.url}/#person`, name: person.name, url: site.url },
-    mainEntityOfPage: `${site.url}/blog/${slug}`,
+    mainEntityOfPage: pageUrl(`/blog/${slug}`),
     keywords: post.meta.tags.join(", "),
   };
   return (
