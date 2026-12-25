@@ -56,9 +56,9 @@ function seeded(seed: number) {
   };
 }
 
-const QUERY = [1010, 210];
+const QUERY = [1130, 190];
 const CLUSTERS = [
-  { x: 1040, y: 230, spread: 90, n: 34, fill: "#ff7a45" },
+  { x: 1140, y: 200, spread: 95, n: 40, fill: "#ff7a45" },
   { x: 160, y: 170, spread: 120, n: 44, fill: "#7dd3fc" },
   { x: 1230, y: 640, spread: 130, n: 44, fill: "#9a9ca6" },
   { x: 230, y: 700, spread: 140, n: 44, fill: "#b5f05a" },
@@ -77,7 +77,7 @@ const NEAREST = [...POINTS].sort((a, b) => Math.hypot(a.x - QUERY[0], a.y - QUER
 export function EmbeddingSpace() {
   return (
     <SectionArt>
-      <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" className="h-full w-full opacity-50">
+      <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMin slice" className="h-[900px] w-full opacity-60">
         {CLUSTERS.map((c) => (
           <path
             key={c.fill}
@@ -98,23 +98,21 @@ export function EmbeddingSpace() {
 const SOURCE = ["EMP_NO", "Pay Dt", "GROSS$", "ded_401k", "Acct#", "Emp Name", "RTN", "HireDate"];
 const TARGET = ["employee_id", "pay_date", "gross_pay", "deduction_amt", "account_no", "full_name", "routing_no", "hire_date"];
 
-/** Experience: messy vendor payroll columns being mapped to a clean schema. */
+/** Experience: messy vendor payroll columns being mapped to a clean schema, in the space beside the heading. */
 export function PayrollMapping() {
   return (
-    <SectionArt>
-      <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMin slice" className="h-full w-full opacity-60" fontFamily="var(--font-mono)" fontSize="12">
+    <SectionArt className="hidden lg:block">
+      <svg viewBox="0 0 560 270" className="absolute right-[max(2rem,calc(50%-34.5rem))] top-[88px] w-[500px] opacity-80" fontFamily="var(--font-mono)" fontSize="12">
         {SOURCE.map((s, i) => {
-          const y0 = 90 + ((i * 3) % 8) * 92;
-          const y1 = 90 + i * 92;
+          const y0 = 18 + ((i * 3) % 8) * 33;
+          const y1 = 18 + i * 33;
+          const d = `M84 ${y0}C220 ${y0} 280 ${y1} 424 ${y1}`;
           return (
             <g key={s}>
-              <text x="24" y={y0 + 4} fill="#7d808c">{s}</text>
-              <path d={`M100 ${y0}C500 ${y0} 900 ${y1} 1268 ${y1}`} fill="none" stroke="#7dd3fc" strokeOpacity="0.22" />
-              <path
-                d={`M100 ${y0}C500 ${y0} 900 ${y1} 1268 ${y1}`} fill="none" stroke="#ff7a45" strokeWidth="2" strokeLinecap="round"
-                pathLength={100} className="packet" style={{ animationDelay: `${i * -1.1}s` }}
-              />
-              <text x="1276" y={y1 + 4} fill="#ff7a45" fillOpacity="0.8">{TARGET[i]}</text>
+              <text x="0" y={y0 + 4} fill="#7d808c">{s}</text>
+              <path d={d} fill="none" stroke="#7dd3fc" strokeOpacity="0.25" />
+              <path d={d} fill="none" stroke="#ff7a45" strokeWidth="2" strokeLinecap="round" pathLength={100} className="packet" style={{ animationDelay: `${i * -1.1}s` }} />
+              <text x="434" y={y1 + 4} fill="#ff7a45" fillOpacity="0.9">{TARGET[i]}</text>
             </g>
           );
         })}
