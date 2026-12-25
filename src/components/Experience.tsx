@@ -1,5 +1,6 @@
 import { experience } from "@/data/profile";
 import { Section } from "./Section";
+import { PayrollMapping } from "./SectionArt";
 import { Reveal, SectionHeader } from "./Reveal";
 
 function Bullets({ items }: { items: string[] }) {
@@ -20,7 +21,7 @@ const lead = (i: number) => (i === 0 ? 3 : 2);
 
 export function Experience() {
   return (
-    <Section id="experience">
+    <Section id="experience" art={<PayrollMapping />}>
       <SectionHeader
         index="02"
         eyebrow="Experience"

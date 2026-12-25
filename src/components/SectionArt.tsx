@@ -94,3 +94,31 @@ export function EmbeddingSpace() {
     </SectionArt>
   );
 }
+
+const SOURCE = ["EMP_NO", "Pay Dt", "GROSS$", "ded_401k", "Acct#", "Emp Name", "RTN", "HireDate"];
+const TARGET = ["employee_id", "pay_date", "gross_pay", "deduction_amt", "account_no", "full_name", "routing_no", "hire_date"];
+
+/** Experience: messy vendor payroll columns being mapped to a clean schema. */
+export function PayrollMapping() {
+  return (
+    <SectionArt>
+      <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMin slice" className="h-full w-full opacity-60" fontFamily="var(--font-mono)" fontSize="12">
+        {SOURCE.map((s, i) => {
+          const y0 = 90 + ((i * 3) % 8) * 92;
+          const y1 = 90 + i * 92;
+          return (
+            <g key={s}>
+              <text x="24" y={y0 + 4} fill="#7d808c">{s}</text>
+              <path d={`M100 ${y0}C500 ${y0} 900 ${y1} 1268 ${y1}`} fill="none" stroke="#7dd3fc" strokeOpacity="0.22" />
+              <path
+                d={`M100 ${y0}C500 ${y0} 900 ${y1} 1268 ${y1}`} fill="none" stroke="#ff7a45" strokeWidth="2" strokeLinecap="round"
+                pathLength={100} className="packet" style={{ animationDelay: `${i * -1.1}s` }}
+              />
+              <text x="1276" y={y1 + 4} fill="#ff7a45" fillOpacity="0.8">{TARGET[i]}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </SectionArt>
+  );
+}

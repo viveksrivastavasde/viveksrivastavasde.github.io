@@ -296,6 +296,8 @@ html {
   35%, 80% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
+.packet { stroke-dasharray: 3 97; animation: packet 9s linear infinite; }
+@keyframes packet { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .ping { transform-box: fill-box; transform-origin: center; animation: ping-out 2.6s ease-out infinite; }
 @keyframes ping-out { to { transform: scale(5); opacity: 0; } }
 @supports (animation-timeline: view()) {
