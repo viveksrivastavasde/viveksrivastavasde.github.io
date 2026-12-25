@@ -355,6 +355,31 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "matchline",
+    title: "Matchline — Invoice Exception Desk",
+    tagline: "Finds invoice mismatches, cites the policy that applies and leaves the decision to a person.",
+    category: "ai",
+    lens: ["ai", "fullstack", "backend"],
+    problem:
+      "Accounts-payable teams must reconcile what a supplier billed with what was ordered and received. Every price or quantity gap means finding the right policy and recording why a decision was made.",
+    solution:
+      "A workspace that compares invoices with purchase orders and goods receipts, retrieves the relevant policy with hybrid search and reranking, and records the reviewer's decision. The language model only writes the review note; it can never approve a case.",
+    architecture: {
+      nodes: ["Invoice intake", "Deterministic match", "Hybrid retrieval", "Reranker", "Cited note", "Human decision"],
+      caption: "FastAPI and pgvector; arithmetic and routing stay deterministic, retrieval supplies the evidence.",
+    },
+    challenges: [
+      "Keeping money logic deterministic while still using an LLM for explanations.",
+      "Validating citations so every note points at a policy that was really retrieved.",
+      "Making intake replay-safe so a repeated n8n run never creates a duplicate case.",
+    ],
+    stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL / pgvector", "OpenAI API", "n8n", "Docker"],
+    impact: ["Top-1 policy retrieval 50% → 75% with reranking", "8 of 8 demo scenarios resolved correctly", "Demo runs on synthetic data"],
+    github: "https://github.com/Viv786ek/matchline-invoice-desk",
+    cover: "/art/matchline.webp",
+    featured: true,
+  },
+  {
     slug: "langgraph-automation",
     title: "LangGraph Workflow Automation",
     tagline: "Multi-step LLM agents that classify, route and resolve operational work.",
