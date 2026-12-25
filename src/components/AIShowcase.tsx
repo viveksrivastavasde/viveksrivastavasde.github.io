@@ -52,7 +52,7 @@ export function AIShowcase() {
   return (
     <Section id="ai">
       <SectionHeader
-        index="04"
+        index="03"
         eyebrow="AI engineering"
         title={
           <>

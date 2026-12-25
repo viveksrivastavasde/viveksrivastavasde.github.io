@@ -22,13 +22,13 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <About />
-        <Skills />
+        <Projects />
         <Experience />
         <AIShowcase />
-        <Projects />
         <CaseStudies />
+        <Skills />
         <GitHubSection />
+        <About />
         <Credentials />
         <BlogPreview />
         <TerminalSection />

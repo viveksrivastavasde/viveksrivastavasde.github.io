@@ -6,7 +6,7 @@ export function CaseStudies() {
   return (
     <Section id="case-studies">
       <SectionHeader
-        index="06"
+        index="04"
         eyebrow="Engineering thinking"
         title="How I think, not just what I shipped."
         lede="Three decisions from real systems, and the trade-offs behind them."

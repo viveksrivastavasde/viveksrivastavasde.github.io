@@ -22,7 +22,7 @@ export function Experience() {
   return (
     <Section id="experience">
       <SectionHeader
-        index="03"
+        index="02"
         eyebrow="Experience"
         title="Five years. Four companies. From intern to team lead."
       />

@@ -51,7 +51,7 @@ export async function GitHubSection() {
   return (
     <Section id="github">
       <SectionHeader
-        index="07"
+        index="06"
         eyebrow="GitHub intelligence"
         title="Consistency, compounding."
         lede="Live from the GitHub API, plus the algorithm practice behind it."

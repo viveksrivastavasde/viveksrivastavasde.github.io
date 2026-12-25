@@ -36,7 +36,7 @@ export function Projects() {
   return (
     <Section id="work">
       <SectionHeader
-        index="05"
+        index="01"
         eyebrow="Selected work"
         title="Problems worth solving, with receipts."
         lede="Open any card for the problem, the architecture and what was hard about it."
