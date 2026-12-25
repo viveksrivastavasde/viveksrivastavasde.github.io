@@ -75,12 +75,20 @@ function tokenize(s: string): string[] {
     .filter((t) => t.length > 1 && !STOP.has(t));
 }
 
+/** Everyday words mapped to the ones the profile uses. */
+const SYNONYMS: Record<string, string> = {
+  study: "education", studied: "education", college: "education", university: "education", degree: "education", school: "education",
+  certs: "certifications", certified: "certifications", certificates: "certifications", prizes: "awards", recognition: "awards",
+  k8s: "kubernetes", js: "javascript", ts: "typescript", postgres: "postgresql", llms: "llm", genai: "generative",
+};
+const queryTerms = (question: string) => tokenize(question).map((t) => SYNONYMS[t] ?? t);
+
 /** Small BM25 retriever. The corpus is tiny, so this beats a vector DB on cost and latency. */
 export function retrieve(query: string, k = 5): Chunk[] {
   const chunks = buildChunks();
   const docs = chunks.map((c) => tokenize(`${c.title} ${c.text}`));
   const avg = docs.reduce((n, d) => n + d.length, 0) / docs.length;
-  const q = tokenize(query);
+  const q = queryTerms(query);
   const df = new Map<string, number>();
   for (const d of docs) for (const t of new Set(d)) df.set(t, (df.get(t) ?? 0) + 1);
   const k1 = 1.4;
@@ -111,6 +119,7 @@ const GENERIC = new Set(
 
 /** Things recruiters ask that the profile deliberately leaves out. */
 const UNSTATED = /\b(salary|compensation|ctc|pay expectations?|day rate|notice period|start date|how soon)\b/i;
+const CURRENT_JOB = /\b(current|currently|present|latest|now)\b.*\b(job|role|work|working|company|employer|position|doing)\b|\b(job|role|work|working|company|employer|position|doing)\b.*\b(currently|now|today)\b/i;
 const CONTACT = /\b(e-?mail|contact|reach|phone|linkedin)\b/i;
 
 /**
@@ -120,7 +129,7 @@ const CONTACT = /\b(e-?mail|contact|reach|phone|linkedin)\b/i;
  * invents anything.
  */
 export function localAnswer(question: string, chunks: Chunk[]) {
-  const q = new Set(tokenize(question));
+  const q = new Set(queryTerms(question));
   const relevant = chunks.filter((c) => c.id !== "summary");
 
   // Questions that name no topic ("a 30-second summary for a hiring manager") get a crafted overview.
@@ -137,6 +146,11 @@ export function localAnswer(question: string, chunks: Chunk[]) {
   const unknown = `That isn't in Vivek's profile, so I won't guess. The quickest way to find out is to ask: ${person.email}.`;
   if (UNSTATED.test(question)) return unknown;
   if (CONTACT.test(question)) return `Email **${person.email}** or message Vivek on LinkedIn: ${person.socials.linkedin}`;
+
+  if (CURRENT_JOB.test(question)) {
+    const e = experience[0];
+    return `**${e.role}** at ${e.company} (${e.period}).\n\n${e.summary}\n\n• ${e.highlights[0]}`;
+  }
 
   // FAQ matches already hold a complete, reviewed answer: return it whole.
   const faqHit = relevant[0]?.id.startsWith("faq-") ? faq.find((f) => relevant[0].title === f.q) : undefined;
