@@ -25,12 +25,12 @@ export function SectionHeader({
   lede?: React.ReactNode;
 }) {
   return (
-    <Reveal className="mb-12 max-w-3xl">
+    <Reveal className="mb-8 max-w-3xl sm:mb-10">
       <p className="eyebrow mb-4">
         <span className="text-ember">{index}</span> <span className="mx-2 text-faint">/</span> {eyebrow}
       </p>
-      <h2 className="text-gradient text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">{title}</h2>
-      {lede ? <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{lede}</p> : null}
+      <h2 className="text-gradient text-3xl font-semibold tracking-[-0.03em] sm:text-[2.75rem] sm:leading-[1.08]">{title}</h2>
+      {lede ? <p className="mt-4 text-base leading-relaxed text-muted">{lede}</p> : null}
     </Reveal>
   );
 }
