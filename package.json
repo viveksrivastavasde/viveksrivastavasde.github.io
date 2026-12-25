@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/alias.mjs --test",
+    "prebuild:static": "npm test",
     "build:static": "cross-env STATIC_EXPORT=1 next build && node scripts/fix-export.mjs"
   },
   "dependencies": {

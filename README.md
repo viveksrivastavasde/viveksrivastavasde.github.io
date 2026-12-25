@@ -25,6 +25,7 @@ npm run dev                  # http://localhost:3000
 ```
 
 ```bash
+npm test                     # assistant answers (Node 22.18+, no extra packages)
 npm run build && npm start   # production check
 ```
 
@@ -51,6 +52,7 @@ portfolio/
 ├── .github/workflows/deploy.yml  Build + deploy to GitHub Pages (push + daily)
 ├── public/                     Photo, resume PDF, og.png (social preview), icon.png
 ├── scripts/fix-export.mjs      Post-build fix for static-export prefetch files
+├── tests/                      Assistant tests; a failure stops the static build
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx          Fonts, metadata, JSON-LD, analytics, chat + ⌘K
@@ -90,7 +92,7 @@ All of them are optional, and the site works with none set.
 
 The site deploys automatically to **https://viveksrivastavasde.github.io** on every push to `main`, and rebuilds daily at 03:00 UTC so GitHub stats stay fresh ([workflow](.github/workflows/deploy.yml)).
 
-- The build runs `npm run build:static` (`STATIC_EXPORT=1`), which writes a fully static site to `out/`.
+- The build runs `npm run build:static` (`STATIC_EXPORT=1`), which first runs the tests, then writes a fully static site to `out/`.
 - On Pages there's no server, so the AI assistant answers **in the browser**, choosing the most relevant sentences from your profile. It never invents anything. The contact form opens a pre-filled email.
 - The repo must be named `<owner>.github.io` (here: `viveksrivastavasde.github.io`, owned by the free organization *viveksrivastavasde*) to serve at the root domain. In repo Settings → Pages, Source must be **GitHub Actions**.
 - To test locally: `npm run build:static && npx serve out`.

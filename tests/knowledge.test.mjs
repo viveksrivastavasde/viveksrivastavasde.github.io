@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { education, experience, person } from "@/data/profile";
+import { localAnswer, retrieve } from "@/lib/knowledge";
+
+const ask = (question) => localAnswer(question, retrieve(question, 6));
+
+test("introductions get the overview, however they are phrased", () => {
+  for (const q of [
+    "Give me a 30-second summary of Vivek for a hiring manager.", // hero button
+    "Tell me about this developer in 30 seconds.", // chat starter
+    "Who is Vivek?",
+  ]) {
+    const { text, sources } = ask(q);
+    assert.ok(text.startsWith(`**${person.name}**`), q);
+    assert.deepEqual(sources, ["Summary"], q);
+  }
+});
+
+test("questions the profile cannot answer are declined, without sources", () => {
+  for (const q of ["What are Vivek's salary expectations?", "What is the notice period?", "What is the weather in Paris?"]) {
+    const { text, sources } = ask(q);
+    assert.match(text, /won't guess/, q);
+    assert.deepEqual(sources, [], q);
+  }
+});
+
+test("everyday wording finds the right facts", () => {
+  assert.match(ask("Where did Vivek study?").text, new RegExp(education.school));
+  assert.match(ask("Where does Vivek work now?").text, new RegExp(experience[0].company));
+  assert.match(ask("Does Vivek know k8s?").text, /Kubernetes/);
+  assert.match(ask("Does Vivek speak Arabic?").text, /Arabic/);
+  assert.ok(ask("What is Vivek's email?").text.includes(person.email));
+});
+
+test("relocation and visa questions return the reviewed answer whole", () => {
+  for (const q of ["Is Vivek open to relocation? Which countries?", "Does Vivek need a visa?"]) {
+    assert.match(ask(q).text, /visa sponsorship/, q);
+  }
+});
+
+test("quoted sources are chunks that were retrieved", () => {
+  const q = "How does Vivek keep RAG answers grounded?";
+  const titles = retrieve(q, 6).map((c) => c.title);
+  const { sources } = ask(q);
+  assert.ok(sources.length > 0);
+  assert.ok(sources.every((s) => titles.includes(s)));
+});
