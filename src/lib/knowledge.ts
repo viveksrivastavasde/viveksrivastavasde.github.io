@@ -104,7 +104,10 @@ export function retrieve(query: string, k = 5): Chunk[] {
   return top.slice(0, k);
 }
 
-const OVERVIEW = /\b(summary|overview|about|introduce|who is|tell me|30.second|developer|candidate|profile)\b/i;
+/** Words that ask for an introduction without naming a topic. */
+const GENERIC = new Set(
+  "30 60 second seconds minute give short quick brief summary summarise summarize overview introduce introduction intro background pitch profile hiring manager recruiter developer engineer candidate person guy".split(" "),
+);
 
 /**
  * Extractive answer with no LLM: picks the sentences that best match the
@@ -116,8 +119,8 @@ export function localAnswer(question: string, chunks: Chunk[]) {
   const q = new Set(tokenize(question));
   const relevant = chunks.filter((c) => c.id !== "summary");
 
-  // Broad "tell me about him" questions get a crafted overview.
-  if (!relevant.length || (OVERVIEW.test(question) && q.size <= 3)) {
+  // Questions that name no topic ("a 30-second summary for a hiring manager") get a crafted overview.
+  if (!relevant.length || [...q].every((t) => GENERIC.has(t))) {
     return [
       `**${person.name}** — ${person.role}.`,
       person.positioning,
