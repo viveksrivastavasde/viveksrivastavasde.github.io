@@ -15,8 +15,8 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-/** Each role leads with its strongest points; the rest stay one click away. */
-const LEAD = 3;
+/** The current role leads with three points, earlier ones with two; the rest stay one click away. */
+const lead = (i: number) => (i === 0 ? 3 : 2);
 
 export function Experience() {
   return (
@@ -48,14 +48,14 @@ export function Experience() {
                   <p className="shrink-0 font-mono text-xs text-faint">{e.period}</p>
                 </header>
                 <p className="mt-4 text-sm leading-relaxed text-fg/80">{e.summary}</p>
-                <Bullets items={e.highlights.slice(0, LEAD)} />
-                {e.highlights.length > LEAD && (
+                <Bullets items={e.highlights.slice(0, lead(i))} />
+                {e.highlights.length > lead(i) && (
                   <details className="more mt-3">
                     <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-md text-xs text-ember [&::-webkit-details-marker]:hidden">
-                      <span className="more-icon" aria-hidden="true">+</span> {e.highlights.length - LEAD} more
+                      <span className="more-icon" aria-hidden="true">+</span> {e.highlights.length - lead(i)} more
                       <span className="sr-only"> highlights from {e.company}</span>
                     </summary>
-                    <Bullets items={e.highlights.slice(LEAD)} />
+                    <Bullets items={e.highlights.slice(lead(i))} />
                   </details>
                 )}
                 <div className="mt-5 flex flex-wrap items-center gap-2">
