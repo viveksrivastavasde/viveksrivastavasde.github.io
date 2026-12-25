@@ -18,7 +18,6 @@ export type GitHubStats = {
   since: string;
   totalStars: number;
   languages: { name: string; count: number }[];
-  topRepos: Repo[];
   recent: Repo[];
   contributions: { total: number; days: { date: string; count: number; level: number }[] };
 };
@@ -87,7 +86,6 @@ export async function getGitHubStats(): Promise<GitHubStats> {
     since: profile?.created_at?.slice(0, 4) ?? "2018",
     totalStars: (repos ?? []).reduce((n, r) => n + r.stargazers_count, 0),
     languages: [...langCount.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6),
-    topRepos: [...own].sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 6).map(toRepo),
     recent: own.slice(0, 5).map(toRepo),
     contributions: {
       total: days.reduce((n, d) => n + d.count, 0),

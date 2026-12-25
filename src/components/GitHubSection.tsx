@@ -1,4 +1,4 @@
-import { codingProfiles, person } from "@/data/profile";
+import { codingProfiles, person, projects } from "@/data/profile";
 import { getGitHubStats } from "@/lib/github";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
@@ -52,8 +52,8 @@ export async function GitHubSection() {
     <Section id="github">
       <SectionHeader
         index="06"
-        eyebrow="GitHub intelligence"
-        title="Consistency, compounding."
+        eyebrow="GitHub"
+        title="What I am building in the open."
         lede="Live from the GitHub API, plus the algorithm practice behind it."
       />
 
@@ -111,18 +111,18 @@ export async function GitHubSection() {
 
         <Reveal delay={0.05} className="card p-6">
           <div className="mb-5 flex items-center justify-between">
-            <p className="text-sm font-medium">Most-starred repositories</p>
+            <p className="text-sm font-medium">Recently active repositories</p>
             <a href={person.socials.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-muted hover:text-fg">
               <GitHubIcon className="h-3.5 w-3.5" /> @{person.githubUsername}
             </a>
           </div>
           <ul className="divide-y divide-line">
-            {gh.topRepos.slice(0, 4).map((r) => (
+            {gh.recent.slice(0, 4).map((r) => (
               <li key={r.name}>
                 <a href={r.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm group-hover:text-ember">{r.name}</p>
-                    <p className="truncate text-xs text-muted">{r.description ?? r.language ?? "—"}</p>
+                    <p className="truncate text-xs text-muted">{projects.find((p) => p.github?.endsWith(`/${r.name}`))?.tagline ?? r.description ?? r.language ?? "—"}</p>
                   </div>
                   <span className="flex shrink-0 items-center gap-1 font-mono text-xs text-muted">
                     <Star /> {r.stars}
