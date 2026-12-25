@@ -6,8 +6,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { person } from "@/data/profile";
 import { openChat } from "./ui";
 
-/** `keywords` are extra search terms that are not shown, e.g. "projects" for "Selected work". */
-type Item = { label: string; hint: string; keywords?: string; run: () => void };
+/** `keywords` are extra search terms that are not shown, e.g. "projects" for "Selected work". `done` is shown before the palette closes. */
+type Item = { label: string; hint: string; keywords?: string; run: () => unknown; done?: string };
 
 /** ⌘K / Ctrl+K palette for jumping around the site and firing actions. ClientExtras mounts it on first use, so it starts open. */
 export function CommandPalette() {
@@ -15,6 +15,7 @@ export function CommandPalette() {
   const [open, setOpen] = useState(true);
   const [q, setQ] = useState("");
   const [i, setI] = useState(0);
+  const [finished, setFinished] = useState<Item | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const items: Item[] = useMemo(() => {
@@ -33,7 +34,7 @@ export function CommandPalette() {
       { label: "Interactive resume", keywords: "cv", hint: "Page", run: () => router.push("/resume") },
       { label: "Writing", keywords: "blog posts articles", hint: "Page", run: () => router.push("/blog") },
       { label: "Download resume (PDF)", keywords: "cv", hint: "File", run: ext(person.resumePdf) },
-      { label: "Copy email address", hint: "Action", run: () => navigator.clipboard?.writeText(person.email) },
+      { label: "Copy email address", hint: "Action", done: "✓ Copied", run: () => navigator.clipboard.writeText(person.email) },
       { label: "GitHub profile", hint: "Link", run: ext(person.socials.github) },
       { label: "LinkedIn profile", hint: "Link", run: ext(person.socials.linkedin) },
       { label: "LeetCode profile", keywords: "dsa algorithms coding", hint: "Link", run: ext(person.socials.leetcode) },
@@ -68,6 +69,7 @@ export function CommandPalette() {
     const opener = document.activeElement as HTMLElement | null;
     setQ("");
     setI(0);
+    setFinished(null);
     const t = setTimeout(() => inputRef.current?.focus(), 30);
     // Hand focus back on close so keyboard users keep their place on the page.
     return () => {
@@ -81,10 +83,21 @@ export function CommandPalette() {
     if (open) document.getElementById(`cmd-opt-${i}`)?.scrollIntoView({ block: "nearest" });
   }, [i, open]);
 
-  const choose = (it?: Item) => {
+  const choose = async (it?: Item) => {
     if (!it) return;
-    setOpen(false);
-    it.run();
+    if (!it.done) {
+      setOpen(false);
+      it.run();
+      return;
+    }
+    // Actions with no visible effect confirm themselves before the palette closes.
+    try {
+      await it.run();
+      setFinished(it);
+      setTimeout(() => setOpen(false), 900);
+    } catch {
+      setOpen(false);
+    }
   };
 
   return (
@@ -118,6 +131,8 @@ export function CommandPalette() {
               onKeyDown={(e) => {
                 if (e.key === "ArrowDown") { e.preventDefault(); setI((x) => Math.min(x + 1, filtered.length - 1)); }
                 if (e.key === "ArrowUp") { e.preventDefault(); setI((x) => Math.max(x - 1, 0)); }
+                // The input is the dialog's only Tab stop; options are reached with the arrow keys.
+                if (e.key === "Tab") e.preventDefault();
                 if (e.key === "Enter") choose(filtered[i]);
               }}
               placeholder="Type a command or search…"
@@ -130,19 +145,26 @@ export function CommandPalette() {
             />
             <ul id="cmd-list" className="max-h-80 overflow-y-auto overscroll-contain p-2" role="listbox" aria-label="Commands">
               {filtered.map((it, idx) => (
-                <li key={it.label} id={`cmd-opt-${idx}`} role="option" aria-selected={idx === i}>
-                  <button
-                    onMouseEnter={() => setI(idx)}
-                    onClick={() => choose(it)}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm ${idx === i ? "bg-white/[0.06] text-fg" : "text-muted"}`}
-                  >
-                    {it.label}
+                <li
+                  key={it.label}
+                  id={`cmd-opt-${idx}`}
+                  role="option"
+                  aria-selected={idx === i}
+                  onMouseEnter={() => setI(idx)}
+                  onClick={() => choose(it)}
+                  className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm ${idx === i ? "bg-white/[0.06] text-fg" : "text-muted"}`}
+                >
+                  {it.label}
+                  {finished === it ? (
+                    <span className="font-mono text-xs text-lime">{it.done}</span>
+                  ) : (
                     <span className="font-mono text-[10px] uppercase tracking-wider text-faint">{it.hint}</span>
-                  </button>
+                  )}
                 </li>
               ))}
               {!filtered.length && <li className="px-3 py-6 text-center text-sm text-muted">No results</li>}
             </ul>
+            <p role="status" className="sr-only">{finished?.done}</p>
           </motion.div>
         </motion.div>
       )}
