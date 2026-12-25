@@ -6,6 +6,7 @@ import { projects, type Project } from "@/data/profile";
 import Image from "next/image";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { Section } from "./Section";
+import { Blueprint } from "./SectionArt";
 import { useLens } from "./ui";
 import { SectionHeader } from "./Reveal";
 import { ArrowUpRight, Close, GitHubIcon } from "./Icons";
@@ -34,7 +35,7 @@ export function Projects() {
   const hidden = matching.length - list.length;
 
   return (
-    <Section id="work">
+    <Section id="work" art={<Blueprint />}>
       <SectionHeader
         index="01"
         eyebrow="Selected work"

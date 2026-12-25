@@ -122,3 +122,12 @@ export function PayrollMapping() {
     </SectionArt>
   );
 }
+
+/** Work: a blueprint grid lit from above, so the screenshots stay the focus. */
+export function Blueprint() {
+  return (
+    <SectionArt>
+      <div className="blueprint h-full w-full" />
+    </SectionArt>
+  );
+}
