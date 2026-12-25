@@ -1,5 +1,4 @@
-import { caseStudies, systemDesigns } from "@/data/profile";
-import { ArchitectureDiagram } from "./ArchitectureDiagram";
+import { caseStudies } from "@/data/profile";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
 
@@ -10,13 +9,13 @@ export function CaseStudies() {
         index="06"
         eyebrow="Engineering thinking"
         title="How I think, not just what I shipped."
-        lede="Three decisions from real systems — the question, the approach, the trade-offs I chose and why."
+        lede="Three decisions from real systems, and the trade-offs behind them."
       />
-      <div className="space-y-4">
+      <div className="space-y-3">
         {caseStudies.map((c, i) => (
           <Reveal key={c.slug} delay={i * 0.05}>
-            <details className="card group overflow-hidden" open={i === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-6 transition-colors hover:bg-white/[0.02] focus-visible:-outline-offset-2 sm:p-8 [&::-webkit-details-marker]:hidden">
+            <details className="card group overflow-hidden" name="case-study">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-5 transition-colors hover:bg-white/[0.02] focus-visible:-outline-offset-2 sm:px-8 sm:py-6 [&::-webkit-details-marker]:hidden">
                 <div>
                   <p className="font-mono text-xs text-faint">{c.context}</p>
                   <h3 className="mt-2 text-lg font-semibold tracking-tight sm:text-xl">{c.title}</h3>
@@ -57,23 +56,6 @@ export function CaseStudies() {
             </details>
           </Reveal>
         ))}
-      </div>
-
-      <div id="system-design" className="mt-20">
-        <Reveal className="mb-8">
-          <p className="eyebrow">System design gallery</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight">Patterns I reach for.</h3>
-        </Reveal>
-        <div className="grid gap-4 md:grid-cols-2">
-          {systemDesigns.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.05}>
-              <div className="card card-hover p-5">
-                <p className="mb-2 text-sm font-medium">{s.title}</p>
-                <ArchitectureDiagram nodes={s.nodes} accent={i % 2 ? "#7dd3fc" : "#ff7a45"} />
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </Section>
   );

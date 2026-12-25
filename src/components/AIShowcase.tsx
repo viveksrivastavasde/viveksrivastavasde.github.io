@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { systemDesigns } from "@/data/profile";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { Section } from "./Section";
 import { openChat } from "./ui";
@@ -52,6 +54,7 @@ const prompts = [
 ];
 
 export function AIShowcase() {
+  const [pattern, setPattern] = useState(0);
   return (
     <Section id="ai">
       <SectionHeader
@@ -67,13 +70,24 @@ export function AIShowcase() {
 
       <Reveal className="card mb-6 overflow-hidden p-4 sm:p-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="eyebrow">Reference architecture</p>
-            <p className="mt-1 text-sm text-muted">The RAG pipeline pattern I&apos;ve shipped — hover a stage.</p>
+          <p className="eyebrow">Architectures I reach for</p>
+          <div role="group" aria-label="Choose an architecture" className="flex flex-wrap gap-1.5">
+            {systemDesigns.map((s, i) => (
+              <button
+                key={s.title}
+                type="button"
+                aria-pressed={i === pattern}
+                onClick={() => setPattern(i)}
+                className={`rounded-full px-3 py-1.5 text-xs transition-colors ${i === pattern ? "bg-fg text-bg" : "border border-line text-muted hover:text-fg"}`}
+              >
+                {s.title}
+              </button>
+            ))}
           </div>
-          <span className="chip"><span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-lime" /> live</span>
         </div>
-        <ArchitectureDiagram nodes={["Sources", "Chunk", "Embed", "PGVector", "Retrieve + ACL", "Rerank", "LLM", "Cited answer"]} />
+        <div className="mx-auto max-w-4xl">
+          <ArchitectureDiagram key={pattern} nodes={systemDesigns[pattern].nodes} accent={pattern % 2 ? "#7dd3fc" : "#ff7a45"} />
+        </div>
       </Reveal>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
