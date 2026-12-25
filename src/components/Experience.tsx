@@ -51,7 +51,7 @@ export function Experience() {
                 <Bullets items={e.highlights.slice(0, lead(i))} />
                 {e.highlights.length > lead(i) && (
                   <details className="more mt-3">
-                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-md text-xs text-ember [&::-webkit-details-marker]:hidden">
+                    <summary className="-my-1.5 inline-flex cursor-pointer list-none items-center gap-2 rounded-md py-1.5 text-xs text-ember [&::-webkit-details-marker]:hidden">
                       <span className="more-icon" aria-hidden="true">+</span> {e.highlights.length - lead(i)} more
                       <span className="sr-only"> highlights from {e.company}</span>
                     </summary>
