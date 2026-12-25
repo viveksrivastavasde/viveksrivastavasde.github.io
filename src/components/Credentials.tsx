@@ -24,23 +24,21 @@ export function Credentials() {
           </ul>
         </Reveal>
         <Reveal delay={0.05} className="card p-6">
-          <p className="eyebrow mb-5">Education</p>
-          <p className="font-medium">{education.degree}</p>
-          <p className="mt-1 text-sm text-muted">{education.school}</p>
-          <p className="mt-3 font-mono text-xs text-faint">{education.period} · {education.grade}</p>
+          <p className="eyebrow mb-3">Education</p>
+          <p className="text-sm font-medium">{education.degree}</p>
+          <p className="mt-1 text-xs text-muted">{education.school}</p>
+          <p className="mt-1 font-mono text-xs text-faint">{education.period} · {education.grade}</p>
+          <p className="eyebrow mb-3 mt-6">Certifications</p>
+          <ul className="space-y-2">
+            {certifications.map((c) => (
+              <li key={c.name} className="text-sm leading-snug">
+                {c.name}
+                <span className="text-xs text-muted"> · {c.issuer}{c.year ? `, ${c.year}` : ""}</span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
-      <Reveal className="mt-4">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {certifications.map((c) => (
-            <li key={c.name} className="card card-hover p-5">
-              <div aria-hidden="true" className="mb-4 grid h-9 w-9 place-items-center rounded-lg border border-line font-mono text-xs text-ember">✓</div>
-              <p className="text-sm font-medium leading-snug">{c.name}</p>
-              <p className="mt-1 text-xs text-muted">{c.issuer}{c.year ? ` · ${c.year}` : ""}</p>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
 
       {testimonials.length > 0 && (
         <div className="mt-20">
