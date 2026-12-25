@@ -297,9 +297,39 @@ export type Project = {
   live?: string;
   confidential?: boolean;
   featured?: boolean;
+  /** Screenshot in /public/art; cards without one show their architecture instead. */
+  cover?: string;
+  /** Shown in the dialog when there is no public source link. */
+  sourceNote?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "visa-sponsorship-jobs",
+    title: "Visa Sponsorship Jobs — AI Job Copilot",
+    tagline: "Live product: 17,000+ real openings in 130+ countries, matched to your resume in the browser.",
+    category: "ai",
+    lens: ["ai", "fullstack", "backend", "frontend"],
+    problem:
+      "Engineers looking abroad waste most of their time on employers who can't sponsor them. Job boards rarely say who can, and rarely explain why a role matches.",
+    solution:
+      "A job copilot that gathers openings from 600+ company career boards, detects sponsorship signals and cross-checks them against the official UK and Dutch sponsor registers, then scores each role against a resume. The live version runs in the browser, so the resume never leaves the device.",
+    architecture: {
+      nodes: ["Career boards", "Ingest + dedupe", "Visa detection", "Match engine", "AI router", "Next.js app"],
+      caption: "NestJS API and BullMQ workers over PostgreSQL and Redis; the AI router falls back across OpenAI, Claude and Gemini.",
+    },
+    challenges: [
+      "Code-level honesty guardrails that strip skills, roles and metrics the model invents when tailoring a resume.",
+      "An explainable 0–100 match score from deterministic components instead of an opaque LLM rating.",
+      "Normalising free-form locations and visa wording from seven different career-board platforms.",
+    ],
+    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "BullMQ", "Redis", "OpenAI · Claude · Gemini", "n8n", "GitHub Actions"],
+    impact: ["17,000+ live openings", "600+ company boards", "Refreshed every 6 hours"],
+    github: "https://github.com/Viv786ek/visa-sponsorship-jobs",
+    live: "https://viv786ek.github.io/visa-sponsorship-jobs/",
+    cover: "/art/visa-jobs.webp",
+    featured: true,
+  },
   {
     slug: "enterprise-rag",
     title: "Enterprise RAG Knowledge Assistant",
