@@ -23,7 +23,8 @@ export function NeuralField({ className = "" }: { className?: string }) {
     let w = 0;
     let h = 0;
     let raf = 0;
-    let visible = true;
+    let visible = false;
+    let ready = false;
     const mouse = { x: -9999, y: -9999 };
 
     type N = { x: number; y: number; vx: number; vy: number; r: number; hot: number };
@@ -85,22 +86,32 @@ export function NeuralField({ className = "" }: { className?: string }) {
     };
 
     const loop = () => {
-      if (visible) draw();
+      draw();
       raf = requestAnimationFrame(loop);
+    };
+    // Schedule frames only while the canvas is on screen, so the rest of the page scrolls on an idle CPU.
+    const update = () => {
+      cancelAnimationFrame(raf);
+      if (ready && visible && !reduce) raf = requestAnimationFrame(loop);
     };
 
     const onMove = (e: PointerEvent) => {
+      if (!visible) return;
       const rect = canvas.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
     };
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      update();
+    });
     io.observe(canvas);
     // Start after the page is idle so the animation never competes with hydration.
     const start = () => {
       resize();
+      ready = true;
       if (reduce) draw();
-      else raf = requestAnimationFrame(loop);
+      else update();
     };
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
     const idleId = ric ? ric(start, { timeout: 2500 }) : window.setTimeout(start, 1200);
