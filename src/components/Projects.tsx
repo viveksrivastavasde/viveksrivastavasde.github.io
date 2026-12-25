@@ -136,7 +136,7 @@ function Cover({ project: p, large }: { project: Project; large: boolean }) {
     );
   }
   return (
-    <div aria-hidden="true" className={`${frame} cover-grid grid aspect-video place-items-center px-5`}>
+    <div aria-hidden="true" className={`${frame} cover-grid hidden aspect-video place-items-center px-5 sm:grid`}>
       <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2.5">
         {p.architecture.nodes.map((n, i) => (
           <span key={n} className="flex items-center gap-1.5">

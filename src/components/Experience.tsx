@@ -59,7 +59,7 @@ export function Experience() {
                     <Bullets items={e.highlights.slice(lead(i))} />
                   </details>
                 )}
-                <div className="mt-5 flex flex-wrap items-center gap-2">
+                <div className="mt-5 hidden flex-wrap items-center gap-2 sm:flex">
                   {e.stack.map((s) => (
                     <span key={s} className="chip">{s}</span>
                   ))}
