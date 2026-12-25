@@ -428,6 +428,30 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "rag-evaluation",
+    title: "Reliable RAG Evaluation Framework",
+    tagline: "Measures whether hybrid search and reranking actually improve a RAG system.",
+    category: "ai",
+    lens: ["ai", "backend"],
+    problem:
+      "Teams add hybrid search and rerankers because they are said to help. Without a labelled benchmark, nobody knows whether they did.",
+    solution:
+      "A reproducible research prototype that compares BM25, dense, hybrid and cross-encoder retrieval on the same labelled questions, scores the answers separately, and collects human feedback through a FastAPI service.",
+    architecture: {
+      nodes: ["Labelled questions", "BM25 + dense", "Rank fusion", "Cross-encoder", "Metrics", "Human review"],
+      caption: "Runs fully offline, or on PostgreSQL full-text search and pgvector.",
+    },
+    challenges: [
+      "Pinning model revisions so every experiment can be reproduced.",
+      "Reporting retrieval and answer metrics separately, because better ranking did not change the answers.",
+      "Stating the limits plainly: 20 synthetic questions show the method works, not how it generalises.",
+    ],
+    stack: ["Python", "FastAPI", "sentence-transformers", "Cross-encoder", "BM25", "PostgreSQL / pgvector", "Docker"],
+    impact: ["Hybrid NDCG@3 0.949 → 0.996 with a cross-encoder", "4 retrieval strategies compared", "20-question synthetic benchmark"],
+    sourceNote: "The repository is private for now — happy to share access or walk through it.",
+    featured: true,
+  },
+  {
     slug: "ai-fitness",
     title: "AI Personalised Workout Planner",
     tagline: "GPT-powered plans generated in seconds instead of days.",
