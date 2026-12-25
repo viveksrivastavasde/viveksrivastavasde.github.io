@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { experience, lenses, metrics, person } from "@/data/profile";
 import { NeuralField } from "./NeuralField";
@@ -130,13 +129,16 @@ export function Hero() {
         >
           <div className="absolute -inset-px rounded-[1.75rem] bg-gradient-to-b from-ember/40 via-line to-transparent" />
           <div className="relative overflow-hidden rounded-[1.75rem] bg-surface">
-            <Image
-              src={person.photo}
+            {/* A plain <img>: the static export cannot resize images, so the sizes are pre-built by scripts/make-images.mjs. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/portrait-720.webp"
+              srcSet="/portrait-480.webp 480w, /portrait-720.webp 720w, /portrait-1024.webp 1024w"
+              sizes="(min-width: 1024px) 450px, (min-width: 416px) 384px, calc(100vw - 2rem)"
               alt="Portrait of Vivek Kumar Srivastava"
               width={1024}
-              height={1536}
-              priority
-              sizes="(min-width: 1024px) 420px, 90vw"
+              height={1280}
+              fetchPriority="high"
               className="aspect-[4/5] w-full object-cover object-top"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/80 to-transparent p-5 pt-20">
