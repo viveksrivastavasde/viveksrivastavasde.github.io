@@ -327,3 +327,17 @@ html {
   }
 }
 @media print { .section-art { display: none; } }
+
+/* Section headings uncover from left to right as they scroll in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wipe {
+      mask: linear-gradient(90deg, #000 45%, rgb(0 0 0 / 0.12) 60%) 0 0 / 250% 100% no-repeat;
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 32%;
+    }
+    @keyframes wipe { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+  }
+}
+@media print { .wipe { mask: none; animation: none; } }
