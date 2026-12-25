@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { person } from "@/data/profile";
 import { Section } from "./Section";
+import { RelocationMap } from "./SectionArt";
 import { Reveal, SectionHeader } from "./Reveal";
 import { GitHubIcon, LinkedInIcon, Mail, Send } from "./Icons";
 import { track } from "./PostHog";
@@ -67,7 +68,7 @@ export function Contact() {
   const field = "w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-sm outline-none transition placeholder:text-faint hover:border-line-strong focus:border-ember/60 focus:ring-2 focus:ring-ember/25";
 
   return (
-    <Section id="contact">
+    <Section id="contact" art={<RelocationMap />}>
       <SectionHeader
         index="11"
         eyebrow="Contact"

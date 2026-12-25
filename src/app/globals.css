@@ -275,3 +275,33 @@ html {
   }
   @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
+
+/* ── Section artwork ─────────────────────────────────────────────────────── */
+.section-art {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  content-visibility: auto;
+  mask-image: linear-gradient(transparent, #000 18%, #000 70%, transparent);
+}
+.section-art-drift { position: absolute; inset: -40px 0; }
+.route { stroke-dasharray: 1; animation: route 7s ease-in-out infinite; }
+@keyframes route {
+  0% { stroke-dashoffset: 1; }
+  35%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.ping { transform-box: fill-box; transform-origin: center; animation: ping-out 2.6s ease-out infinite; }
+@keyframes ping-out { to { transform: scale(5); opacity: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-art-drift { animation: drift linear both; animation-timeline: view(); }
+    @keyframes drift { from { transform: translateY(40px); } to { transform: translateY(-40px); } }
+  }
+}
+@media print { .section-art { display: none; } }
