@@ -127,7 +127,7 @@ export function TerminalSection() {
   };
 
   return (
-    <Section id="terminal">
+    <Section id="terminal" className="grid gap-x-12 lg:grid-cols-[1fr_1.7fr] lg:items-center">
       <SectionHeader
         index="10"
         eyebrow="Command center"
@@ -142,7 +142,7 @@ export function TerminalSection() {
             <span className="h-3 w-3 rounded-full bg-[#28c840]" />
             <span className="ml-3 font-mono text-xs text-faint">vivek@portfolio: ~</span>
           </div>
-          <div ref={body} className="h-80 overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:p-5" aria-live="polite">
+          <div ref={body} className="h-64 overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:p-5" aria-live="polite">
             {lines.map((l, i) => (
               <pre key={i} className={`whitespace-pre-wrap break-words ${l.kind === "in" ? "text-fg" : l.kind === "err" ? "text-red-400" : "text-muted"}`}>
                 {l.kind === "in" ? <><span className="text-lime">➜</span> <span className="text-cyan">~</span> {l.text}</> : l.text}
