@@ -40,9 +40,17 @@ export function getPosts(): PostMeta[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Gives each section heading an id and a link to itself, so a single section can be shared. */
+function linkHeadings(html: string) {
+  return html.replace(/<h([23])>(.*?)<\/h\1>/g, (_, level, inner) => {
+    const id = inner.replace(/<[^>]+>|&[^;]+;/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return `<h${level} id="${id}"><a href="#${id}">${inner}</a></h${level}>`;
+  });
+}
+
 export async function getPost(slug: string) {
   const file = `${slug}.md`;
   if (!/^[a-z0-9-]+$/.test(slug) || !fs.existsSync(path.join(DIR, file))) return null;
   const { meta, content } = read(file);
-  return { meta, html: await marked.parse(content) };
+  return { meta, html: linkHeadings(await marked.parse(content)) };
 }
