@@ -9,7 +9,7 @@ export function About() {
   return (
     <Section id="about">
       <SectionHeader index="07" eyebrow="About" title="Engineer first. Product thinker always." lede={about.mission} />
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="swipe gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4" tabIndex={0} aria-label="Career story">
         {about.story.map((p, i) => (
           <li key={years[i]}>
             <Reveal className="card card-hover h-full p-5">

@@ -159,6 +159,21 @@ html {
   12% { border-color: var(--color-ember); }
 }
 
+/* Card rows that swipe sideways on phones instead of stacking. */
+@media (max-width: 39.99rem) {
+  .swipe {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+  }
+  .swipe > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .swipe .reveal { animation: none; }
+}
+
 /* "+ n more" disclosures */
 .more-icon { transition: rotate 0.25s; }
 .more[open] .more-icon { rotate: 45deg; }
