@@ -118,6 +118,19 @@ html {
 .card-hover {
   transition: border-color 0.25s, translate 0.25s, background 0.25s;
 }
+/* A soft ember light that follows the pointer (position set by Spotlight.tsx). */
+.card-hover { position: relative; }
+.card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0), rgb(255 122 69 / 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.card-hover:hover::before { opacity: 1; }
 /* `translate` (not `transform`) so the lift composes with Framer Motion's inline transforms. */
 .card-hover:hover {
   translate: 0 -2px;
