@@ -88,7 +88,7 @@ export async function GitHubSection() {
         </Reveal>
       )}
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1.6fr]">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.6fr]">
         <Reveal className="card p-6">
           <p className="mb-5 text-sm font-medium">Languages across repositories</p>
           <ul className="space-y-4">
