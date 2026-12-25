@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Close, Send, Sparkle } from "./Icons";
 import { track } from "./PostHog";
+import type { ChatRequest } from "./ClientExtras";
 
 type Msg = { role: "user" | "assistant"; content: string; sources?: string[] };
 
@@ -29,16 +30,15 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-export function ChatWidget() {
-  const [open, setOpen] = useState(false);
+/** The chat panel. Opening, closing and the launcher button are handled by ClientExtras. */
+export function ChatWidget({ open, request, onClose }: { open: boolean; request: ChatRequest; onClose: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const launcherRef = useRef<HTMLButtonElement>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
+  const handled = useRef<ChatRequest | null>(null);
   const msgsRef = useRef<Msg[]>([]);
   msgsRef.current = msgs;
 
@@ -99,66 +99,36 @@ export function ChatWidget() {
     }
   }, [busy]);
 
+  // Ask the question the panel was opened with, once per request.
   useEffect(() => {
-    const onOpen = (e: Event) => {
-      openerRef.current = document.activeElement as HTMLElement | null;
-      setOpen(true);
-      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
-      if (q) setTimeout(() => ask(q), 150);
-    };
-    window.addEventListener("open-chat", onOpen);
-    return () => window.removeEventListener("open-chat", onOpen);
-  }, [ask]);
+    if (!request.question || handled.current === request) return;
+    const t = setTimeout(() => {
+      handled.current = request;
+      ask(request.question!);
+    }, 150);
+    return () => clearTimeout(t);
+  }, [request, ask]);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
   }, [msgs]);
 
-  // Move focus into the panel when it opens and hand it back when it closes, so
-  // keyboard users don't get dropped at the top of the page. The launcher is
-  // unmounted while the panel is open, so it is looked up again on close.
   useEffect(() => {
     if (!open) return;
     // On touch screens focus the panel itself: the on-screen keyboard would hide the starter questions.
     const touch = window.matchMedia("(pointer: coarse)").matches;
     (touch ? panelRef : inputRef).current?.focus({ preventScroll: true });
-    return () => {
-      const opener = openerRef.current;
-      openerRef.current = null;
-      setTimeout(() => {
-        const target = opener?.isConnected && opener !== document.body ? opener : launcherRef.current;
-        target?.focus({ preventScroll: true });
-      }, 0);
-    };
   }, [open]);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, onClose]);
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>
-        {!open && (
-          <motion.button
-            ref={launcherRef}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ delay: 1.2 }}
-            onClick={() => setOpen(true)}
-            className="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-line-strong bg-surface/90 py-2.5 pl-3 pr-4 text-sm shadow-2xl shadow-black/60 backdrop-blur-xl transition hover:border-ember/50"
-            aria-label="Ask about Vivek — open AI assistant"
-          >
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-ember text-black"><Sparkle className="h-3.5 w-3.5" /></span>
-            Ask about Vivek
-          </motion.button>
-        )}
-      </AnimatePresence>
-
       <AnimatePresence>
         {open && (
           <motion.div
@@ -180,7 +150,7 @@ export function ChatWidget() {
                   <p className="text-[11px] text-muted">Grounded in Vivek&apos;s resume, projects & GitHub</p>
                 </div>
               </div>
-              <button onClick={() => setOpen(false)} className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/5" aria-label="Close assistant">
+              <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/5" aria-label="Close assistant">
                 <Close />
               </button>
             </header>

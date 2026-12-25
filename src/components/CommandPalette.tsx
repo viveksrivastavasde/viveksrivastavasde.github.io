@@ -9,10 +9,10 @@ import { openChat } from "./ui";
 /** `keywords` are extra search terms that are not shown, e.g. "projects" for "Selected work". */
 type Item = { label: string; hint: string; keywords?: string; run: () => void };
 
-/** ⌘K / Ctrl+K palette for jumping around the site and firing actions. */
+/** ⌘K / Ctrl+K palette for jumping around the site and firing actions. ClientExtras mounts it on first use, so it starts open. */
 export function CommandPalette() {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [q, setQ] = useState("");
   const [i, setI] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
