@@ -9,7 +9,7 @@ export function BlogPreview() {
   if (!posts.length) return null;
   return (
     <Section id="writing">
-      <SectionHeader index="09" eyebrow="Writing" title="Notes from production." />
+      <SectionHeader eyebrow="Writing" title="Notes from production." />
       <div className={`grid gap-4 ${posts.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {posts.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.05}>

@@ -23,7 +23,6 @@ export function Experience() {
   return (
     <Section id="experience" art={<PayrollMapping />}>
       <SectionHeader
-        index="02"
         eyebrow="Experience"
         title="Five years. Four companies. From intern to team lead."
       />

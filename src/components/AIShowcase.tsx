@@ -53,7 +53,6 @@ export function AIShowcase() {
   return (
     <Section id="ai" art={<EmbeddingSpace />}>
       <SectionHeader
-        index="03"
         eyebrow="AI engineering"
         title={
           <>

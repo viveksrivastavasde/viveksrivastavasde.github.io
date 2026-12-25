@@ -5,7 +5,7 @@ import { Reveal, SectionHeader } from "./Reveal";
 export function Credentials() {
   return (
     <Section id="credentials">
-      <SectionHeader index="08" eyebrow="Recognition" title="Awards, certifications, education." />
+      <SectionHeader eyebrow="Recognition" title="Awards, certifications, education." />
       <div className="grid gap-4 lg:grid-cols-3">
         <Reveal className="card p-6 lg:col-span-2">
           <p className="eyebrow mb-5">Awards</p>

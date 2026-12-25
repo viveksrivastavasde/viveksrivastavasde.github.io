@@ -8,7 +8,7 @@ const years = ["2021", "2021–25", "2025–26", "2026 —"];
 export function About() {
   return (
     <Section id="about">
-      <SectionHeader index="07" eyebrow="About" title="Engineer first. Product thinker always." lede={about.mission} />
+      <SectionHeader eyebrow="About" title="Engineer first. Product thinker always." lede={about.mission} />
       <ol className="swipe gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4" tabIndex={0} aria-label="Career story">
         {about.story.map((p, i) => (
           <li key={years[i]}>

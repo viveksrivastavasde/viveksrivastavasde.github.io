@@ -51,7 +51,6 @@ export async function GitHubSection() {
   return (
     <Section id="github">
       <SectionHeader
-        index="06"
         eyebrow="GitHub"
         title="What I am building in the open."
         lede="Live from the GitHub API, plus the algorithm practice behind it."

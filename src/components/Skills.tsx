@@ -18,7 +18,6 @@ export function Skills() {
   return (
     <Section id="skills">
       <SectionHeader
-        index="05"
         eyebrow="Skills"
         title="Depth where it matters, breadth everywhere else."
         lede={

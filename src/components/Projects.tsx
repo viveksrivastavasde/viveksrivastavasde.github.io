@@ -39,7 +39,6 @@ export function Projects() {
   return (
     <Section id="work" art={<Blueprint />}>
       <SectionHeader
-        index="01"
         eyebrow="Selected work"
         title="Problems worth solving, with receipts."
         lede="Open any card for the problem, the architecture and what was hard about it."

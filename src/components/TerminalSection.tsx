@@ -129,7 +129,6 @@ export function TerminalSection() {
   return (
     <Section id="terminal" className="hidden gap-x-12 sm:grid lg:grid-cols-[1fr_1.7fr] lg:items-center">
       <SectionHeader
-        index="10"
         eyebrow="Command center"
         title="Prefer a terminal? Same."
         lede="A tiny shell over my profile. Try whoami, projects, skills ai, or ask followed by any question."

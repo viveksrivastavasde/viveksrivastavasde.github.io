@@ -70,7 +70,6 @@ export function Contact() {
   return (
     <Section id="contact" art={<RelocationMap />}>
       <SectionHeader
-        index="11"
         eyebrow="Contact"
         title={<>Let&apos;s build something that ships.</>}
         lede="Hiring for an AI, full-stack or backend role in Europe, the UK, the US, the UAE or remote? Tell me about the team and the problem."

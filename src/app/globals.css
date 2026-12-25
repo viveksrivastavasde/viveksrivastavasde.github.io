@@ -190,6 +190,10 @@ html {
   color: var(--color-muted);
 }
 
+/* Section numbers count only the sections on screen, so phones (no terminal) don't skip one. */
+main { counter-reset: section; }
+.section-no::before { counter-increment: section; content: counter(section, decimal-leading-zero); }
+
 /* In the components layer so colour utilities on a chip win over these defaults. */
 @layer components {
 .chip {
