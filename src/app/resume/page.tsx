@@ -79,7 +79,7 @@ export default function ResumePage() {
         </Section>
 
         <Section title="Selected Projects">
-          {projects.filter((p) => p.featured).map((p) => (
+          {projects.filter((p) => p.featured).slice(0, 5).map((p) => (
             <div key={p.slug} className="mb-2 break-inside-avoid">
               <p><strong>{p.title}</strong> — {p.stack.slice(0, 6).join(", ")}</p>
               <p>{p.solution} Impact: {p.impact.join("; ")}.</p>

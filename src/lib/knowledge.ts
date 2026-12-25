@@ -40,7 +40,7 @@ export function buildChunks(): Chunk[] {
     chunks.push({
       id: `proj-${p.slug}`,
       title: `Project: ${p.title}`,
-      text: `${p.title} — ${p.tagline} Problem: ${p.problem} Solution: ${p.solution} Challenges: ${p.challenges.join(" ")} Stack: ${p.stack.join(", ")}. Impact: ${p.impact.join("; ")}.${p.github ? ` GitHub: ${p.github}` : ""}${p.confidential ? " (Client work; code is confidential.)" : ""}`,
+      text: `${p.title} — ${p.tagline} Problem: ${p.problem} Solution: ${p.solution} Challenges: ${p.challenges.join(" ")} Stack: ${p.stack.join(", ")}. Impact: ${p.impact.join("; ")}.${p.live ? ` Live: ${p.live}` : ""}${p.github ? ` GitHub: ${p.github}` : ""}${p.confidential ? " (Client work; code is confidential.)" : ""}`,
     });
   }
   for (const c of caseStudies) {

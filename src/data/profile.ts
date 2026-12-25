@@ -374,7 +374,7 @@ export const projects: Project[] = [
       "Making intake replay-safe so a repeated n8n run never creates a duplicate case.",
     ],
     stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL / pgvector", "OpenAI API", "n8n", "Docker"],
-    impact: ["Top-1 policy retrieval 50% → 75% with reranking", "8 of 8 demo scenarios resolved correctly", "Demo runs on synthetic data"],
+    impact: ["Top-1 policy retrieval 50% → 75% with reranking", "8 of 8 demo invoices matched the expected finding", "Demo runs on synthetic data"],
     github: "https://github.com/Viv786ek/matchline-invoice-desk",
     cover: "/art/matchline.webp",
     featured: true,
