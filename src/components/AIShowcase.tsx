@@ -12,37 +12,31 @@ const capabilities = [
   {
     title: "Retrieval-Augmented Generation",
     tag: "RAG",
-    body: "Production RAG on PGVector and FAISS: chunking strategy per document type, hybrid retrieval, permission-aware filtering and cited answers.",
     proof: "+35% retrieval quality on a 1M-user platform",
   },
   {
     title: "Agentic workflows",
     tag: "LangGraph",
-    body: "Stateful agent graphs with tool selection, confidence thresholds and human-in-the-loop gates that operations teams actually trust.",
     proof: "−40% manual processing effort",
   },
   {
     title: "LLM product engineering",
     tag: "OpenAI · Claude",
-    body: "Streaming chat UIs, structured outputs, prompt chaining, fallbacks and cost-aware model routing — the parts between the API and the user.",
     proof: "Plan generation: days → under 3 s",
   },
   {
     title: "MCP & tool use",
     tag: "MCP",
-    body: "Typed tool calling and tool selection inside agent workflows, and building with the Model Context Protocol to connect models to real systems safely.",
     proof: "Tool selection in production LangGraph agents",
   },
   {
     title: "Prompt engineering & evals",
     tag: "Quality",
-    body: "Labelled question sets, retrieval metrics and regression checks so prompt changes are measured, not vibes-based.",
     proof: "DeepLearning.AI certified (2024)",
   },
   {
     title: "Secure, observable AI",
     tag: "Production",
-    body: "OAuth 2.0/OIDC, PII masking, rate limits, OpenTelemetry tracing and spend controls built in from day one.",
     proof: "Shipped inside a regulated IAM platform",
   },
 ];
@@ -65,7 +59,7 @@ export function AIShowcase() {
             GenAI that ships — <span className="text-ember">not just demos.</span>
           </>
         }
-        lede="I've been putting LLMs into production since 2023: first search relevance at BridgeNext, then RAG and agent automation on a telecom identity platform, now enterprise GenAI end to end."
+        lede="LLM features in production since 2023: search relevance first, then RAG and agents on a telecom identity platform, now code generation for payroll migration."
       />
 
       <Reveal className="card mb-6 overflow-hidden p-4 sm:p-8">
@@ -93,11 +87,10 @@ export function AIShowcase() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {capabilities.map((c, i) => (
           <Reveal key={c.title} delay={i * 0.05}>
-            <article className="card card-hover flex h-full flex-col p-6">
-              <span className="chip w-fit border-ember/30 text-ember">{c.tag}</span>
-              <h3 className="mt-4 font-medium">{c.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{c.body}</p>
-              <p className="mt-5 border-t border-line pt-4 font-mono text-xs text-fg/70">{c.proof}</p>
+            <article className="card card-hover flex h-full flex-col p-5">
+              <p className="font-mono text-[11px] text-ember">{c.tag}</p>
+              <h3 className="mt-2 font-medium">{c.title}</h3>
+              <p className="mt-1.5 text-sm text-muted">{c.proof}</p>
             </article>
           </Reveal>
         ))}
