@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/profile";
+import Image from "next/image";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { Section } from "./Section";
 import { useLens } from "./ui";
@@ -17,14 +18,20 @@ const filters = [
   { key: "frontend", label: "Frontend" },
 ] as const;
 
+/** How many cards the "All" view shows before the visitor asks for more. */
+const PREVIEW = 7;
+
 export function Projects() {
   const { lens } = useLens();
   const [filter, setFilter] = useState<(typeof filters)[number]["key"]>("all");
   const [open, setOpen] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
-  const list = projects
+  const matching = projects
     .filter((p) => filter === "all" || p.category === filter)
     .sort((a, b) => Number(b.lens.includes(lens)) - Number(a.lens.includes(lens)) || Number(!!b.featured) - Number(!!a.featured));
+  const list = filter === "all" && !showAll ? matching.slice(0, PREVIEW) : matching;
+  const hidden = matching.length - list.length;
 
   return (
     <Section id="work">
@@ -32,7 +39,7 @@ export function Projects() {
         index="05"
         eyebrow="Selected work"
         title="Problems worth solving, with receipts."
-        lede="Each project opens into problem, solution, architecture, challenges and impact. Client work is described without confidential detail."
+        lede="Open any card for the problem, the architecture and what was hard about it."
       />
       <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
         {filters.map((f) => (
@@ -49,7 +56,7 @@ export function Projects() {
         ))}
       </div>
 
-      <motion.div layout className="grid gap-4 md:grid-cols-2">
+      <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
             <motion.button
@@ -63,45 +70,79 @@ export function Projects() {
                 setOpen(p);
                 track("project_open", { slug: p.slug });
               }}
-              className={`card card-hover group flex flex-col p-6 text-left sm:p-7 ${i === 0 && filter === "all" ? "md:col-span-2" : ""}`}
+              className={`card card-hover group flex flex-col overflow-hidden text-left ${i === 0 && filter === "all" ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.25fr_1fr]" : ""}`}
             >
+              <Cover project={p} large={i === 0 && filter === "all"} />
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="mb-3 flex flex-wrap gap-2">
-                    {p.lens.includes(lens) && <span className="chip border-ember/40 text-ember">Relevant to your role</span>}
-                    {p.confidential && <span className="chip">Client work</span>}
-                  </div>
-                  <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
+                  <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-faint">
+                    {p.live ? <span className="text-lime">● Live</span> : p.confidential ? "Client work" : p.github ? "Open source" : "Research"}
+                  </p>
+                  <h3 className={`font-semibold tracking-tight ${i === 0 && filter === "all" ? "text-xl sm:text-2xl" : "text-base"}`}>{p.title}</h3>
                   <p className="mt-1.5 text-sm text-muted">{p.tagline}</p>
                 </div>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition group-hover:rotate-45 group-hover:border-ember/50 group-hover:text-ember">
                   <ArrowUpRight />
                 </span>
               </div>
-              {i === 0 && filter === "all" && (
-                <div className="mx-auto mt-6 hidden w-full max-w-2xl sm:block">
-                  <ArchitectureDiagram nodes={p.architecture.nodes} />
-                </div>
-              )}
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-                {p.impact.slice(0, 3).map((m) => (
+              <ul className="mt-4 flex flex-1 flex-wrap content-start gap-x-5 gap-y-1.5">
+                {p.impact.slice(0, i === 0 && filter === "all" ? 3 : 2).map((m) => (
                   <li key={m} className="font-mono text-xs text-fg/80">
                     <span aria-hidden="true" className="text-ember">▲</span> {m}
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {p.stack.slice(0, 6).map((s) => (
-                  <span key={s} className="chip">{s}</span>
-                ))}
+              <p className="mt-4 truncate border-t border-line pt-3 text-xs text-muted">{p.stack.slice(0, 5).join(" · ")}</p>
               </div>
             </motion.button>
           ))}
         </AnimatePresence>
       </motion.div>
 
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mx-auto mt-6 block rounded-full border border-line-strong px-5 py-2.5 text-sm text-muted transition-colors hover:border-ember/50 hover:text-fg"
+        >
+          Show {hidden} more projects
+        </button>
+      )}
+
       <ProjectDialog project={open} onClose={() => setOpen(null)} />
     </Section>
+  );
+}
+
+/** Card artwork: a real screenshot when there is one, otherwise the system's own pipeline. */
+function Cover({ project: p, large }: { project: Project; large: boolean }) {
+  const frame = `relative overflow-hidden border-line bg-bg ${large ? "border-b lg:border-b-0 lg:border-r" : "border-b"}`;
+  if (p.cover) {
+    return (
+      <div className={`${frame} aspect-video`}>
+        <Image
+          src={p.cover}
+          alt=""
+          width={960}
+          height={540}
+          sizes={large ? "(min-width: 1024px) 620px, 95vw" : "(min-width: 1024px) 370px, (min-width: 640px) 48vw, 95vw"}
+          className="h-full w-full object-cover object-top opacity-90 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+        />
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden="true" className={`${frame} cover-grid grid aspect-video place-items-center px-5`}>
+      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2.5">
+        {p.architecture.nodes.map((n, i) => (
+          <span key={n} className="flex items-center gap-1.5">
+            {i > 0 && <span className="text-xs text-ember/70">→</span>}
+            <span className="cover-node" style={{ animationDelay: `${i * 0.45}s` }}>{n}</span>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -197,7 +238,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
                 </ul>
               </div>
               <div>
-                <p className="eyebrow mb-3">Business impact</p>
+                <p className="eyebrow mb-3">Results</p>
                 <ul className="space-y-2">
                   {project.impact.map((m) => (
                     <li key={m} className="font-mono text-sm text-fg/90">
@@ -228,6 +269,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
                   Live demo <ArrowUpRight />
                 </a>
               )}
+              {project.sourceNote && <p className="text-xs text-muted">{project.sourceNote}</p>}
               {project.confidential && (
                 <p className="text-xs text-muted">Client work — source and live system are private. Happy to walk through the design in an interview.</p>
               )}
