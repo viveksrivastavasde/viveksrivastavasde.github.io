@@ -171,6 +171,8 @@ html {
   color: var(--color-muted);
 }
 
+/* In the components layer so colour utilities on a chip win over these defaults. */
+@layer components {
 .chip {
   display: inline-flex;
   align-items: center;
@@ -182,6 +184,7 @@ html {
   color: var(--color-muted);
   background: rgb(255 255 255 / 0.02);
   white-space: nowrap;
+}
 }
 
 .prose-blog {

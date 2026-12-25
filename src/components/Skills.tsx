@@ -6,8 +6,8 @@ import { Section } from "./Section";
 import { useLens } from "./ui";
 import { Reveal, SectionHeader } from "./Reveal";
 
-/** Skills at this level or above are marked as everyday tools. */
-const EVERYDAY = 90;
+/** Skills rated at this level or above are highlighted. */
+const STRONGEST = 90;
 
 /** Every skill group at once. The group for the chosen role moves to the front and grows. */
 export function Skills() {
@@ -23,7 +23,7 @@ export function Skills() {
         title="Depth where it matters, breadth everywhere else."
         lede={
           <>
-            Ordered for a <span className="text-fg">{lensLabel}</span> role. Highlighted skills are the ones I use every day.
+            Ordered for a <span className="text-fg">{lensLabel}</span> role. Highlighted skills are my strongest.
           </>
         }
       />
@@ -34,9 +34,9 @@ export function Skills() {
               <h3 className="text-sm font-medium">{g.name}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {g.skills.map((s) => (
-                  <li key={s.name} className={`chip ${s.level >= EVERYDAY ? "border-ember/40 bg-ember-soft text-fg" : ""}`}>
+                  <li key={s.name} className={`chip ${s.level >= STRONGEST ? "border-ember/40 bg-ember-soft text-fg" : ""}`}>
                     {s.name}
-                    {s.level >= EVERYDAY && <span className="sr-only"> (everyday tool)</span>}
+                    {s.level >= STRONGEST && <span className="sr-only"> (strongest)</span>}
                   </li>
                 ))}
               </ul>
