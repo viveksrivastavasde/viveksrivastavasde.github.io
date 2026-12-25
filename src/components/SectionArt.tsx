@@ -47,3 +47,50 @@ export function RelocationMap() {
     </SectionArt>
   );
 }
+
+/** Small seeded generator, so server and client draw the same points. */
+function seeded(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+}
+
+const QUERY = [1010, 210];
+const CLUSTERS = [
+  { x: 1040, y: 230, spread: 90, n: 34, fill: "#ff7a45" },
+  { x: 160, y: 170, spread: 120, n: 44, fill: "#7dd3fc" },
+  { x: 1230, y: 640, spread: 130, n: 44, fill: "#9a9ca6" },
+  { x: 230, y: 700, spread: 140, n: 44, fill: "#b5f05a" },
+];
+const rand = seeded(42);
+const POINTS = CLUSTERS.flatMap((c) =>
+  Array.from({ length: c.n }, () => {
+    const angle = rand() * Math.PI * 2;
+    const r = Math.sqrt(-2 * Math.log(rand() || 0.01)) * c.spread * 0.6;
+    return { x: Math.round(c.x + Math.cos(angle) * r), y: Math.round(c.y + Math.sin(angle) * r), fill: c.fill };
+  }),
+);
+const NEAREST = [...POINTS].sort((a, b) => Math.hypot(a.x - QUERY[0], a.y - QUERY[1]) - Math.hypot(b.x - QUERY[0], b.y - QUERY[1])).slice(0, 6);
+
+/** AI: an embedding space, with one query finding its six nearest neighbours. */
+export function EmbeddingSpace() {
+  return (
+    <SectionArt>
+      <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" className="h-full w-full opacity-50">
+        {CLUSTERS.map((c) => (
+          <path
+            key={c.fill}
+            d={POINTS.filter((p) => p.fill === c.fill).map((p) => `M${p.x} ${p.y}h0`).join("")}
+            stroke={c.fill} strokeWidth="4" strokeLinecap="round" strokeOpacity="0.6"
+          />
+        ))}
+        {NEAREST.map((p, i) => (
+          <line key={i} x1={QUERY[0]} y1={QUERY[1]} x2={p.x} y2={p.y} stroke="#ff7a45" pathLength={1} className="route" style={{ animationDelay: `${i * 0.2}s` }} />
+        ))}
+        <circle cx={QUERY[0]} cy={QUERY[1]} r="7" fill="#fff" />
+        <circle cx={QUERY[0]} cy={QUERY[1]} r="7" fill="none" stroke="#fff" className="ping" />
+      </svg>
+    </SectionArt>
+  );
+}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { systemDesigns } from "@/data/profile";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { Section } from "./Section";
+import { EmbeddingSpace } from "./SectionArt";
 import { openChat } from "./ui";
 import { Reveal, SectionHeader } from "./Reveal";
 import { Sparkle } from "./Icons";
@@ -50,7 +51,7 @@ const prompts = [
 export function AIShowcase() {
   const [pattern, setPattern] = useState(0);
   return (
-    <Section id="ai">
+    <Section id="ai" art={<EmbeddingSpace />}>
       <SectionHeader
         index="03"
         eyebrow="AI engineering"
