@@ -55,8 +55,7 @@ export function ChatWidget() {
     const answerLocally = async () => {
       const { retrieve, localAnswer } = await import("@/lib/knowledge");
       const chunks = retrieve(q, 6);
-      const full = localAnswer(q, chunks);
-      const sources = chunks.map((c) => c.title);
+      const { text: full, sources } = localAnswer(q, chunks);
       const words = full.split(/(\s+)/);
       for (let i = 0; i <= words.length; i += 6) {
         setMsgs((m) => [...m.slice(0, -1), { role: "assistant", content: words.slice(0, i).join(""), sources }]);

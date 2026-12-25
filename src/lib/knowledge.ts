@@ -126,37 +126,45 @@ const CONTACT = /\b(e-?mail|contact|reach|phone|linkedin)\b/i;
  * Extractive answer with no LLM: picks the sentences that best match the
  * question from the retrieved chunks. Used on the static (GitHub Pages) build
  * and as a fallback on the server. It can only quote the profile, so it never
- * invents anything.
+ * invents anything. `sources` lists only the chunks the answer quotes.
  */
-export function localAnswer(question: string, chunks: Chunk[]) {
+export function localAnswer(question: string, chunks: Chunk[]): { text: string; sources: string[] } {
   const q = new Set(queryTerms(question));
   const relevant = chunks.filter((c) => c.id !== "summary");
 
   // Questions that name no topic ("a 30-second summary for a hiring manager") get a crafted overview.
   if ([...q].every((t) => GENERIC.has(t))) {
-    return [
+    const text = [
       `**${person.name}** — ${person.role}.`,
       person.positioning,
       `Highlights: ${metrics.slice(0, 4).map((m) => `**${m.value}** ${m.label}`).join(" · ")}.`,
       `Most recently ${experience[0].role} at ${experience[0].company}; before that Concentrix Catalyst (T-Mobile IAM platform) and BridgeNext.`,
       `${person.availability}.`,
     ].join("\n\n");
+    return { text, sources: [chunks.find((c) => c.id === "summary")?.title ?? "Summary"] };
   }
 
-  const unknown = `That isn't in Vivek's profile, so I won't guess. The quickest way to find out is to ask: ${person.email}.`;
+  const unknown = {
+    text: `That isn't in Vivek's profile, so I won't guess. The quickest way to find out is to ask: ${person.email}.`,
+    sources: [],
+  };
   if (UNSTATED.test(question)) return unknown;
-  if (CONTACT.test(question)) return `Email **${person.email}** or message Vivek on LinkedIn: ${person.socials.linkedin}`;
+  if (CONTACT.test(question)) {
+    return { text: `Email **${person.email}** or message Vivek on LinkedIn: ${person.socials.linkedin}`, sources: [] };
+  }
 
   if (CURRENT_JOB.test(question)) {
     const e = experience[0];
-    return `**${e.role}** at ${e.company} (${e.period}).\n\n${e.summary}\n\n• ${e.highlights[0]}`;
+    return {
+      text: `**${e.role}** at ${e.company} (${e.period}).\n\n${e.summary}\n\n• ${e.highlights[0]}`,
+      sources: [`${e.role} at ${e.company}`],
+    };
   }
 
   // FAQ matches already hold a complete, reviewed answer: return it whole.
   const faqHit = relevant[0]?.id.startsWith("faq-") ? faq.find((f) => relevant[0].title === f.q) : undefined;
-  if (faqHit) return `${faqHit.a}
-
-Anything else? Email ${person.email}.`;
+  const signOff = `Anything else? Email ${person.email}.`;
+  if (faqHit) return { text: `${faqHit.a}\n\n${signOff}`, sources: [faqHit.q] };
 
   type S = { text: string; title: string; score: number; hits: number; order: number };
   const sentences: S[] = [];
@@ -180,9 +188,8 @@ Anything else? Email ${person.email}.`;
     .sort((a, b) => a.order - b.order);
   if (!best.length) return unknown;
 
-  return [
-    ...best.map((s) => `• ${s.text}`),
-    `
-Anything else? Email ${person.email}.`,
-  ].join("\n");
+  return {
+    text: [...best.map((s) => `• ${s.text}`), `\n${signOff}`].join("\n"),
+    sources: [...new Set(best.map((s) => s.title))],
+  };
 }

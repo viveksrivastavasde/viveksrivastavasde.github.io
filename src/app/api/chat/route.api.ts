@@ -119,19 +119,20 @@ export async function POST(req: Request) {
   const question = messages.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" ");
   const chunks = retrieve(question, 6);
   const context = contextBlock(chunks);
+  const useModel = Boolean(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY);
+  const local = useModel ? null : localAnswer(last.content, chunks);
   const headers = {
     "Content-Type": "text/plain; charset=utf-8",
     "Cache-Control": "no-store",
-    "x-sources": encodeURIComponent(JSON.stringify(chunks.map((c) => c.title))),
+    "x-sources": encodeURIComponent(JSON.stringify(local ? local.sources : chunks.map((c) => c.title))),
   };
 
   let iter: AsyncIterable<string>;
-  if (process.env.ANTHROPIC_API_KEY) iter = anthropicStream(messages, context);
-  else if (process.env.OPENAI_API_KEY) iter = openaiStream(messages, context);
-  else {
+  if (local) {
     iter = (async function* () {
-      yield localAnswer(last.content, chunks);
+      yield local.text;
     })();
-  }
+  } else if (process.env.ANTHROPIC_API_KEY) iter = anthropicStream(messages, context);
+  else iter = openaiStream(messages, context);
   return new Response(textStream(iter), { headers });
 }
