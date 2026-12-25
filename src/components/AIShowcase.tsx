@@ -102,8 +102,12 @@ export function AIShowcase() {
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-lg">
               <p className="eyebrow">Try it</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">This site has a RAG assistant trained on my career.</h3>
-              <p className="mt-2 text-sm text-muted">BM25 retrieval over my profile, grounded generation with Claude, streamed to your screen. It refuses to invent experience.</p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight">This site has an assistant grounded in my career.</h3>
+              <p className="mt-2 text-sm text-muted">
+                {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1"
+                  ? "BM25 retrieval over my profile, running in your browser. It quotes the lines that answer you, names their source and says so when it doesn't know."
+                  : "BM25 retrieval over my profile, grounded generation with Claude, streamed to your screen. It refuses to invent experience."}
+              </p>
             </div>
             <div className="flex flex-col gap-2">
               {prompts.map((p) => (

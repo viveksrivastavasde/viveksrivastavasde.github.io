@@ -53,7 +53,7 @@ export async function GitHubSection() {
       <SectionHeader
         eyebrow="GitHub"
         title="What I am building in the open."
-        lede="Live from the GitHub API, plus the algorithm practice behind it."
+        lede="From the GitHub API, refreshed daily, plus the algorithm practice behind it."
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

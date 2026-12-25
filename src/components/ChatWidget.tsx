@@ -147,7 +147,7 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-ember text-black"><Sparkle className="h-4 w-4" /></span>
                 <div>
                   <p className="text-sm font-medium">Vivek&apos;s AI assistant</p>
-                  <p className="text-[11px] text-muted">Grounded in Vivek&apos;s resume, projects & GitHub</p>
+                  <p className="text-[11px] text-muted">Grounded in Vivek&apos;s resume & projects</p>
                 </div>
               </div>
               <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/5" aria-label="Close assistant">
@@ -212,7 +212,11 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
                   <Send />
                 </button>
               </div>
-              <p className="mt-2 text-center text-[10px] text-faint">AI can make mistakes — verify key facts with Vivek.</p>
+              <p className="mt-2 text-center text-[10px] text-faint">
+                {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1"
+                  ? "Answers come straight from Vivek's profile, not a language model."
+                  : "AI can make mistakes — verify key facts with Vivek."}
+              </p>
             </form>
           </motion.div>
         )}
