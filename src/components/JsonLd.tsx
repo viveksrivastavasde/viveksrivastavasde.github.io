@@ -1,6 +1,6 @@
-import { certifications, education, experience, faq, person, site, skillGroups } from "@/data/profile";
+import { certifications, education, experience, person, site, skillGroups } from "@/data/profile";
 
-/** Person + ProfilePage + WebSite + FAQ structured data for rich results. */
+/** Who the site is about, on every page. */
 export function JsonLd() {
   const graph = {
     "@context": "https://schema.org",
@@ -27,34 +27,39 @@ export function JsonLd() {
         sameAs: Object.values(person.socials),
       },
       {
-        "@type": "ProfilePage",
-        "@id": `${site.url}/#profile`,
-        url: site.url,
-        name: site.title,
-        mainEntity: { "@id": `${site.url}/#person` },
-        inLanguage: "en",
-      },
-      {
         "@type": "WebSite",
         "@id": `${site.url}/#website`,
         url: site.url,
         name: site.name,
         publisher: { "@id": `${site.url}/#person` },
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faq.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
     ],
   };
+  return <Script data={graph} />;
+}
+
+/** Marks the home page, and only the home page, as the person's profile. */
+export function ProfilePageJsonLd() {
+  return (
+    <Script
+      data={{
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": `${site.url}/#profile`,
+        url: site.url,
+        name: site.title,
+        mainEntity: { "@id": `${site.url}/#person` },
+        inLanguage: "en",
+      }}
+    />
+  );
+}
+
+function Script({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

@@ -112,7 +112,7 @@ The site deploys automatically to **https://viveksrivastavasde.github.io** on ev
 5. **Custom domain**: in Project → Settings → Domains, add `yourname.dev`. Point an `A` record to `76.76.21.21` (apex) or a `CNAME` to `cname.vercel-dns.com` (www). HTTPS is automatic. Then update `NEXT_PUBLIC_SITE_URL` and redeploy.
 6. **Resend**: verify your domain at resend.com, then set `CONTACT_FROM_EMAIL=Portfolio <hello@yourdomain>`.
 7. **Search Console**: add the domain at search.google.com/search-console, submit `https://yourdomain/sitemap.xml`, and request indexing for `/` and `/resume`.
-8. **Verify**: run PageSpeed Insights on the live URL, the Rich Results Test (Person, FAQ, BlogPosting) and the opengraph.xyz preview.
+8. **Verify**: run PageSpeed Insights on the live URL, the Rich Results Test (ProfilePage, BlogPosting) and the opengraph.xyz preview.
 
 Every push to `main` deploys to production, and pull requests get preview URLs.
 

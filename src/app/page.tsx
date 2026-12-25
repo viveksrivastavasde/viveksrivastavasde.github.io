@@ -8,6 +8,7 @@ import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { GitHubSection } from "@/components/GitHubSection";
 import { Hero } from "@/components/Hero";
+import { ProfilePageJsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
@@ -19,6 +20,7 @@ export const revalidate = 21600; // GitHub data refreshes every 6 hours
 export default function Home() {
   return (
     <LensProvider>
+      <ProfilePageJsonLd />
       <Nav />
       <main id="main">
         <Hero />
