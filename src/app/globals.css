@@ -146,6 +146,10 @@ html {
   12% { border-color: var(--color-ember); }
 }
 
+/* "+ n more" disclosures */
+.more-icon { transition: rotate 0.25s; }
+.more[open] .more-icon { rotate: 45deg; }
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;

@@ -2,14 +2,29 @@ import { experience } from "@/data/profile";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
 
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-3 space-y-2.5">
+      {items.map((h) => (
+        <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted">
+          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden="true" />
+          {h}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Each role leads with its strongest points; the rest stay one click away. */
+const LEAD = 3;
+
 export function Experience() {
   return (
     <Section id="experience">
       <SectionHeader
         index="03"
         eyebrow="Experience"
-        title="Five years. Four companies. Every bullet has a number."
-        lede="From intern to owning GenAI delivery on a platform with a million users."
+        title="Five years. Four companies. From intern to team lead."
       />
       <ol className="relative space-y-6 border-l border-line pl-6 sm:pl-10">
         {experience.map((e, i) => (
@@ -33,14 +48,16 @@ export function Experience() {
                   <p className="shrink-0 font-mono text-xs text-faint">{e.period}</p>
                 </header>
                 <p className="mt-4 text-sm leading-relaxed text-fg/80">{e.summary}</p>
-                <ul className="mt-4 space-y-2.5">
-                  {e.highlights.map((h) => (
-                    <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden="true" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
+                <Bullets items={e.highlights.slice(0, LEAD)} />
+                {e.highlights.length > LEAD && (
+                  <details className="more mt-3">
+                    <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-md text-xs text-ember [&::-webkit-details-marker]:hidden">
+                      <span className="more-icon" aria-hidden="true">+</span> {e.highlights.length - LEAD} more
+                      <span className="sr-only"> highlights from {e.company}</span>
+                    </summary>
+                    <Bullets items={e.highlights.slice(LEAD)} />
+                  </details>
+                )}
                 <div className="mt-5 flex flex-wrap items-center gap-2">
                   {e.stack.map((s) => (
                     <span key={s} className="chip">{s}</span>
