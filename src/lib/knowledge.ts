@@ -109,6 +109,10 @@ const GENERIC = new Set(
   "30 60 second seconds minute give short quick brief summary summarise summarize overview introduce introduction intro background pitch profile hiring manager recruiter developer engineer candidate person guy".split(" "),
 );
 
+/** Things recruiters ask that the profile deliberately leaves out. */
+const UNSTATED = /\b(salary|compensation|ctc|pay expectations?|day rate|notice period|start date|how soon)\b/i;
+const CONTACT = /\b(e-?mail|contact|reach|phone|linkedin)\b/i;
+
 /**
  * Extractive answer with no LLM: picks the sentences that best match the
  * question from the retrieved chunks. Used on the static (GitHub Pages) build
@@ -120,7 +124,7 @@ export function localAnswer(question: string, chunks: Chunk[]) {
   const relevant = chunks.filter((c) => c.id !== "summary");
 
   // Questions that name no topic ("a 30-second summary for a hiring manager") get a crafted overview.
-  if (!relevant.length || [...q].every((t) => GENERIC.has(t))) {
+  if ([...q].every((t) => GENERIC.has(t))) {
     return [
       `**${person.name}** — ${person.role}.`,
       person.positioning,
@@ -130,6 +134,10 @@ export function localAnswer(question: string, chunks: Chunk[]) {
     ].join("\n\n");
   }
 
+  const unknown = `That isn't in Vivek's profile, so I won't guess. The quickest way to find out is to ask: ${person.email}.`;
+  if (UNSTATED.test(question)) return unknown;
+  if (CONTACT.test(question)) return `Email **${person.email}** or message Vivek on LinkedIn: ${person.socials.linkedin}`;
+
   // FAQ matches already hold a complete, reviewed answer: return it whole.
   const faqHit = relevant[0]?.id.startsWith("faq-") ? faq.find((f) => relevant[0].title === f.q) : undefined;
   if (faqHit) return `${faqHit.a}
@@ -138,7 +146,9 @@ Anything else? Email ${person.email}.`;
 
   type S = { text: string; title: string; score: number; hits: number; order: number };
   const sentences: S[] = [];
-  relevant.forEach((c, ci) => {
+  // The summary is only quoted when nothing more specific matched, e.g. for spoken languages.
+  const pool = relevant.length ? relevant : chunks;
+  pool.forEach((c, ci) => {
     c.text
       .split(/(?<=[.!?])\s+(?=[A-Z])/)
       .filter((t) => t.length > 25 && !t.trim().endsWith("?"))
@@ -146,7 +156,7 @@ Anything else? Email ${person.email}.`;
         const toks = tokenize(text);
         const hits = toks.filter((t) => q.has(t) || [...q].some((w) => w.length > 3 && t.startsWith(w))).length;
         // Earlier chunks are better matches; small boost keeps their sentences first.
-        sentences.push({ text, title: c.title, score: hits + (relevant.length - ci) * 0.15, hits, order: ci * 100 + si });
+        sentences.push({ text, title: c.title, score: hits + (pool.length - ci) * 0.15, hits, order: ci * 100 + si });
       });
   });
   const best = sentences
@@ -154,10 +164,10 @@ Anything else? Email ${person.email}.`;
     .sort((a, b) => b.score - a.score)
     .slice(0, 4)
     .sort((a, b) => a.order - b.order);
-  const picked = best.length ? best : sentences.sort((a, b) => a.order - b.order).slice(0, 3);
+  if (!best.length) return unknown;
 
   return [
-    ...picked.map((s) => `• ${s.text}`),
+    ...best.map((s) => `• ${s.text}`),
     `
 Anything else? Email ${person.email}.`,
   ].join("\n");
