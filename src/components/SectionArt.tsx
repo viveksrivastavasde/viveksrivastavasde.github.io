@@ -59,7 +59,7 @@ function seeded(seed: number) {
 const QUERY = [1130, 190];
 const CLUSTERS = [
   { x: 1140, y: 200, spread: 95, n: 40, fill: "#ff7a45" },
-  { x: 160, y: 170, spread: 120, n: 44, fill: "#7dd3fc" },
+  { x: 40, y: 420, spread: 110, n: 44, fill: "#7dd3fc" },
   { x: 1230, y: 640, spread: 130, n: 44, fill: "#9a9ca6" },
   { x: 230, y: 700, spread: 140, n: 44, fill: "#b5f05a" },
 ];
@@ -102,10 +102,10 @@ const TARGET = ["employee_id", "pay_date", "gross_pay", "deduction_amt", "accoun
 export function PayrollMapping() {
   return (
     <SectionArt className="hidden lg:block">
-      <svg viewBox="0 0 560 270" className="absolute right-[max(2rem,calc(50%-34.5rem))] top-[88px] w-[500px] opacity-80" fontFamily="var(--font-mono)" fontSize="12">
+      <svg viewBox="0 0 560 226" className="absolute right-[max(2rem,calc(50%-34.5rem))] top-[84px] w-[500px] opacity-80" fontFamily="var(--font-mono)" fontSize="12">
         {SOURCE.map((s, i) => {
-          const y0 = 18 + ((i * 3) % 8) * 33;
-          const y1 = 18 + i * 33;
+          const y0 = 12 + ((i * 3) % 8) * 28;
+          const y1 = 12 + i * 28;
           const d = `M84 ${y0}C220 ${y0} 280 ${y1} 424 ${y1}`;
           return (
             <g key={s}>

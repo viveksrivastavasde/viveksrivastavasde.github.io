@@ -303,7 +303,7 @@ html {
   overflow: hidden;
   pointer-events: none;
   content-visibility: auto;
-  mask-image: linear-gradient(transparent, #000 7%, #000 85%, transparent);
+  mask-image: linear-gradient(transparent, #000 90px, #000 85%, transparent);
 }
 .section-art-drift { position: absolute; inset: -40px 0; }
 .blueprint {
