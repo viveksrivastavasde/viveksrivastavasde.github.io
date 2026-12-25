@@ -448,7 +448,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "FastAPI", "sentence-transformers", "Cross-encoder", "BM25", "PostgreSQL / pgvector", "Docker"],
     impact: ["Hybrid NDCG@3 0.949 → 0.996 with a cross-encoder", "4 retrieval strategies compared", "20-question synthetic benchmark"],
-    sourceNote: "The repository is private for now — happy to share access or walk through it.",
+    github: "https://github.com/Viv786ek/reliable-rag-evaluation-framework",
     featured: true,
   },
   {
