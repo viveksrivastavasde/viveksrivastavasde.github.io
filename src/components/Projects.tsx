@@ -60,7 +60,8 @@ export function Projects() {
       </div>
 
       <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+        {/* initial={false}: the first cards are in the HTML and must not wait for JavaScript to appear. */}
+        <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p, i) => (
             <motion.button
               layout

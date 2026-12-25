@@ -81,7 +81,7 @@ export function Hero() {
               ))}
             </div>
             <div className="mt-4 min-h-[3rem] max-w-xl" aria-live="polite">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.p
                   key={active.key}
                   initial={{ opacity: 0, y: 6 }}

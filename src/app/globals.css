@@ -159,6 +159,10 @@ html {
   12% { border-color: var(--color-ember); }
 }
 
+/* Architecture diagram steps fade in one after another. */
+.arch-node { cursor: default; animation: node-in 0.4s ease-out both; }
+@keyframes node-in { from { opacity: 0; } }
+
 /* Card rows that swipe sideways on phones instead of stacking. */
 @media (max-width: 39.99rem) {
   .swipe {
@@ -284,7 +288,7 @@ html {
 }
 /* Print every section, including ones not scrolled into view, and give gradient headings solid ink. */
 @media print {
-  .reveal, .enter, .enter-fade { animation: none; }
+  .reveal, .enter, .enter-fade, .arch-node { animation: none; }
   .text-gradient { background: none; color: #111; }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

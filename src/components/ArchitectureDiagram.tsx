@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -55,15 +55,12 @@ export function ArchitectureDiagram({ nodes, accent = "#ff7a45" }: { nodes: stri
         const on = hover === i;
         const w = Math.min(136, Math.max(84, nodes[i].length * 7.2 + 30));
         return (
-          <motion.g
+          <g
             key={nodes[i]}
-            initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08, duration: 0.4 }}
+            className="arch-node"
             onMouseEnter={() => setHover(i)}
             onMouseLeave={() => setHover(null)}
-            style={{ cursor: "default" }}
+            style={{ animationDelay: `${i * 0.08}s` }}
           >
             <rect
               x={p.x - w / 2}
@@ -88,7 +85,7 @@ export function ArchitectureDiagram({ nodes, accent = "#ff7a45" }: { nodes: stri
             >
               {nodes[i]}
             </text>
-          </motion.g>
+          </g>
         );
       })}
     </svg>
