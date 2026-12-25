@@ -28,9 +28,11 @@ export function Projects() {
   const [open, setOpen] = useState<Project | null>(null);
   const [showAll, setShowAll] = useState(false);
 
+  // Fit for the chosen role and flagship status count equally; ties keep the order in profile.ts.
+  const score = (p: Project) => Number(p.lens.includes(lens)) + Number(!!p.featured);
   const matching = projects
     .filter((p) => filter === "all" || p.category === filter)
-    .sort((a, b) => Number(b.lens.includes(lens)) - Number(a.lens.includes(lens)) || Number(!!b.featured) - Number(!!a.featured));
+    .sort((a, b) => score(b) - score(a));
   const list = filter === "all" && !showAll ? matching.slice(0, PREVIEW) : matching;
   const hidden = matching.length - list.length;
 
