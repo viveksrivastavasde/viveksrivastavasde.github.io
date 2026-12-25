@@ -54,7 +54,7 @@ export async function GitHubSection() {
         index="07"
         eyebrow="GitHub intelligence"
         title="Consistency, compounding."
-        lede="Live from the GitHub API — 160+ public repos since 2018, years of daily DSA practice, Hacktoberfest contributions and GenAI experiments."
+        lede="Live from the GitHub API, plus the algorithm practice behind it."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -92,7 +92,7 @@ export async function GitHubSection() {
         <Reveal className="card p-6">
           <p className="mb-5 text-sm font-medium">Languages across repositories</p>
           <ul className="space-y-4">
-            {gh.languages.map((l) => (
+            {gh.languages.slice(0, 5).map((l) => (
               <li key={l.name}>
                 <div className="mb-1.5 flex justify-between text-xs">
                   <span className="flex items-center gap-2">
@@ -117,7 +117,7 @@ export async function GitHubSection() {
             </a>
           </div>
           <ul className="divide-y divide-line">
-            {gh.topRepos.map((r) => (
+            {gh.topRepos.slice(0, 4).map((r) => (
               <li key={r.name}>
                 <a href={r.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
@@ -135,17 +135,13 @@ export async function GitHubSection() {
       </div>
 
       {/* Coding profile dashboard */}
-      <div id="coding" className="mt-16">
-        <Reveal className="mb-6">
-          <p className="eyebrow">Coding profiles</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight">Algorithms, practised daily for years.</h3>
-        </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {codingProfiles.map((p, i) => {
+      <div id="coding" className="mt-4">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {codingProfiles.filter((p) => p.name !== "GitHub").map((p, i) => {
             const inner = (
               <>
                 <p className="eyebrow">{p.name}</p>
-                <p className="mt-3 text-3xl font-semibold tracking-tight">{p.stat}</p>
+                <p className="mt-2 text-2xl font-semibold tracking-tight">{p.stat}</p>
                 <p className="mt-1 text-xs text-muted">{p.detail}</p>
                 {p.url && <ArrowUpRight className="absolute right-5 top-5 h-4 w-4 text-faint transition group-hover:text-ember" />}
               </>
