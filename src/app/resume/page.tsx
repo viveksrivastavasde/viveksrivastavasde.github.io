@@ -39,7 +39,12 @@ export default function ResumePage() {
             AI Engineer | Senior Full-Stack Engineer | GenAI, LLM Applications, RAG, React, Node.js, Python, AWS
           </p>
           <p className="mt-2 text-neutral-600">
-            {person.email} · {person.socials.linkedin.replace("https://www.", "")} · {person.socials.github.replace("https://", "")} · {site.url.replace("https://", "")}
+            {[`mailto:${person.email}`, person.socials.linkedin, person.socials.github, site.url].map((href, i) => (
+              <span key={href}>
+                {i > 0 && " · "}
+                <a href={href} className="hover:text-black hover:underline">{href.replace(/^(mailto:|https:\/\/(www\.)?)/, "")}</a>
+              </span>
+            ))}
           </p>
           <p className="text-neutral-600">{person.location} · Open to relocation (EU, UK, US, UAE) and remote · {person.languages.join(", ")}</p>
         </header>
