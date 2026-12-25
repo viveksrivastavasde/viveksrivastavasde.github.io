@@ -27,6 +27,13 @@ export function Projects() {
   const [filter, setFilter] = useState<(typeof filters)[number]["key"]>("all");
   const [open, setOpen] = useState<Project | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const grid = useRef<HTMLDivElement>(null);
+
+  // The button disappears once used, so move focus on to the first card it revealed.
+  function revealAll() {
+    setShowAll(true);
+    requestAnimationFrame(() => (grid.current?.children[PREVIEW] as HTMLElement | undefined)?.focus({ preventScroll: true }));
+  }
 
   // Fit for the chosen role and flagship status count equally; ties keep the order in profile.ts.
   const score = (p: Project) => Number(p.lens.includes(lens)) + Number(!!p.featured);
@@ -58,7 +65,7 @@ export function Projects() {
         ))}
       </div>
 
-      <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div ref={grid} layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {/* initial={false}: the first cards are in the HTML and must not wait for JavaScript to appear. */}
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p, i) => (
@@ -106,7 +113,7 @@ export function Projects() {
       {hidden > 0 && (
         <button
           type="button"
-          onClick={() => setShowAll(true)}
+          onClick={revealAll}
           className="mx-auto mt-6 block rounded-full border border-line-strong px-5 py-2.5 text-sm text-muted transition-colors hover:border-ember/50 hover:text-fg"
         >
           Show {hidden} more projects
