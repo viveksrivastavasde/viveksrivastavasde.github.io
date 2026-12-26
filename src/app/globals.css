@@ -20,14 +20,9 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --animate-marquee: marquee 40s linear infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
-  --animate-flow: flow 2.4s linear infinite;
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.85); }

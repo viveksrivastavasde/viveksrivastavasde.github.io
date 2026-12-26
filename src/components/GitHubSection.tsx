@@ -67,8 +67,8 @@ export async function GitHubSection() {
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.05}>
+        {stats.map((s) => (
+          <Reveal key={s.label}>
             <div className="card h-full p-4 sm:p-5">
               <p className="text-3xl font-semibold tracking-tight">{s.value}</p>
               <p className="mt-1 text-xs text-muted">{s.label}</p>
@@ -117,7 +117,7 @@ export async function GitHubSection() {
           </ul>
         </Reveal>
 
-        <Reveal delay={0.05} className="card p-6">
+        <Reveal className="card p-6">
           <div className="mb-5 flex items-center justify-between">
             <p className="text-sm font-medium">Recently active repositories</p>
             <a href={person.socials.github} target="_blank" rel="noopener noreferrer" className="-my-1.5 flex items-center gap-1.5 py-1.5 text-xs text-muted hover:text-fg">
@@ -145,7 +145,7 @@ export async function GitHubSection() {
       {/* Coding profile dashboard */}
       <div id="coding" className="mt-4">
         <div className="grid gap-2.5 sm:grid-cols-3 sm:gap-4">
-          {codingProfiles.filter((p) => p.name !== "GitHub").map((p, i) => {
+          {codingProfiles.filter((p) => p.name !== "GitHub").map((p) => {
             const inner = (
               // Phones: label and detail on the left, number on the right. Wider: stacked, number in the middle.
               <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 sm:block">
@@ -158,7 +158,7 @@ export async function GitHubSection() {
               </div>
             );
             return (
-              <Reveal key={p.name} delay={i * 0.05}>
+              <Reveal key={p.name}>
                 {p.url ? (
                   <a href={p.url} target="_blank" rel="noopener noreferrer" className="card card-hover group relative block h-full px-5 py-4 sm:py-5">{inner}</a>
                 ) : (

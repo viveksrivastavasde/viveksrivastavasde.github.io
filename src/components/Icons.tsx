@@ -10,9 +10,6 @@ export const Sparkle = ({ className = "h-4 w-4" }: P) => (
 export const Download = ({ className = "h-4 w-4" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" /></svg>
 );
-export const Terminal = ({ className = "h-4 w-4" }: P) => (
-  <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><path d="m5 8 4 4-4 4M12 16h7" /></svg>
-);
 export const Close = ({ className = "h-4 w-4" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
 );

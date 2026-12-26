@@ -23,7 +23,7 @@ export function Credentials() {
             ))}
           </ul>
         </Reveal>
-        <Reveal delay={0.05} className="card p-6">
+        <Reveal className="card p-6">
           <p className="eyebrow mb-3">Education</p>
           <p className="text-sm font-medium">{education.degree}</p>
           <p className="mt-1 text-xs text-muted">{education.school}</p>
@@ -46,8 +46,8 @@ export function Credentials() {
             <p className="eyebrow">What colleagues say</p>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-2">
-            {testimonials.map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.05}>
+            {testimonials.map((t) => (
+              <Reveal key={t.name}>
                 <figure className="card h-full p-6">
                   <blockquote className="text-[1.05rem] leading-relaxed text-fg/90">“{t.quote}”</blockquote>
                   <figcaption className="mt-5 text-sm">

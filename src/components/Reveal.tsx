@@ -7,7 +7,6 @@ export function Reveal({
   className = "",
 }: {
   children: React.ReactNode;
-  delay?: number;
   className?: string;
 }) {
   return <div className={`reveal ${className}`}>{children}</div>;

@@ -119,7 +119,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.05}>
+        <Reveal>
           <form onSubmit={onSubmit} className="card space-y-4 p-6 sm:p-8">
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Reason for reaching out" onKeyDown={onReasonKey}>
               {reasons.map((r) => (

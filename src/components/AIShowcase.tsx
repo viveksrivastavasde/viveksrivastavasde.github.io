@@ -85,8 +85,8 @@ export function AIShowcase() {
       </Reveal>
 
       <div className="swipe gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3" tabIndex={0} role="group" aria-label="AI capabilities">
-        {capabilities.map((c, i) => (
-          <Reveal key={c.title} delay={i * 0.05}>
+        {capabilities.map((c) => (
+          <Reveal key={c.title}>
             <article className="card card-hover flex h-full flex-col p-5">
               <p className="font-mono text-[11px] text-ember">{c.tag}</p>
               <h3 className="mt-2 font-medium">{c.title}</h3>

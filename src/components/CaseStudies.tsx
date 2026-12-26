@@ -11,8 +11,8 @@ export function CaseStudies() {
         lede="Three decisions from real systems, and the trade-offs behind them."
       />
       <div className="space-y-3">
-        {caseStudies.map((c, i) => (
-          <Reveal key={c.slug} delay={i * 0.05}>
+        {caseStudies.map((c) => (
+          <Reveal key={c.slug}>
             <details className="card group overflow-hidden" name="case-study">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl p-5 transition-colors hover:bg-white/[0.02] focus-visible:-outline-offset-2 sm:px-8 sm:py-6 [&::-webkit-details-marker]:hidden">
                 <div>

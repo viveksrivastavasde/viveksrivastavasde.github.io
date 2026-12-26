@@ -35,7 +35,7 @@ export function Experience() {
               }`}
               aria-hidden="true"
             />
-            <Reveal delay={i * 0.04}>
+            <Reveal>
               <article className="card card-hover p-6 sm:p-8">
                 <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
