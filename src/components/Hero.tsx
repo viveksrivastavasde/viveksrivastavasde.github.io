@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { experience, lenses, metrics, person } from "@/data/profile";
 import { NeuralField } from "./NeuralField";
 import { openChat, useLens } from "./ui";
@@ -70,31 +69,19 @@ export function Hero() {
                     setLens(l.key);
                     track("lens_change", { lens: l.key });
                   }}
-                  className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-                    lens === l.key ? "text-bg" : "border border-line text-muted hover:text-fg"
+                  className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+                    lens === l.key ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg"
                   }`}
                 >
-                  {lens === l.key && (
-                    <motion.span layoutId="lens-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
-                  )}
-                  <span className="relative">{l.label}</span>
+                  {l.label}
                 </button>
               ))}
             </div>
             <div className="mt-4 min-h-[3rem] max-w-xl" aria-live="polite">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.p
-                  key={active.key}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25 }}
-                  className="text-sm leading-relaxed text-fg/80"
-                >
-                  <span className="mr-2 font-mono text-ember">→</span>
-                  {active.pitch}
-                </motion.p>
-              </AnimatePresence>
+              <p key={active.key} style={{ animationDuration: "0.35s" }} className="enter-fade text-sm leading-relaxed text-fg/80">
+                <span aria-hidden="true" className="mr-2 font-mono text-ember">→</span>
+                {active.pitch}
+              </p>
             </div>
           </div>
 

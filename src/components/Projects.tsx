@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/profile";
 import Image from "next/image";
@@ -93,49 +92,42 @@ export function Projects() {
         ))}
       </div>
 
-      <motion.div ref={grid} layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {/* initial={false}: the first cards are in the HTML and must not wait for JavaScript to appear. */}
-        <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((p, i) => (
-            <motion.article
-              layout
-              key={p.slug}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.35, delay: i * 0.03 }}
-              className={`card card-hover group flex flex-col overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ember ${i === 0 && filter === "all" ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.25fr_1fr]" : ""}`}
-            >
-              <Cover project={p} large={i === 0 && filter === "all"} />
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-faint">
-                    {p.live ? <span className="text-lime">● Live</span> : p.confidential ? "Client work" : p.github ? "Open source" : "Research"}
-                  </p>
-                  <h3 className={`font-semibold tracking-tight ${i === 0 && filter === "all" ? "text-xl sm:text-2xl" : "text-base"}`}>
-                    {/* The link covers the whole card; the card draws its focus ring. */}
-                    <a href={projectHash(p.slug)} className="outline-none after:absolute after:inset-0">{p.title}</a>
-                  </h3>
-                  <p className="mt-1.5 text-sm text-muted">{p.tagline}</p>
-                </div>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition group-hover:rotate-45 group-hover:border-ember/50 group-hover:text-ember">
-                  <ArrowUpRight />
-                </span>
+      <div key={filter} ref={grid} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((p, i) => (
+          <article
+            key={p.slug}
+            style={{ animationDelay: `${(i % PREVIEW) * 0.03}s` }}
+            className={`enter-fade card card-hover group flex flex-col overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ember ${i === 0 && filter === "all" ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.25fr_1fr]" : ""}`}
+          >
+            <Cover project={p} large={i === 0 && filter === "all"} />
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-faint">
+                  {p.live ? <span className="text-lime">● Live</span> : p.confidential ? "Client work" : p.github ? "Open source" : "Research"}
+                </p>
+                <h3 className={`font-semibold tracking-tight ${i === 0 && filter === "all" ? "text-xl sm:text-2xl" : "text-base"}`}>
+                  {/* The link covers the whole card; the card draws its focus ring. */}
+                  <a href={projectHash(p.slug)} className="outline-none after:absolute after:inset-0">{p.title}</a>
+                </h3>
+                <p className="mt-1.5 text-sm text-muted">{p.tagline}</p>
               </div>
-              <ul className="mt-4 flex flex-1 flex-wrap content-start gap-x-5 gap-y-1.5">
-                {p.impact.slice(0, i === 0 && filter === "all" ? 3 : 2).map((m) => (
-                  <li key={m} className="font-mono text-xs text-fg/80">
-                    <span aria-hidden="true" className="text-ember">▲</span> {m}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 truncate border-t border-line pt-3 text-xs text-muted">{p.stack.slice(0, 5).join(" · ")}</p>
-              </div>
-            </motion.article>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition group-hover:rotate-45 group-hover:border-ember/50 group-hover:text-ember">
+                <ArrowUpRight />
+              </span>
+            </div>
+            <ul className="mt-4 flex flex-1 flex-wrap content-start gap-x-5 gap-y-1.5">
+              {p.impact.slice(0, i === 0 && filter === "all" ? 3 : 2).map((m) => (
+                <li key={m} className="font-mono text-xs text-fg/80">
+                  <span aria-hidden="true" className="text-ember">▲</span> {m}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 truncate border-t border-line pt-3 text-xs text-muted">{p.stack.slice(0, 5).join(" · ")}</p>
+            </div>
+          </article>
+        ))}
+      </div>
 
       {hidden > 0 && (
         <button

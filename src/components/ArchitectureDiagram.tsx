@@ -1,6 +1,5 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -20,19 +19,17 @@ export function ArchitectureDiagram({ nodes, accent = "#ff7a45" }: { nodes: stri
 type SnakeProps = { nodes: string[]; accent: string; cols: number; width: number; rowGap: number; className: string };
 
 function Snake({ nodes, accent, cols, width: W, rowGap, className }: SnakeProps) {
-  const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
   // Only animate while on screen: SVG dash/motion animations run on the main thread.
   const ref = useRef<SVGSVGElement>(null);
-  const [inView, setInView] = useState(false);
+  const [animate, setAnimate] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: "100px" });
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => setAnimate(e.isIntersecting), { rootMargin: "100px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const animate = inView && !reduce;
   const rows = Math.ceil(nodes.length / cols);
   const H = 55 + (rows - 1) * rowGap + 31;
   const padX = 74;
