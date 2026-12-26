@@ -214,7 +214,18 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   .swipe .reveal { animation: none; }
 }
 
-/* "+ n more" disclosures */
+/* "+ n more" and case study disclosures slide open where the browser can animate to an automatic height. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.3s cubic-bezier(0.21, 0.47, 0.32, 0.98), content-visibility 0.3s allow-discrete;
+    }
+    details[open]::details-content { height: auto; }
+  }
+}
 .more-icon { transition: rotate 0.25s; }
 .more[open] .more-icon { rotate: 45deg; }
 
