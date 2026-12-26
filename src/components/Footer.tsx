@@ -19,8 +19,7 @@ export function Footer() {
           <a href={`mailto:${person.email}`} aria-label="Email" className="p-2 hover:text-fg"><Mail /></a>
         </nav>
       </div>
-      {/* Extra room on phones keeps the floating chat button off this line. */}
-      <p className="px-4 pb-20 text-center font-mono text-[11px] text-faint sm:pb-8">
+      <p className="px-4 pb-8 text-center font-mono text-[11px] text-faint">
         © {new Date().getFullYear()} · Last updated{" "}
         {/* Rendered at build time, so it reflects the latest deploy. */}
         <time dateTime={new Date().toISOString().slice(0, 10)}>

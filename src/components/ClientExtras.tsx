@@ -71,7 +71,8 @@ function Chat() {
           onPointerEnter={loadChat}
           onFocus={loadChat}
           style={{ animationDelay: request ? "0s" : "1.2s" }}
-          className={`${pill} enter-fade transition-colors hover:border-ember/50`}
+          // Phones have the same button in the header, which stays on screen; a second one only covers the text.
+          className={`${pill} enter-fade max-sm:hidden transition-colors hover:border-ember/50`}
           aria-label="Ask about Vivek — open AI assistant"
         >
           {pillIcon} Ask about Vivek
