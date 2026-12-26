@@ -25,7 +25,7 @@ npm run dev                  # http://localhost:3000
 ```
 
 ```bash
-npm test                     # assistant answers (Node 22.18+, no extra packages)
+npm test                     # assistant answers and profile data (Node 22.18+, no extra packages)
 npm run build && npm start   # production check
 ```
 
@@ -52,7 +52,7 @@ portfolio/
 ├── .github/workflows/deploy.yml  Build + deploy to GitHub Pages (push + daily)
 ├── public/                     Photo, resume PDF, og.png (social preview), icon.png
 ├── scripts/fix-export.mjs      Post-build fix for static-export prefetch files
-├── tests/                      Assistant tests; a failure stops the static build
+├── tests/                      Assistant and profile data tests; a failure stops the static build
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx          Fonts, metadata, JSON-LD, analytics, chat + ⌘K
