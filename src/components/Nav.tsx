@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { openChat } from "./ui";
 import { Sparkle } from "./Icons";
 
@@ -25,12 +25,23 @@ export function Nav() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  // Let keyboard users dismiss the mobile menu with Escape.
+  // Escape or a tap anywhere outside the header dismisses the mobile menu.
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    const onPointer = (e: PointerEvent) => !header.current?.contains(e.target as Node) && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
   // Track which home-page section sits mid-viewport so its nav link can light up.
@@ -59,6 +70,7 @@ export function Nav() {
 
   return (
     <header
+      ref={header}
       className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled ? "border-b border-line bg-bg/75 backdrop-blur-xl" : "border-b border-transparent"
       }`}
@@ -103,6 +115,7 @@ export function Nav() {
             <Sparkle className="h-3.5 w-3.5" /> Ask my AI
           </button>
           <button
+            ref={menuButton}
             className="grid h-9 w-9 place-items-center rounded-lg border border-line md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
