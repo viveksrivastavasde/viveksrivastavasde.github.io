@@ -4,11 +4,22 @@ import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Animated, interactive architecture diagram. Nodes are laid out in a snake so
- * any 4–8 step pipeline fits both phone and desktop widths; a packet travels
- * the path and hovering a node highlights it.
+ * Animated, interactive architecture diagram. Nodes are laid out in a snake; a
+ * packet travels the path and hovering a node highlights it. Phones get a
+ * two-column version, because the wide one shrinks its labels to about 5px there.
  */
 export function ArchitectureDiagram({ nodes, accent = "#ff7a45" }: { nodes: string[]; accent?: string }) {
+  return (
+    <>
+      <Snake nodes={nodes} accent={accent} cols={2} width={300} rowGap={62} className="sm:hidden" />
+      <Snake nodes={nodes} accent={accent} cols={Math.ceil(nodes.length / 2)} width={640} rowGap={100} className="hidden sm:block" />
+    </>
+  );
+}
+
+type SnakeProps = { nodes: string[]; accent: string; cols: number; width: number; rowGap: number; className: string };
+
+function Snake({ nodes, accent, cols, width: W, rowGap, className }: SnakeProps) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
   // Only animate while on screen: SVG dash/motion animations run on the main thread.
@@ -22,20 +33,19 @@ export function ArchitectureDiagram({ nodes, accent = "#ff7a45" }: { nodes: stri
     return () => io.disconnect();
   }, []);
   const animate = inView && !reduce;
-  const cols = Math.ceil(nodes.length / 2);
-  const W = 640;
-  const H = 210;
+  const rows = Math.ceil(nodes.length / cols);
+  const H = 55 + (rows - 1) * rowGap + 31;
   const padX = 74;
   const gap = cols > 1 ? (W - padX * 2) / (cols - 1) : 0;
   const pts = nodes.map((_, i) => {
-    const row = i < cols ? 0 : 1;
-    const col = row === 0 ? i : cols - 1 - (i - cols);
-    return { x: padX + col * gap, y: row === 0 ? 55 : 155 };
+    const row = Math.floor(i / cols);
+    const col = row % 2 ? cols - 1 - (i % cols) : i % cols;
+    return { x: padX + col * gap, y: 55 + row * rowGap };
   });
   const d = pts.map((p, i) => `${i ? "L" : "M"}${p.x},${p.y}`).join(" ");
 
   return (
-    <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Architecture: ${nodes.join(" → ")}`}>
+    <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className={`h-auto w-full ${className}`} role="img" aria-label={`Architecture: ${nodes.join(" → ")}`}>
       <path d={d} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
       <path
         d={d}
