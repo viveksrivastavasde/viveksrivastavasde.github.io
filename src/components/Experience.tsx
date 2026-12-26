@@ -26,7 +26,7 @@ export function Experience() {
         eyebrow="Experience"
         title="Five years. Four companies. From intern to team lead."
       />
-      <ol className="relative space-y-6 border-l border-line pl-6 sm:pl-10">
+      <ol className="timeline relative space-y-6 border-l border-line pl-6 sm:pl-10">
         {experience.map((e, i) => (
           <li key={e.company} className="relative">
             <span
