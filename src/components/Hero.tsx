@@ -31,11 +31,13 @@ export function Hero() {
           <h1
             id="hero-title" className="text-[clamp(2rem,9vw,2.6rem)] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[3.6rem] xl:text-7xl"
           >
+            {/* The break sits before "that", so it never ends up alone on a line. */}
             <span className="text-gradient">I build AI products</span>
             <br />
-            <span className="text-gradient">that </span>
+            <span className="text-gradient">that survive</span>
+            <br />
             <span className="relative whitespace-nowrap text-ember">
-              survive production.
+              production.
               <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none" aria-hidden="true">
                 <path
                   d="M2 9 C 80 2, 220 2, 298 7"
