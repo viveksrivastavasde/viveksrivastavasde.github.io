@@ -3,6 +3,7 @@
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Close, Send, Sparkle } from "./Icons";
+import { Linked } from "./Linked";
 import { track } from "./PostHog";
 import type { ChatRequest } from "./ClientExtras";
 
@@ -15,14 +16,14 @@ const starters = [
   "Is Vivek open to relocation? Which countries?",
 ];
 
-/** Renders **bold** and line breaks without pulling in a markdown library. */
+/** Renders **bold**, links and line breaks without pulling in a markdown library. */
 function Rich({ text }: { text: string }) {
   return (
     <>
       {text.split("\n").map((line, i) => (
         <span key={i} className="block min-h-[0.5em]">
           {line.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
-            part.startsWith("**") && part.endsWith("**") ? <strong key={j} className="font-semibold text-fg">{part.slice(2, -2)}</strong> : part,
+            part.startsWith("**") && part.endsWith("**") ? <strong key={j} className="font-semibold text-fg"><Linked text={part.slice(2, -2)} /></strong> : <Linked key={j} text={part} />,
           )}
         </span>
       ))}

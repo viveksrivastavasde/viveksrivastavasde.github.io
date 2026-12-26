@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { awards, certifications, experience, person, projects, skillGroups } from "@/data/profile";
 import { Section } from "./Section";
+import { Linked } from "./Linked";
 import { openChat } from "./ui";
 import { Reveal, SectionHeader } from "./Reveal";
 import { track } from "./PostHog";
@@ -144,7 +145,7 @@ export function TerminalSection() {
           <div ref={body} className="h-64 overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:p-5" aria-live="polite">
             {lines.map((l, i) => (
               <pre key={i} className={`whitespace-pre-wrap break-words ${l.kind === "in" ? "text-fg" : l.kind === "err" ? "text-red-400" : "text-muted"}`}>
-                {l.kind === "in" ? <><span className="text-lime">➜</span> <span className="text-cyan">~</span> {l.text}</> : l.text}
+                {l.kind === "in" ? <><span className="text-lime">➜</span> <span className="text-cyan">~</span> {l.text}</> : <Linked text={l.text} />}
               </pre>
             ))}
             <form
