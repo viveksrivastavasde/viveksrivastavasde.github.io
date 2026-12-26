@@ -19,6 +19,8 @@ const filters = [
   { key: "frontend", label: "Frontend" },
 ] as const;
 
+const projectHash = (slug: string) => `#project-${slug}`;
+
 /** How many cards the "All" view shows before the visitor asks for more. */
 const PREVIEW = 7;
 
@@ -26,13 +28,39 @@ export function Projects() {
   const { lens } = useLens();
   const [filter, setFilter] = useState<(typeof filters)[number]["key"]>("all");
   const [open, setOpen] = useState<Project | null>(null);
+  const cameFromPage = useRef(false);
   const [showAll, setShowAll] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
+
+  // The address decides which project is open, so each one can be shared and the Back button closes it.
+  useEffect(() => {
+    const fromAddress = () => projects.find((p) => projectHash(p.slug) === location.hash) ?? null;
+    const sync = () => {
+      const p = fromAddress();
+      cameFromPage.current = !!p;
+      setOpen(p);
+      if (p) track("project_open", { slug: p.slug });
+    };
+    if (fromAddress()) {
+      document.getElementById("work")?.scrollIntoView({ behavior: "instant" });
+      sync();
+      cameFromPage.current = false; // Arrived on a shared link: there is no earlier entry to go back to.
+    }
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  function close() {
+    setOpen(null);
+    if (!location.hash.startsWith(projectHash(""))) return; // Closed with the Back button.
+    if (cameFromPage.current) history.back();
+    else history.replaceState(history.state, "", location.pathname + location.search);
+  }
 
   // The button disappears once used, so move focus on to the first card it revealed.
   function revealAll() {
     setShowAll(true);
-    requestAnimationFrame(() => (grid.current?.children[PREVIEW] as HTMLElement | undefined)?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => grid.current?.children[PREVIEW]?.querySelector("a")?.focus({ preventScroll: true }));
   }
 
   // Fit for the chosen role and flagship status count equally; ties keep the order in profile.ts.
@@ -69,18 +97,14 @@ export function Projects() {
         {/* initial={false}: the first cards are in the HTML and must not wait for JavaScript to appear. */}
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p, i) => (
-            <motion.button
+            <motion.article
               layout
               key={p.slug}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.35, delay: i * 0.03 }}
-              onClick={() => {
-                setOpen(p);
-                track("project_open", { slug: p.slug });
-              }}
-              className={`card card-hover group flex flex-col overflow-hidden text-left ${i === 0 && filter === "all" ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.25fr_1fr]" : ""}`}
+              className={`card card-hover group flex flex-col overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ember ${i === 0 && filter === "all" ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.25fr_1fr]" : ""}`}
             >
               <Cover project={p} large={i === 0 && filter === "all"} />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -89,7 +113,10 @@ export function Projects() {
                   <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-faint">
                     {p.live ? <span className="text-lime">● Live</span> : p.confidential ? "Client work" : p.github ? "Open source" : "Research"}
                   </p>
-                  <h3 className={`font-semibold tracking-tight ${i === 0 && filter === "all" ? "text-xl sm:text-2xl" : "text-base"}`}>{p.title}</h3>
+                  <h3 className={`font-semibold tracking-tight ${i === 0 && filter === "all" ? "text-xl sm:text-2xl" : "text-base"}`}>
+                    {/* The link covers the whole card; the card draws its focus ring. */}
+                    <a href={projectHash(p.slug)} className="outline-none after:absolute after:inset-0">{p.title}</a>
+                  </h3>
                   <p className="mt-1.5 text-sm text-muted">{p.tagline}</p>
                 </div>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition group-hover:rotate-45 group-hover:border-ember/50 group-hover:text-ember">
@@ -105,7 +132,7 @@ export function Projects() {
               </ul>
               <p className="mt-4 truncate border-t border-line pt-3 text-xs text-muted">{p.stack.slice(0, 5).join(" · ")}</p>
               </div>
-            </motion.button>
+            </motion.article>
           ))}
         </AnimatePresence>
       </motion.div>
@@ -120,7 +147,7 @@ export function Projects() {
         </button>
       )}
 
-      <ProjectDialog project={open} onClose={() => setOpen(null)} />
+      <ProjectDialog project={open} onClose={close} />
     </Section>
   );
 }

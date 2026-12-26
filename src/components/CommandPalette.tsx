@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { person } from "@/data/profile";
+import { person, projects } from "@/data/profile";
 import { openChat } from "./ui";
 
 /** `keywords` are extra search terms that are not shown, e.g. "projects" for "Selected work". `done` is shown before the palette closes. */
@@ -30,6 +30,8 @@ export function CommandPalette() {
       { label: "Case studies & system design", keywords: "architecture trade-offs", hint: "Section", run: go("#case-studies") },
       { label: "GitHub dashboard", keywords: "repositories open source contributions", hint: "Section", run: go("#github") },
       { label: "Terminal", keywords: "shell command line", hint: "Section", run: go("#terminal") },
+      // A plain address change, so Projects.tsx sees the new hash and opens the card.
+      ...projects.map((p) => ({ label: p.title, keywords: p.stack.join(" "), hint: "Project", run: () => location.assign(`/#project-${p.slug}`) })),
       { label: "Contact", keywords: "email hire message", hint: "Section", run: go("#contact") },
       { label: "Interactive resume", keywords: "cv", hint: "Page", run: () => router.push("/resume") },
       { label: "Writing", keywords: "blog posts articles", hint: "Page", run: () => router.push("/blog") },
