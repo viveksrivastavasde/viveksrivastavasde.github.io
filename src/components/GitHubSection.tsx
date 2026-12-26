@@ -20,8 +20,18 @@ function Heatmap({ days, total }: { days: { date: string; level: number }[]; tot
     paths[lvl] += `M${x + 2} ${y}h${cell - 4}a2 2 0 0 1 2 2v${cell - 4}a2 2 0 0 1-2 2h-${cell - 4}a2 2 0 0 1-2-2v-${cell - 4}a2 2 0 0 1 2-2z`;
   });
   const weeks = Math.ceil((days.length + offset) / 7);
+  const W = weeks * (cell + gap);
+  // A month is named above the first full week that starts in it.
+  const months = Array.from({ length: weeks }, (_, w) => days[Math.max(0, w * 7 - offset)]?.date ?? "")
+    .map((date, w, all) => ({ w, date, isNew: w > 0 && date.slice(0, 7) !== all[w - 1].slice(0, 7) }))
+    .filter((m) => m.isNew && m.w < weeks - 1);
   return (
-    <svg width={weeks * (cell + gap)} height={7 * (cell + gap)} role="img" aria-label={`${total} contributions in the last year`}>
+    <svg viewBox={`0 -16 ${W} ${7 * (cell + gap) + 16 - gap}`} className="w-full" style={{ minWidth: W, direction: "ltr" }} role="img" aria-label={`${total} contributions in the last year`}>
+      {months.map((m) => (
+        <text key={m.date} x={m.w * (cell + gap)} y={-6} fontSize="9" fill="var(--color-faint)" fontFamily="var(--font-mono)">
+          {new Date(m.date).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}
+        </text>
+      ))}
       {paths.map((d, i) => (d ? <path key={i} d={d} fill={levelFill[i]} /> : null))}
     </svg>
   );
@@ -71,18 +81,17 @@ export async function GitHubSection() {
         <Reveal className="card mt-4 p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <p className="text-sm font-medium">Contribution activity</p>
-            <p className="font-mono text-xs text-faint">last 12 months</p>
+            <div className="flex items-center gap-1.5 text-[11px] text-faint" aria-hidden="true">
+              <span className="mr-0.5">Less</span>
+              {levelFill.map((fill) => (
+                <span key={fill} className="h-[11px] w-[11px] rounded-[2px]" style={{ background: fill }} />
+              ))}
+              <span className="ml-0.5">More</span>
+            </div>
           </div>
           {/* dir=rtl starts the scroll at the most recent weeks on narrow screens */}
           <div className="overflow-x-auto pb-1" dir="rtl">
             <Heatmap days={gh.contributions.days} total={gh.contributions.total} />
-          </div>
-          <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-faint" aria-hidden="true">
-            <span className="mr-0.5">Less</span>
-            {levelFill.map((fill) => (
-              <span key={fill} className="h-[11px] w-[11px] rounded-[2px]" style={{ background: fill }} />
-            ))}
-            <span className="ml-0.5">More</span>
           </div>
         </Reveal>
       )}
