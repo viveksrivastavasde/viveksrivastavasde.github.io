@@ -4,7 +4,7 @@ The site has **two resume paths**:
 
 | Path | What it is | When to use |
 |---|---|---|
-| `/resume` | Generated from `src/data/profile.ts`. Single-column, ATS-parsable, "Save as PDF" through the browser's print engine (selectable text, A4). | Always up to date with the site. Share this link. |
+| `/resume` | Generated from `src/data/profile.ts`. Single-column, ATS-parsable, "Print this page" through the browser's print engine (selectable text, A4). | Always up to date with the site. Share this link. |
 | `/Vivek_Kumar_Srivastava_Resume.pdf` | Your original AI Engineer resume, served as-is. | For portals that require an upload. |
 
 > ⚠️ The original PDF includes your **phone number**. Once deployed it's public and crawlable. If you don't want that, replace the file with a version without the phone number, or remove it and point `person.resumePdf` to `/resume`.

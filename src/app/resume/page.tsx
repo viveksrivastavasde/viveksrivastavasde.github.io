@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 /**
  * The resume is generated from the same data as the site, in a single-column,
- * ATS-parsable layout. "Save as PDF" uses the browser's print engine, which
+ * ATS-parsable layout. "Print this page" uses the browser's print engine, which
  * produces selectable text that applicant tracking systems read reliably.
  */
 export default function ResumePage() {
@@ -25,7 +25,7 @@ export default function ResumePage() {
         <Link href="/" className="text-sm text-neutral-600 hover:text-black">← Back to portfolio</Link>
         <div className="flex gap-2">
           <a href={person.resumePdf} download className="rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm hover:bg-neutral-50">
-            Original PDF
+            Download PDF
           </a>
           <PrintButton />
         </div>
@@ -72,7 +72,7 @@ export default function ResumePage() {
           {experience.map((e) => (
             <div key={e.company} className="mb-3 break-inside-avoid">
               <div className="flex flex-wrap justify-between gap-x-4">
-                <p><strong>{e.role}</strong> — {e.company}{e.client ? ` (${e.client})` : ""}</p>
+                <h3 className="font-normal"><strong>{e.role}</strong> — {e.company}{e.client ? ` (${e.client})` : ""}</h3>
                 <p className="text-neutral-600">{e.period} · {e.location}</p>
               </div>
               <ul className="mt-1 list-disc space-y-0.5 pl-5">
@@ -86,7 +86,7 @@ export default function ResumePage() {
         <Section title="Selected Projects">
           {projects.filter((p) => p.featured).slice(0, 5).map((p) => (
             <div key={p.slug} className="mb-2 break-inside-avoid">
-              <p><strong>{p.title}</strong> — {p.stack.slice(0, 6).join(", ")}</p>
+              <h3 className="font-normal"><strong>{p.title}</strong> — {p.stack.slice(0, 6).join(", ")}</h3>
               <p>{p.solution} Impact: {p.impact.join("; ")}.</p>
             </div>
           ))}
