@@ -144,22 +144,25 @@ export async function GitHubSection() {
 
       {/* Coding profile dashboard */}
       <div id="coding" className="mt-4">
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-2.5 sm:grid-cols-3 sm:gap-4">
           {codingProfiles.filter((p) => p.name !== "GitHub").map((p, i) => {
             const inner = (
-              <>
-                <p className="eyebrow">{p.name}</p>
-                <p className="mt-2 text-2xl font-semibold tracking-tight">{p.stat}</p>
+              // Phones: label and detail on the left, number on the right. Wider: stacked, number in the middle.
+              <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 sm:block">
+                <p className="eyebrow">
+                  {p.name}
+                  {p.url && <ArrowUpRight className="ml-1.5 inline h-4 w-4 text-faint transition group-hover:text-ember sm:absolute sm:right-5 sm:top-5" />}
+                </p>
+                <p className="row-span-2 text-2xl font-semibold tracking-tight sm:mt-2">{p.stat}</p>
                 <p className="mt-1 text-xs text-muted">{p.detail}</p>
-                {p.url && <ArrowUpRight className="absolute right-5 top-5 h-4 w-4 text-faint transition group-hover:text-ember" />}
-              </>
+              </div>
             );
             return (
               <Reveal key={p.name} delay={i * 0.05}>
                 {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="card card-hover group relative block h-full p-5">{inner}</a>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="card card-hover group relative block h-full px-5 py-4 sm:py-5">{inner}</a>
                 ) : (
-                  <div className="card relative h-full p-5">{inner}</div>
+                  <div className="card relative h-full px-5 py-4 sm:py-5">{inner}</div>
                 )}
               </Reveal>
             );
