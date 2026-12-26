@@ -4,8 +4,6 @@ export type Repo = {
   name: string;
   description: string | null;
   url: string;
-  stars: number;
-  forks: number;
   language: string | null;
   pushedAt: string;
 };
@@ -54,7 +52,6 @@ type ApiRepo = {
   description: string | null;
   html_url: string;
   stargazers_count: number;
-  forks_count: number;
   language: string | null;
   pushed_at: string;
   fork: boolean;
@@ -80,8 +77,6 @@ export async function getGitHubStats(): Promise<GitHubStats> {
     name: r.name,
     description: r.description,
     url: r.html_url,
-    stars: r.stargazers_count,
-    forks: r.forks_count,
     language: r.language,
     pushedAt: r.pushed_at,
   });
@@ -95,7 +90,8 @@ export async function getGitHubStats(): Promise<GitHubStats> {
     since: profile?.created_at?.slice(0, 4) ?? "2018",
     totalStars: own.reduce((n, r) => n + r.stargazers_count, 0),
     languages: [...langCount.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6),
-    recent: own.slice(0, 5).map(toRepo),
+    // The repository named after the account only holds the GitHub profile README.
+    recent: own.filter((r) => r.name !== login).slice(0, 4).map(toRepo),
     contributions: {
       total: days.reduce((n, d) => n + d.count, 0),
       days: days.slice(-371),

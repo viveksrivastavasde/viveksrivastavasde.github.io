@@ -2,7 +2,7 @@ import { codingProfiles, person, projects } from "@/data/profile";
 import { getGitHubStats } from "@/lib/github";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
-import { ArrowUpRight, GitHubIcon, Star } from "./Icons";
+import { ArrowUpRight, GitHubIcon } from "./Icons";
 
 const levelFill = ["rgba(255,255,255,0.05)", "rgba(255,122,69,0.25)", "rgba(255,122,69,0.45)", "rgba(255,122,69,0.7)", "#ff7a45"];
 
@@ -116,16 +116,16 @@ export async function GitHubSection() {
             </a>
           </div>
           <ul className="divide-y divide-line">
-            {gh.recent.slice(0, 4).map((r) => (
+            {gh.recent.map((r) => (
               <li key={r.name}>
                 <a href={r.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm group-hover:text-ember">{r.name}</p>
                     <p className="truncate text-xs text-muted">{projects.find((p) => p.github?.endsWith(`/${r.name}`))?.tagline ?? r.description ?? r.language ?? "—"}</p>
                   </div>
-                  <span className="flex shrink-0 items-center gap-1 font-mono text-xs text-muted">
-                    <Star /> {r.stars}
-                  </span>
+                  <time dateTime={r.pushedAt} className="shrink-0 font-mono text-xs text-muted">
+                    {new Date(r.pushedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                  </time>
                 </a>
               </li>
             ))}
