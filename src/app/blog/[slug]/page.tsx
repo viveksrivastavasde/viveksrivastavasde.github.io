@@ -34,8 +34,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const at = posts.findIndex((p) => p.slug === slug);
   const newer = posts[at - 1];
   const older = at >= 0 ? posts[at + 1] : undefined;
-  const ld = {
-    "@context": "https://schema.org",
+  const breadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Writing", item: pageUrl("/blog") },
+      { "@type": "ListItem", position: 3, name: post.meta.title },
+    ],
+  };
+  const article = {
     "@type": "BlogPosting",
     headline: post.meta.title,
     description: post.meta.description,
@@ -48,6 +55,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     mainEntityOfPage: pageUrl(`/blog/${slug}`),
     keywords: post.meta.tags.join(", "),
   };
+  const ld = { "@context": "https://schema.org", "@graph": [article, breadcrumbs] };
   return (
     <>
       <div className="reading-progress no-print" aria-hidden="true" />

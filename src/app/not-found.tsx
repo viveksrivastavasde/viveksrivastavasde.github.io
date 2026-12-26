@@ -4,6 +4,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false, follow: true },
+  // Without this the page inherits the home page as its canonical address.
+  alternates: {},
 };
 
 export default function NotFound() {
