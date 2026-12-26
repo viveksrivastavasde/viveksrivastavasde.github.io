@@ -12,9 +12,7 @@ export type Repo = {
 
 export type GitHubStats = {
   ok: boolean;
-  avatar: string;
   publicRepos: number;
-  followers: number;
   since: string;
   totalStars: number;
   languages: { name: string; count: number }[];
@@ -39,6 +37,18 @@ async function getJSON<T>(url: string): Promise<T | null> {
   }
 }
 
+/** Every public repository, newest push first. The API returns at most 100 per page. */
+async function getRepos(id: number): Promise<ApiRepo[] | null> {
+  const all: ApiRepo[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const batch = await getJSON<ApiRepo[]>(`https://api.github.com/user/${id}/repos?per_page=100&sort=pushed&page=${page}`);
+    if (!batch) return null;
+    all.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return all;
+}
+
 type ApiRepo = {
   name: string;
   description: string | null;
@@ -53,10 +63,10 @@ type ApiRepo = {
 export async function getGitHubStats(): Promise<GitHubStats> {
   const id = person.githubId;
   const [profile, repos] = await Promise.all([
-    getJSON<{ login: string; avatar_url: string; public_repos: number; followers: number; created_at: string }>(
+    getJSON<{ login: string; public_repos: number; created_at: string }>(
       `https://api.github.com/user/${id}`,
     ),
-    getJSON<ApiRepo[]>(`https://api.github.com/user/${id}/repos?per_page=100&sort=pushed`),
+    getRepos(id),
   ]);
   // The contributions service only accepts a login, so use the current one from the API.
   const login = profile?.login ?? person.githubUsername;
@@ -64,6 +74,7 @@ export async function getGitHubStats(): Promise<GitHubStats> {
     `https://github-contributions-api.jogruber.de/v4/${login}?y=last`,
   );
 
+  // Forks are other people's work, so they count towards neither languages nor stars.
   const own = (repos ?? []).filter((r) => !r.fork);
   const toRepo = (r: ApiRepo): Repo => ({
     name: r.name,
@@ -80,11 +91,9 @@ export async function getGitHubStats(): Promise<GitHubStats> {
   const days = contrib?.contributions ?? [];
   return {
     ok: Boolean(profile && repos),
-    avatar: profile?.avatar_url ?? "",
     publicRepos: profile?.public_repos ?? 160,
-    followers: profile?.followers ?? 0,
     since: profile?.created_at?.slice(0, 4) ?? "2018",
-    totalStars: (repos ?? []).reduce((n, r) => n + r.stargazers_count, 0),
+    totalStars: own.reduce((n, r) => n + r.stargazers_count, 0),
     languages: [...langCount.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6),
     recent: own.slice(0, 5).map(toRepo),
     contributions: {

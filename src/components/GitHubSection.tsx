@@ -43,7 +43,7 @@ export async function GitHubSection() {
 
   const stats = [
     { label: "Public repositories", value: gh.publicRepos },
-    { label: "Stars earned", value: gh.totalStars },
+    { label: "Stars on my own repositories", value: gh.totalStars },
     { label: "Contributions (12 mo)", value: gh.contributions.total || "—" },
     { label: "On GitHub since", value: gh.since },
   ];
