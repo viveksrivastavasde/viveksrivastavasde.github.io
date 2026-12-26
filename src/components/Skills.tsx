@@ -21,7 +21,7 @@ export function Skills() {
         title="Depth where it matters, breadth everywhere else."
         lede={
           <>
-            Ordered for a <span className="text-fg">{lensLabel}</span> role. Highlighted skills are my strongest.
+            Ordered for <span className="text-fg">{lensLabel}</span> roles. Highlighted skills are my strongest.
           </>
         }
       />
