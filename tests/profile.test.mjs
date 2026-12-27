@@ -19,6 +19,12 @@ test("project and case study slugs are unique and safe to use in a link", () => 
   }
 });
 
+test("case studies link to blog posts that exist", () => {
+  for (const { post } of caseStudies.filter((c) => c.post)) {
+    assert.ok(existsSync(new URL(`../content/blog/${post}.md`, import.meta.url)), post);
+  }
+});
+
 test("confidential client work never links to source code or a live system", () => {
   for (const p of projects.filter((p) => p.confidential)) {
     assert.equal(p.github, undefined, p.slug);

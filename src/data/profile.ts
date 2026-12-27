@@ -553,9 +553,20 @@ export const projects: Project[] = [
   },
 ];
 
-export const caseStudies = [
+/** `post` is the file name of the blog post that tells the same story at length. */
+export const caseStudies: {
+  slug: string;
+  post?: string;
+  title: string;
+  context: string;
+  question: string;
+  approach: string[];
+  tradeoffs: { choice: string; why: string }[];
+  result: string;
+}[] = [
   {
     slug: "rag-in-production",
+    post: "rag-in-production-lessons",
     title: "Shipping RAG on a regulated identity platform",
     context: "Concentrix Catalyst · T-Mobile IAM · 1M+ users",
     question: "How do you deploy an LLM where a wrong answer is a security problem?",
@@ -573,6 +584,7 @@ export const caseStudies = [
   },
   {
     slug: "latency-40",
+    post: "cutting-api-latency-40-percent",
     title: "Cutting API latency by 40% without a rewrite",
     context: "Concentrix Catalyst · Node.js · FastAPI · RabbitMQ",
     question: "Where does the time actually go in a monolith that 'just feels slow'?",

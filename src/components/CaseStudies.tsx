@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { caseStudies } from "@/data/profile";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
+import { ArrowUpRight } from "./Icons";
 
 export function CaseStudies() {
   return (
@@ -22,7 +24,8 @@ export function CaseStudies() {
                 </div>
                 <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform group-open:rotate-45">+</span>
               </summary>
-              <div className="grid gap-8 border-t border-line p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
+              {/* A link to this id opens the case study: browsers expand a closed <details> to reach a target inside it. */}
+              <div id={`case-${c.slug}`} className="scroll-mt-52 grid gap-8 border-t border-line p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
                 <div>
                   <p className="eyebrow mb-3">Approach</p>
                   <ol className="space-y-3">
@@ -50,6 +53,11 @@ export function CaseStudies() {
                     <p className="eyebrow mb-1 text-ember">Result</p>
                     <p className="text-sm">{c.result}</p>
                   </div>
+                  {c.post && (
+                    <Link href={`/blog/${c.post}`} className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm text-ember hover:text-fg">
+                      Read the full write-up <ArrowUpRight />
+                    </Link>
+                  )}
                 </div>
               </div>
             </details>
