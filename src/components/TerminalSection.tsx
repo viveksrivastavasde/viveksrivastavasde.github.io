@@ -128,7 +128,7 @@ export function TerminalSection() {
   };
 
   return (
-    <Section id="terminal" className="hidden gap-x-12 sm:grid lg:grid-cols-[1fr_1.7fr] lg:items-center">
+    <Section id="terminal" className="no-print hidden gap-x-12 sm:grid lg:grid-cols-[1fr_1.7fr] lg:items-center">
       <SectionHeader
         eyebrow="Command center"
         title="Prefer a terminal? Same."

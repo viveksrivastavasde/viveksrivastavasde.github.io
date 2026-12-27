@@ -87,7 +87,7 @@ export function Projects() {
         title="Problems worth solving, with receipts."
         lede="Open any card for the problem, the architecture and what was hard about it."
       />
-      <div className="mb-8 flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filter projects">
+      <div className="no-print mb-8 flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filter projects">
         {filters.map((f) => (
           <button
             key={f.key}
@@ -143,7 +143,7 @@ export function Projects() {
         <button
           type="button"
           onClick={revealAll}
-          className="mx-auto mt-6 block rounded-full border border-line-strong px-5 py-2.5 text-sm text-muted transition-colors hover:border-ember/50 hover:text-fg"
+          className="no-print mx-auto mt-6 block rounded-full border border-line-strong px-5 py-2.5 text-sm text-muted transition-colors hover:border-ember/50 hover:text-fg"
         >
           Show {hidden} more projects
         </button>

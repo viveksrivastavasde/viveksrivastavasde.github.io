@@ -346,6 +346,9 @@ main { counter-reset: section; }
 @media print {
   .reveal, .enter, .enter-fade, .arch-node { animation: none; }
   .text-gradient { background: none; color: #111; }
+  /* Paper has no clicks: print what is folded away, and leave out controls. */
+  details::details-content { height: auto; content-visibility: visible; }
+  .more > summary { display: none; }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) forwards; }

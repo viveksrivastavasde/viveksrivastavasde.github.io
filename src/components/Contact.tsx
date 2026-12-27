@@ -104,7 +104,7 @@ export function Contact() {
               });
               track("email_copy");
             }}
-            className="w-full rounded-xl border border-dashed border-line px-4 py-2.5 text-xs text-muted transition-colors hover:border-ember/50 hover:text-fg"
+            className="no-print w-full rounded-xl border border-dashed border-line px-4 py-2.5 text-xs text-muted transition-colors hover:border-ember/50 hover:text-fg"
             aria-live="polite"
           >
             {copied ? "✓ Email copied to clipboard" : "Copy email address"}
@@ -120,7 +120,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal>
-          <form onSubmit={onSubmit} className="card space-y-4 p-6 sm:p-8">
+          <form onSubmit={onSubmit} className="no-print card space-y-4 p-6 sm:p-8">
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Reason for reaching out" onKeyDown={onReasonKey}>
               {reasons.map((r) => (
                 <button
