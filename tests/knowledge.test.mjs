@@ -25,6 +25,13 @@ test("questions the profile cannot answer are declined, without sources", () => 
   }
 });
 
+test("a skill is never confirmed by a different one that starts the same", () => {
+  assert.match(ask("Does Vivek know Java?").text, /won't guess/); // not JavaScript
+  assert.match(ask("Does Vivek know Scala?").text, /won't guess/); // not "scalable"
+  assert.match(ask("Does Vivek know JavaScript?").text, /JavaScript/);
+  assert.match(ask("Has Vivek built an agent?").text, /agents/);
+});
+
 test("everyday wording finds the right facts", () => {
   assert.match(ask("Where did Vivek study?").text, new RegExp(education.school));
   assert.match(ask("Where does Vivek work now?").text, new RegExp(experience[0].company));

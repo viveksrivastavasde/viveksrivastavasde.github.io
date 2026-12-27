@@ -83,6 +83,11 @@ const SYNONYMS: Record<string, string> = {
 };
 const queryTerms = (question: string) => tokenize(question).map((t) => SYNONYMS[t] ?? t);
 
+/** Endings that keep a word's meaning: "agent" finds "agents" and "node" finds "node.js", but "java" does not find "javascript". */
+const ENDING = /^(s|es|d|ed|er|ers|ing|ment|ments|ation|ations|al|ly|\.?js|ql)$/;
+const matches = (term: string, word: string) =>
+  word === term || (term.length > 3 && word.startsWith(term) && ENDING.test(word.slice(term.length)));
+
 /** Small BM25 retriever. The corpus is tiny, so this beats a vector DB on cost and latency. */
 export function retrieve(query: string, k = 5): Chunk[] {
   const chunks = buildChunks();
@@ -96,7 +101,7 @@ export function retrieve(query: string, k = 5): Chunk[] {
   const scored = docs.map((d, i) => {
     let score = 0;
     for (const t of q) {
-      const f = d.filter((x) => x === t || (t.length > 3 && x.startsWith(t))).length;
+      const f = d.filter((x) => matches(t, x)).length;
       if (!f) continue;
       const idf = Math.log(1 + (docs.length - (df.get(t) ?? 0) + 0.5) / ((df.get(t) ?? 0) + 0.5));
       score += idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * d.length) / avg)));
@@ -176,7 +181,7 @@ export function localAnswer(question: string, chunks: Chunk[]): { text: string; 
       .filter((t) => t.length > 25 && !t.trim().endsWith("?"))
       .forEach((text, si) => {
         const toks = tokenize(text);
-        const hits = toks.filter((t) => q.has(t) || [...q].some((w) => w.length > 3 && t.startsWith(w))).length;
+        const hits = toks.filter((t) => [...q].some((w) => matches(w, t))).length;
         // Earlier chunks are better matches; small boost keeps their sentences first.
         sentences.push({ text, title: c.title, score: hits + (pool.length - ci) * 0.15, hits, order: ci * 100 + si });
       });
