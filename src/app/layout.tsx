@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { person, site } from "@/data/profile";
 import { JsonLd } from "@/components/JsonLd";
 import { PostHog } from "@/components/PostHog";
 import { ClientExtras } from "@/components/ClientExtras";
+import { VercelInsights } from "@/components/VercelInsights";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
@@ -59,12 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <ClientExtras />
         {/* Vercel serves these scripts only on its platform; skip elsewhere to keep the console clean. */}
-        {process.env.VERCEL ? (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        ) : null}
+        {process.env.VERCEL ? <VercelInsights /> : null}
         <PostHog />
         <noscript>
           <p style={{ padding: 16 }}>
