@@ -81,7 +81,14 @@ const SYNONYMS: Record<string, string> = {
   certs: "certifications", certified: "certifications", certificates: "certifications", prizes: "awards", recognition: "awards",
   k8s: "kubernetes", js: "javascript", ts: "typescript", postgres: "postgresql", llms: "llm", genai: "generative",
 };
-const queryTerms = (question: string) => tokenize(question).map((t) => SYNONYMS[t] ?? t);
+/** Words that frame a question. They only count when nothing more specific was asked: "AWS experience" is about AWS. */
+const FRAMING = new Set("experience experienced expertise skill skills skilled worked familiar knowledge proficient strong good much many years".split(" "));
+
+function queryTerms(question: string): string[] {
+  const terms = tokenize(question).map((t) => SYNONYMS[t] ?? t);
+  const topic = terms.filter((t) => !FRAMING.has(t));
+  return topic.length ? topic : terms;
+}
 
 /** Endings that keep a word's meaning: "agent" finds "agents" and "node" finds "node.js", but "java" does not find "javascript". */
 const ENDING = /^(s|es|d|ed|er|ers|ing|ment|ments|ation|ations|al|ly|\.?js|ql)$/;

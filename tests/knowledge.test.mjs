@@ -32,6 +32,12 @@ test("a skill is never confirmed by a different one that starts the same", () =>
   assert.match(ask("Has Vivek built an agent?").text, /agents/);
 });
 
+test("questions about one skill are answered about that skill", () => {
+  assert.match(ask("Does Vivek have AWS experience?").text, /AWS/);
+  assert.match(ask("How good is Vivek with Kubernetes?").text, /Kubernetes/);
+  assert.match(ask("How many years of experience does Vivek have?").text, /5\+ years/);
+});
+
 test("everyday wording finds the right facts", () => {
   assert.match(ask("Where did Vivek study?").text, new RegExp(education.school));
   assert.match(ask("Where does Vivek work now?").text, new RegExp(experience[0].company));
