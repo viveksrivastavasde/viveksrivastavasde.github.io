@@ -56,6 +56,10 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
       const { retrieve, localAnswer } = await import("@/lib/knowledge");
       const chunks = retrieve(q, 6);
       const { text: full, sources } = localAnswer(q, chunks);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setMsgs((m) => [...m.slice(0, -1), { role: "assistant", content: full, sources }]);
+        return;
+      }
       const words = full.split(/(\s+)/);
       for (let i = 0; i <= words.length; i += 6) {
         setMsgs((m) => [...m.slice(0, -1), { role: "assistant", content: words.slice(0, i).join(""), sources }]);
@@ -152,7 +156,7 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
         </button>
       </header>
 
-      <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4" aria-live="polite">
+      <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4" role="log" aria-label="Conversation" aria-busy={busy}>
         {msgs.length === 0 && (
           <div className="space-y-3">
             <p className="text-sm leading-relaxed text-muted">
