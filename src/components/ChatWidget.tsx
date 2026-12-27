@@ -199,7 +199,7 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
             rows={1}
             maxLength={500}
             placeholder="Ask anything about Vivek…"
-            className="max-h-28 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-faint"
+            className="field-sizing-content max-h-28 min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-faint"
             aria-label="Your question"
           />
           <button disabled={busy || !input.trim()} className="grid h-8 w-8 place-items-center rounded-lg bg-ember text-black disabled:opacity-40" aria-label="Send">
