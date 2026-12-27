@@ -71,8 +71,8 @@ function Chat() {
           onPointerEnter={loadChat}
           onFocus={loadChat}
           style={{ animationDelay: request ? "0s" : "1.2s" }}
-          // Phones have the same button in the header, which stays on screen; a second one only covers the text.
-          className={`${pill} enter-fade max-sm:hidden transition-colors hover:border-ember/50`}
+          // The header has the same button and stays on screen. This one shows only where the page margin has room for it.
+          className={`${pill} enter-fade max-2xl:hidden transition-colors hover:border-ember/50`}
           aria-label="Ask about Vivek — open AI assistant"
         >
           {pillIcon} Ask about Vivek
