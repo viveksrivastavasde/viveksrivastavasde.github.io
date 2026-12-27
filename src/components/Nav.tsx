@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { openChat } from "./ui";
 import { Sparkle } from "./Icons";
 
@@ -16,7 +16,12 @@ const links = [
   { href: "/#contact", label: "Contact" },
 ];
 
+const never = () => () => {};
+/** The key that opens the palette on this device. The server cannot know, so the page starts with the Windows and Linux one. */
+const useModKey = () => useSyncExternalStore(never, () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"), () => "Ctrl");
+
 export function Nav() {
+  const modKey = useModKey();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -103,9 +108,9 @@ export function Nav() {
             className="hidden items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-fg sm:flex"
             aria-label="Open command palette"
             aria-keyshortcuts="Meta+K Control+K"
-            title="Command palette (⌘K / Ctrl K)"
+            title={`Command palette (${modKey} K)`}
           >
-            <kbd>⌘</kbd>
+            <kbd>{modKey}</kbd>
             <kbd>K</kbd>
           </button>
           <button
