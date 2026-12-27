@@ -109,9 +109,12 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
     return () => clearTimeout(t);
   }, [request, ask]);
 
+  // Two starter questions that have not been asked yet keep the conversation going after an answer.
+  const followUps = starters.filter((s) => !msgs.some((m) => m.content === s)).slice(-2);
+
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
-  }, [msgs]);
+  }, [msgs, busy]);
 
   useEffect(() => {
     if (!open) return;
@@ -176,6 +179,15 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
             </div>
           </div>
         ))}
+        {msgs.length > 0 && !busy && followUps.length > 0 && (
+          <div role="group" aria-label="Suggested questions" className="flex flex-wrap gap-2">
+            {followUps.map((s) => (
+              <button key={s} onClick={() => ask(s)} className="rounded-xl border border-line px-3 py-1.5 text-left text-xs text-muted transition-colors hover:border-ember/50 hover:text-fg">
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <form
