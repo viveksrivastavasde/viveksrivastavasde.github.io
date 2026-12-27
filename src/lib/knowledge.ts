@@ -127,14 +127,14 @@ export function retrieve(query: string, k = 5): Chunk[] {
 
 /** Words that ask for an introduction without naming a topic. */
 const GENERIC = new Set(
-  "30 60 second seconds minute give short quick brief summary summarise summarize overview introduce introduction intro background pitch profile hiring manager recruiter developer engineer candidate person guy".split(" "),
+  "30 60 second seconds minute give short quick brief summary summarise summarize overview introduce introduction intro background pitch profile hiring manager recruiter developer engineer candidate person guy should we our us hire strengths strength achievement achievements accomplishments biggest greatest proud stand out special".split(" "),
 );
 
 type Answer = { text: string; sources: string[] };
 
 /** Words that may surround a topic without changing what is being asked for. */
 const FILLER = new Set(
-  "show see list view share send get give link url download pdf copy please want like all best top main key notable previous past far work working long each one his biggest greatest should we our us they".split(" "),
+  "show see list view share send get give link url download pdf copy please want like all best top main key notable previous past far work working long each one they".split(" "),
 );
 
 /** Requests with one obvious answer. Used only when the question asks for nothing beyond the topic. */
@@ -174,6 +174,8 @@ function directAnswer(terms: Set<string>): Answer | undefined {
   })?.answer();
 }
 
+const GREETING = /^\W*(hi|hello|hey|good (morning|afternoon|evening)|thanks|thank you)( there| so much| a lot)?\W*$/i;
+
 /** Things recruiters ask that the profile deliberately leaves out. */
 const UNSTATED = /\b(salary|compensation|ctc|pay expectations?|day rate|notice period|start date|how soon)\b/i;
 const CURRENT_JOB = /\b(current|currently|present|latest|now)\b.*\b(job|role|work|working|company|employer|position|doing)\b|\b(job|role|work|working|company|employer|position|doing)\b.*\b(currently|now|today)\b/i;
@@ -188,6 +190,10 @@ const CONTACT = /\b(e-?mail|contact|reach|phone|linkedin)\b/i;
 export function localAnswer(question: string, chunks: Chunk[]): Answer {
   const q = new Set(queryTerms(question));
   const relevant = chunks.filter((c) => c.id !== "summary");
+
+  if (GREETING.test(question)) {
+    return { text: "Hello! Ask me about Vivek's experience, projects, skills or availability. For example: “What has Vivek built with RAG?”", sources: [] };
+  }
 
   // Questions that name no topic ("a 30-second summary for a hiring manager") get a crafted overview.
   if ([...q].every((t) => GENERIC.has(t))) {

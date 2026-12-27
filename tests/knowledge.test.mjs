@@ -10,11 +10,17 @@ test("introductions get the overview, however they are phrased", () => {
     "Give me a 30-second summary of Vivek for a hiring manager.", // hero button
     "Tell me about this developer in 30 seconds.", // chat starter
     "Who is Vivek?",
+    "Why should we hire Vivek?",
+    "What are his biggest achievements?",
   ]) {
     const { text, sources } = ask(q);
     assert.ok(text.startsWith(`**${person.name}**`), q);
     assert.deepEqual(sources, ["Summary"], q);
   }
+});
+
+test("a greeting is greeted", () => {
+  for (const q of ["hello", "Hi there!", "Thanks"]) assert.match(ask(q).text, /^Hello!/, q);
 });
 
 test("questions the profile cannot answer are declined, without sources", () => {
