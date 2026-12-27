@@ -70,6 +70,16 @@ export function Projects() {
   const list = filter === "all" && !showAll ? matching.slice(0, PREVIEW) : matching;
   const hidden = matching.length - list.length;
 
+  const next = open ? matching[(matching.indexOf(open) + 1) % matching.length] : null;
+
+  // Replaces the address instead of adding to it, so closing or going Back still leaves the dialog in one step.
+  function showNext() {
+    if (!next) return;
+    history.replaceState(history.state, "", projectHash(next.slug));
+    setOpen(next);
+    track("project_open", { slug: next.slug });
+  }
+
   return (
     <Section id="work" art={<Blueprint />}>
       <SectionHeader
@@ -139,7 +149,7 @@ export function Projects() {
         </button>
       )}
 
-      <ProjectDialog project={open} onClose={close} />
+      <ProjectDialog project={open} next={next} onNext={showNext} onClose={close} />
     </Section>
   );
 }
@@ -176,16 +186,29 @@ function Cover({ project: p, large }: { project: Project; large: boolean }) {
 }
 
 /** A native modal <dialog>: the browser traps focus, closes on Escape and returns focus to the card. */
-function ProjectDialog({ project: current, onClose }: { project: Project | null; onClose: () => void }) {
+function ProjectDialog({
+  project: current,
+  next,
+  onNext,
+  onClose,
+}: {
+  project: Project | null;
+  next: Project | null;
+  onNext: () => void;
+  onClose: () => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
   // Keep the last project on screen while the dialog fades out.
   const [project, setProject] = useState(current);
   if (current && current !== project) setProject(current);
 
   useEffect(() => {
     if (current) {
-      ref.current?.showModal();
-      ref.current?.scrollTo(0, 0);
+      // Already open means "next project" was used: start reading at the new title.
+      if (ref.current?.open) title.current?.focus({ preventScroll: true });
+      else ref.current?.showModal();
+      ref.current?.scrollTo({ top: 0, behavior: "instant" });
     } else ref.current?.close();
   }, [current]);
 
@@ -205,7 +228,7 @@ function ProjectDialog({ project: current, onClose }: { project: Project | null;
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="eyebrow">Case file</p>
-              <h3 id="project-title" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h3>
+              <h3 ref={title} tabIndex={-1} id="project-title" className="mt-2 outline-none text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h3>
               <p className="mt-2 text-muted">{project.tagline}</p>
             </div>
             <button onClick={() => ref.current?.close()} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line hover:bg-white/5">
@@ -257,7 +280,7 @@ function ProjectDialog({ project: current, onClose }: { project: Project | null;
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3 border-t border-line pt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
             {project.github && (
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-fg px-4 py-2.5 text-sm font-medium text-bg">
                 <GitHubIcon /> Source code
@@ -271,6 +294,11 @@ function ProjectDialog({ project: current, onClose }: { project: Project | null;
             {project.sourceNote && <p className="text-xs text-muted">{project.sourceNote}</p>}
             {project.confidential && (
               <p className="text-xs text-muted">Client work — source and live system are private. Happy to walk through the design in an interview.</p>
+            )}
+            {next && next !== project && (
+              <button type="button" onClick={onNext} className="group ml-auto max-w-full py-2.5 text-left text-sm text-muted transition-colors hover:text-fg">
+                Next: <span className="text-fg group-hover:text-ember">{next.title}</span> <span aria-hidden="true">→</span>
+              </button>
             )}
           </div>
         </div>
