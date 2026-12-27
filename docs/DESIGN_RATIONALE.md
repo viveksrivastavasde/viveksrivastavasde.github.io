@@ -28,7 +28,7 @@ Most developer portfolios compete on decoration. This one competes on **evidence
 | Brief | Decision |
 |---|---|
 | Next.js, React, TS, Tailwind | Next 16 App Router, React 19, TS strict, Tailwind v4 |
-| Framer Motion / GSAP | Framer Motion for state transitions only. Scroll reveals use native CSS scroll-driven animations. GSAP was skipped as redundant weight. |
+| Framer Motion / GSAP | Neither: transitions, dialogs and scroll reveals all use native CSS. |
 | Three.js / R3F | **Deliberately skipped**: it would cost the Lighthouse target. The canvas graph gives the same wow at about 1% of the weight. Roadmap item if wanted on desktop only. |
 | OpenAI / Claude / RAG / vector search | Claude (primary), OpenAI (fallback), BM25 retrieval over chunked profile data. A vector DB is overkill for about 30 chunks; the roadmap covers when to add one. |
 | Resend, PostHog, Vercel Analytics | Integrated, all optional, all lazy |

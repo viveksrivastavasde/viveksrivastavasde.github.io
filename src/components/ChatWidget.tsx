@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Close, Send, Sparkle } from "./Icons";
 import { Linked } from "./Linked";
@@ -129,100 +128,91 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
   }, [open, onClose]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            ref={panelRef}
-            tabIndex={-1}
-            role="dialog"
-            aria-label="AI recruiter assistant"
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="no-print outline-none fixed inset-x-3 bottom-3 z-[70] flex h-[min(640px,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line-strong bg-surface/95 shadow-2xl shadow-black/70 backdrop-blur-2xl sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[420px]"
-          >
-            <header className="flex items-center justify-between border-b border-line px-4 py-3">
-              <div className="flex items-center gap-3">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-ember text-black"><Sparkle className="h-4 w-4" /></span>
-                <div>
-                  <p className="text-sm font-medium">Vivek&apos;s AI assistant</p>
-                  <p className="text-[11px] text-muted">Grounded in Vivek&apos;s resume & projects</p>
-                </div>
-              </div>
-              <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/5" aria-label="Close assistant">
-                <Close />
-              </button>
-            </header>
+    <div
+      ref={panelRef}
+      hidden={!open}
+      tabIndex={-1}
+      role="dialog"
+      aria-label="AI recruiter assistant"
+      className="pop pop-panel no-print outline-none fixed inset-x-3 bottom-3 z-[70] flex h-[min(640px,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line-strong bg-surface/95 shadow-2xl shadow-black/70 backdrop-blur-2xl sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[420px]"
+    >
+      <header className="flex items-center justify-between border-b border-line px-4 py-3">
+        <div className="flex items-center gap-3">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-ember text-black"><Sparkle className="h-4 w-4" /></span>
+          <div>
+            <p className="text-sm font-medium">Vivek&apos;s AI assistant</p>
+            <p className="text-[11px] text-muted">Grounded in Vivek&apos;s resume & projects</p>
+          </div>
+        </div>
+        <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/5" aria-label="Close assistant">
+          <Close />
+        </button>
+      </header>
 
-            <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4" aria-live="polite">
-              {msgs.length === 0 && (
-                <div className="space-y-3">
-                  <p className="text-sm leading-relaxed text-muted">
-                    Hi! I answer questions about Vivek&apos;s experience, projects, skills and availability. I only use facts from that profile.
-                  </p>
-                  <div className="space-y-2">
-                    {starters.map((s) => (
-                      <button key={s} onClick={() => ask(s)} className="block w-full rounded-xl border border-line px-3 py-2.5 text-left text-sm text-muted transition hover:border-ember/50 hover:text-fg">
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {msgs.map((m, i) => (
-                <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
-                  <div className={`max-w-[88%] text-sm leading-relaxed ${m.role === "user" ? "rounded-2xl rounded-br-md bg-fg px-3.5 py-2 text-bg" : "text-fg/85"}`}>
-                    {m.content ? <Rich text={m.content} /> : <span className="inline-flex gap-1 py-1"><Dot /><Dot d={0.15} /><Dot d={0.3} /></span>}
-                    {m.sources && m.sources.length > 0 && m.content && !busy && (
-                      <p className="mt-2 flex flex-wrap gap-1">
-                        {m.sources.slice(0, 3).map((s) => <span key={s} className="chip text-[10px]">{s}</span>)}
-                      </p>
-                    )}
-                  </div>
-                </div>
+      <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4" aria-live="polite">
+        {msgs.length === 0 && (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed text-muted">
+              Hi! I answer questions about Vivek&apos;s experience, projects, skills and availability. I only use facts from that profile.
+            </p>
+            <div className="space-y-2">
+              {starters.map((s) => (
+                <button key={s} onClick={() => ask(s)} className="block w-full rounded-xl border border-line px-3 py-2.5 text-left text-sm text-muted transition hover:border-ember/50 hover:text-fg">
+                  {s}
+                </button>
               ))}
             </div>
+          </div>
+        )}
+        {msgs.map((m, i) => (
+          <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
+            <div className={`max-w-[88%] text-sm leading-relaxed ${m.role === "user" ? "rounded-2xl rounded-br-md bg-fg px-3.5 py-2 text-bg" : "text-fg/85"}`}>
+              {m.content ? <Rich text={m.content} /> : <span className="inline-flex gap-1 py-1"><Dot /><Dot d={0.15} /><Dot d={0.3} /></span>}
+              {m.sources && m.sources.length > 0 && m.content && !busy && (
+                <p className="mt-2 flex flex-wrap gap-1">
+                  {m.sources.slice(0, 3).map((s) => <span key={s} className="chip text-[10px]">{s}</span>)}
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
 
-            <form
-              onSubmit={(e) => {
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          ask(input);
+        }}
+        className="border-t border-line p-3"
+      >
+        <div className="flex items-end gap-2 rounded-xl border border-line bg-bg/60 p-2 focus-within:border-ember/50">
+          <textarea
+            ref={inputRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
                 ask(input);
-              }}
-              className="border-t border-line p-3"
-            >
-              <div className="flex items-end gap-2 rounded-xl border border-line bg-bg/60 p-2 focus-within:border-ember/50">
-                <textarea
-                  ref={inputRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      ask(input);
-                    }
-                  }}
-                  rows={1}
-                  maxLength={500}
-                  placeholder="Ask anything about Vivek…"
-                  className="max-h-28 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-faint"
-                  aria-label="Your question"
-                />
-                <button disabled={busy || !input.trim()} className="grid h-8 w-8 place-items-center rounded-lg bg-ember text-black disabled:opacity-40" aria-label="Send">
-                  <Send />
-                </button>
-              </div>
-              <p className="mt-2 text-center text-[10px] text-faint">
-                {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1"
-                  ? "Answers come straight from Vivek's profile, not a language model."
-                  : "AI can make mistakes — verify key facts with Vivek."}
-              </p>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </MotionConfig>
+              }
+            }}
+            rows={1}
+            maxLength={500}
+            placeholder="Ask anything about Vivek…"
+            className="max-h-28 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-faint"
+            aria-label="Your question"
+          />
+          <button disabled={busy || !input.trim()} className="grid h-8 w-8 place-items-center rounded-lg bg-ember text-black disabled:opacity-40" aria-label="Send">
+            <Send />
+          </button>
+        </div>
+        <p className="mt-2 text-center text-[10px] text-faint">
+          {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1"
+            ? "Answers come straight from Vivek's profile, not a language model."
+            : "AI can make mistakes — verify key facts with Vivek."}
+        </p>
+      </form>
+    </div>
   );
 }
 

@@ -546,7 +546,7 @@ export const projects: Project[] = [
       caption: "One data file feeds the UI, the resume, JSON-LD and the assistant.",
     },
     challenges: ["Grounding answers so the assistant never invents experience", "Keeping Lighthouse 95+ with AI features"],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Claude API", "Vercel"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Claude API", "Vercel"],
     impact: ["Recruiters get answers in seconds", "Works without an API key via local retrieval"],
     github: "https://github.com/viveksrivastavasde/viveksrivastavasde.github.io",
     live: "https://viveksrivastavasde.github.io",

@@ -2,7 +2,7 @@
 
 **Live:** https://viveksrivastavasde.github.io
 
-AI Engineer & Full-Stack Engineer portfolio. Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Claude API · Vercel.
+AI Engineer & Full-Stack Engineer portfolio. Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Claude API · Vercel.
 
 **Signature features**
 

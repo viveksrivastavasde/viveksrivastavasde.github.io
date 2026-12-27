@@ -128,7 +128,6 @@ html {
 /* Only for a real pointer: on touch screens the hover state would stick after a tap. */
 @media (hover: hover) {
 .card-hover:hover::before { opacity: 1; }
-/* `translate` (not `transform`) so the lift composes with Framer Motion's inline transforms. */
 .card-hover:hover {
   translate: 0 -2px;
   border-color: var(--color-line-strong);
@@ -189,6 +188,15 @@ html {
   .project-dialog { margin: auto; border-radius: 1.5rem; }
 }
 body:has(.project-dialog[open]) { overflow: hidden; }
+
+/* The chat and the command palette fade and settle in when `hidden` is removed, and back out when it returns. */
+.pop, .pop-panel { transition: opacity 0.2s, display 0.2s allow-discrete, translate 0.25s cubic-bezier(0.21, 0.47, 0.32, 0.98), scale 0.25s cubic-bezier(0.21, 0.47, 0.32, 0.98); }
+.pop[hidden] { opacity: 0; }
+.pop[hidden] .pop-panel, .pop-panel[hidden] { translate: 0 16px; scale: 0.98; }
+@starting-style {
+  .pop { opacity: 0; }
+  .pop-panel { translate: 0 16px; scale: 0.98; }
+}
 
 /* Architecture diagram steps fade in one after another. */
 .arch-node { cursor: default; animation: node-in 0.4s ease-out both; }

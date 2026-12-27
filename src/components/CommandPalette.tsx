@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { person, projects } from "@/data/profile";
@@ -89,7 +88,8 @@ export function CommandPalette() {
     if (!it) return;
     if (!it.done) {
       setOpen(false);
-      it.run();
+      // Wait for the palette to hand focus back, so the chat can return it there when it closes.
+      setTimeout(it.run, 0);
       return;
     }
     // Actions with no visible effect confirm themselves before the palette closes.
@@ -103,73 +103,63 @@ export function CommandPalette() {
   };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[80] flex items-start justify-center bg-black/60 px-4 pt-[15vh] backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={() => setOpen(false)}
-        >
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command palette"
-            initial={{ scale: 0.97, y: -8 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.97, y: -8 }}
-            transition={{ duration: 0.15 }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl"
-          >
-            <input
-              ref={inputRef}
-              value={q}
-              onChange={(e) => {
-                setQ(e.target.value);
-                setI(0);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowDown") { e.preventDefault(); setI((x) => Math.min(x + 1, filtered.length - 1)); }
-                if (e.key === "ArrowUp") { e.preventDefault(); setI((x) => Math.max(x - 1, 0)); }
-                // The input is the dialog's only Tab stop; options are reached with the arrow keys.
-                if (e.key === "Tab") e.preventDefault();
-                if (e.key === "Enter") choose(filtered[i]);
-              }}
-              placeholder="Type a command or search…"
-              className="w-full border-b border-line bg-transparent px-5 py-4 text-sm outline-none placeholder:text-faint"
-              aria-label="Search commands"
-              role="combobox"
-              aria-expanded="true"
-              aria-controls="cmd-list"
-              aria-activedescendant={filtered[i] ? `cmd-opt-${i}` : undefined}
-            />
-            <ul id="cmd-list" className="max-h-80 overflow-y-auto overscroll-contain p-2" role="listbox" aria-label="Commands">
-              {filtered.map((it, idx) => (
-                <li
-                  key={it.label}
-                  id={`cmd-opt-${idx}`}
-                  role="option"
-                  aria-selected={idx === i}
-                  onMouseEnter={() => setI(idx)}
-                  onClick={() => choose(it)}
-                  className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm ${idx === i ? "bg-white/[0.06] text-fg" : "text-muted"}`}
-                >
-                  {it.label}
-                  {finished === it ? (
-                    <span className="font-mono text-xs text-lime">{it.done}</span>
-                  ) : (
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-faint">{it.hint}</span>
-                  )}
-                </li>
-              ))}
-              {!filtered.length && <li className="px-3 py-6 text-center text-sm text-muted">No results</li>}
-            </ul>
-            <p role="status" className="sr-only">{finished?.done}</p>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      hidden={!open}
+      className="pop fixed inset-0 z-[80] flex items-start justify-center bg-black/60 px-4 pt-[15vh] backdrop-blur-sm"
+      onClick={() => setOpen(false)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        onClick={(e) => e.stopPropagation()}
+        className="pop-panel w-full max-w-lg overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl"
+      >
+        <input
+          ref={inputRef}
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setI(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") { e.preventDefault(); setI((x) => Math.min(x + 1, filtered.length - 1)); }
+            if (e.key === "ArrowUp") { e.preventDefault(); setI((x) => Math.max(x - 1, 0)); }
+            // The input is the dialog's only Tab stop; options are reached with the arrow keys.
+            if (e.key === "Tab") e.preventDefault();
+            if (e.key === "Enter") choose(filtered[i]);
+          }}
+          placeholder="Type a command or search…"
+          className="w-full border-b border-line bg-transparent px-5 py-4 text-sm outline-none placeholder:text-faint"
+          aria-label="Search commands"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmd-list"
+          aria-activedescendant={filtered[i] ? `cmd-opt-${i}` : undefined}
+        />
+        <ul id="cmd-list" className="max-h-80 overflow-y-auto overscroll-contain p-2" role="listbox" aria-label="Commands">
+          {filtered.map((it, idx) => (
+            <li
+              key={it.label}
+              id={`cmd-opt-${idx}`}
+              role="option"
+              aria-selected={idx === i}
+              onMouseEnter={() => setI(idx)}
+              onClick={() => choose(it)}
+              className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm ${idx === i ? "bg-white/[0.06] text-fg" : "text-muted"}`}
+            >
+              {it.label}
+              {finished === it ? (
+                <span className="font-mono text-xs text-lime">{it.done}</span>
+              ) : (
+                <span className="font-mono text-[10px] uppercase tracking-wider text-faint">{it.hint}</span>
+              )}
+            </li>
+          ))}
+          {!filtered.length && <li className="px-3 py-6 text-center text-sm text-muted">No results</li>}
+        </ul>
+        <p role="status" className="sr-only">{finished?.done}</p>
+      </div>
+    </div>
   );
 }

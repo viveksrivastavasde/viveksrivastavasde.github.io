@@ -19,7 +19,7 @@ const CommandPalette = dynamic(() => import("./CommandPalette").then((m) => m.Co
 export type ChatRequest = { question?: string };
 
 /**
- * The chat and the ⌘K palette (and the animation library behind them) download
+ * The chat and the ⌘K palette download
  * the first time a visitor opens them. The listeners live here so that a click
  * made before then is never lost.
  */
