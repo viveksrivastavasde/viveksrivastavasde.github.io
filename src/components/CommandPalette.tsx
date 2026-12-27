@@ -44,10 +44,12 @@ export function CommandPalette() {
 
   // Every typed word has to match somewhere, in any order.
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const filtered = items.filter((it) => {
+  const found = items.filter((it) => {
     const text = `${it.label} ${it.hint} ${it.keywords ?? ""}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
+  // Nothing on the site by that name: offer the search as a question instead of a dead end.
+  const filtered = found.length ? found : [{ label: `Ask the assistant: “${q.trim()}”`, hint: "AI", run: () => openChat(q) }];
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -129,7 +131,7 @@ export function CommandPalette() {
             if (e.key === "Tab") e.preventDefault();
             if (e.key === "Enter") choose(filtered[i]);
           }}
-          placeholder="Type a command or search…"
+          placeholder="Search, or type a question…"
           className="w-full border-b border-line bg-transparent px-5 py-4 text-sm outline-none placeholder:text-faint"
           aria-label="Search commands"
           role="combobox"
@@ -156,7 +158,6 @@ export function CommandPalette() {
               )}
             </li>
           ))}
-          {!filtered.length && <li className="px-3 py-6 text-center text-sm text-muted">No results</li>}
         </ul>
         <p role="status" className="sr-only">{finished?.done}</p>
       </div>
