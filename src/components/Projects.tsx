@@ -87,13 +87,13 @@ export function Projects() {
         title="Problems worth solving, with receipts."
         lede="Open any card for the problem, the architecture and what was hard about it."
       />
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+      <div className="mb-8 flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filter projects">
         {filters.map((f) => (
           <button
             key={f.key}
             aria-pressed={filter === f.key}
             onClick={() => setFilter(f.key)}
-            className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
+            className={`rounded-full px-3 py-1.5 text-sm sm:px-4 transition-colors ${
               filter === f.key ? "bg-fg text-bg" : "border border-line text-muted hover:text-fg"
             }`}
           >

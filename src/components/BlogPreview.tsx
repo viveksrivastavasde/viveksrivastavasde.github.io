@@ -14,12 +14,12 @@ export function BlogPreview() {
         {posts.map((p) => (
           <Reveal key={p.slug}>
             <Link href={`/blog/${p.slug}`} className="card card-hover group flex h-full flex-col p-6">
-              <p className="font-mono text-xs text-faint">
-                <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</time> · {p.readingMinutes} min
+              <p className="flex items-center font-mono text-xs text-faint">
+                <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</time><span className="whitespace-pre"> · {p.readingMinutes} min</span>
+                <ArrowUpRight className="ml-auto h-4 w-4 transition-colors group-hover:text-ember" />
               </p>
               <h3 className="mt-3 flex-1 font-medium leading-snug group-hover:text-ember">{p.title}</h3>
               <p className="mt-2 text-sm text-muted">{p.description}</p>
-              <ArrowUpRight className="mt-5 h-4 w-4 text-faint group-hover:text-ember" />
             </Link>
           </Reveal>
         ))}
