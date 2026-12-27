@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  */
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-[#f4f4f5] py-8 text-[#111] print:bg-white print:py-0">
+    <div className="min-h-screen [--focus-ring:#111] bg-[#f4f4f5] py-8 text-[#111] print:bg-white print:py-0">
       <div className="no-print mx-auto mb-6 flex max-w-[820px] flex-wrap items-center justify-between gap-3 px-4">
         <Link href="/" className="text-sm text-neutral-600 hover:text-black">← Back to portfolio</Link>
         <div className="flex gap-2">

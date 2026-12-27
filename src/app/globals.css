@@ -74,7 +74,7 @@ html {
 ::-webkit-scrollbar-thumb:hover { background: var(--color-ember); }
 
 :focus-visible {
-  outline: 2px solid var(--color-ember);
+  outline: 2px solid var(--focus-ring, var(--color-ember));
   outline-offset: 3px;
 }
 /* Soften the ring on plain text links. Kept in the base layer so pills, circles
