@@ -84,7 +84,7 @@ export function AIShowcase() {
         </div>
       </Reveal>
 
-      <div className="swipe gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3" tabIndex={0} role="group" aria-label="AI capabilities">
+      <div className="swipe gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3" role="group" aria-label="AI capabilities">
         {capabilities.map((c) => (
           <Reveal key={c.title}>
             <article className="card card-hover flex h-full flex-col p-5">
