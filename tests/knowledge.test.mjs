@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { education, experience, person } from "@/data/profile";
+import { education, experience, person, projects } from "@/data/profile";
 import { localAnswer, retrieve } from "@/lib/knowledge";
 
 const ask = (question) => localAnswer(question, retrieve(question, 6));
@@ -36,6 +36,21 @@ test("questions about one skill are answered about that skill", () => {
   assert.match(ask("Does Vivek have AWS experience?").text, /AWS/);
   assert.match(ask("How good is Vivek with Kubernetes?").text, /Kubernetes/);
   assert.match(ask("How many years of experience does Vivek have?").text, /5\+ years/);
+});
+
+test("the things recruiters ask for first get a direct answer", () => {
+  const { text } = ask("Which companies has Vivek worked at?");
+  for (const e of experience) assert.ok(text.includes(e.company), e.company);
+  assert.match(ask("How long has Vivek worked at each company, and in what roles?").text, /Apr 2025 — Jun 2026/);
+  assert.ok(ask("Show me his projects").text.includes(projects[0].title));
+  assert.ok(ask("Can I see Vivek's resume?").text.includes(person.resumePdf));
+  assert.ok(ask("What is Vivek's GitHub?").text.includes(person.socials.github));
+  assert.match(ask("Where is Vivek based?").text, /India/);
+});
+
+test("a longer question about the same topic still searches the profile", () => {
+  assert.doesNotMatch(ask("How does the visa project score a resume?").text, /Download the PDF/);
+  assert.doesNotMatch(ask("Does Vivek use GitHub Actions?").text, /code is on GitHub/);
 });
 
 test("everyday wording finds the right facts", () => {

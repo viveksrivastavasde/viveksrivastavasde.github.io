@@ -10,6 +10,7 @@ import {
   metrics,
   person,
   projects,
+  site,
   skillGroups,
 } from "@/data/profile";
 
@@ -129,6 +130,50 @@ const GENERIC = new Set(
   "30 60 second seconds minute give short quick brief summary summarise summarize overview introduce introduction intro background pitch profile hiring manager recruiter developer engineer candidate person guy".split(" "),
 );
 
+type Answer = { text: string; sources: string[] };
+
+/** Words that may surround a topic without changing what is being asked for. */
+const FILLER = new Set(
+  "show see list view share send get give link url download pdf copy please want like all best top main key notable previous past far work working long each one his biggest greatest should we our us they".split(" "),
+);
+
+/** Requests with one obvious answer. Used only when the question asks for nothing beyond the topic. */
+const DIRECT: { topic: Set<string>; answer: () => Answer }[] = [
+  {
+    topic: new Set(["project", "projects", "portfolio"]),
+    answer: () => ({
+      text: projects.filter((p) => p.featured).slice(0, 5).map((p) => `• **${p.title}**: ${p.tagline}`).join("\n"),
+      sources: ["Projects"],
+    }),
+  },
+  {
+    topic: new Set(["company", "companies", "employer", "employers", "job", "jobs", "roles", "career", "history"]),
+    answer: () => ({
+      text: experience.map((e) => `• **${e.company}**, ${e.period}: ${e.role}`).join("\n"),
+      sources: ["Experience"],
+    }),
+  },
+  {
+    topic: new Set(["resume", "cv"]),
+    answer: () => ({ text: `Download the PDF: ${site.url}${person.resumePdf}\n\nOr read it online: ${site.url}/resume/`, sources: [] }),
+  },
+  {
+    topic: new Set(["github", "repo", "repos", "repositories"]),
+    answer: () => ({ text: `Vivek's code is on GitHub: ${person.socials.github}`, sources: [] }),
+  },
+  {
+    topic: new Set(["based", "located", "location", "live", "lives", "city", "country"]),
+    answer: () => ({ text: `Vivek is based in **${person.location}**. ${person.availability}.`, sources: ["Summary"] }),
+  },
+];
+
+function directAnswer(terms: Set<string>): Answer | undefined {
+  return DIRECT.find(({ topic }) => {
+    const rest = [...terms].filter((t) => !topic.has(t));
+    return rest.length < terms.size && rest.every((t) => FILLER.has(t) || FRAMING.has(t) || GENERIC.has(t));
+  })?.answer();
+}
+
 /** Things recruiters ask that the profile deliberately leaves out. */
 const UNSTATED = /\b(salary|compensation|ctc|pay expectations?|day rate|notice period|start date|how soon)\b/i;
 const CURRENT_JOB = /\b(current|currently|present|latest|now)\b.*\b(job|role|work|working|company|employer|position|doing)\b|\b(job|role|work|working|company|employer|position|doing)\b.*\b(currently|now|today)\b/i;
@@ -140,7 +185,7 @@ const CONTACT = /\b(e-?mail|contact|reach|phone|linkedin)\b/i;
  * and as a fallback on the server. It can only quote the profile, so it never
  * invents anything. `sources` lists only the chunks the answer quotes.
  */
-export function localAnswer(question: string, chunks: Chunk[]): { text: string; sources: string[] } {
+export function localAnswer(question: string, chunks: Chunk[]): Answer {
   const q = new Set(queryTerms(question));
   const relevant = chunks.filter((c) => c.id !== "summary");
 
@@ -172,6 +217,9 @@ export function localAnswer(question: string, chunks: Chunk[]): { text: string; 
       sources: [`${e.role} at ${e.company}`],
     };
   }
+
+  const direct = directAnswer(q);
+  if (direct) return direct;
 
   // FAQ matches already hold a complete, reviewed answer: return it whole.
   const faqHit = relevant[0]?.id.startsWith("faq-") ? faq.find((f) => relevant[0].title === f.q) : undefined;
