@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Close, Send, Sparkle } from "./Icons";
 import { Linked } from "./Linked";
+import { localAnswer, retrieve, sourceHref } from "@/lib/knowledge";
 import { track } from "./PostHog";
 import type { ChatRequest } from "./ClientExtras";
 
@@ -53,7 +54,7 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
     // Answers in the browser from the profile — used on the static GitHub Pages
     // build and whenever the server API is unreachable. Typed out for a chat feel.
     const answerLocally = async () => {
-      const { retrieve, localAnswer } = await import("@/lib/knowledge");
+
       const chunks = retrieve(q, 6);
       const { text: full, sources } = localAnswer(q, chunks);
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -177,7 +178,7 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
               {m.content ? <Rich text={m.content} /> : <span className="inline-flex gap-1 py-1"><Dot /><Dot d={0.15} /><Dot d={0.3} /></span>}
               {m.sources && m.sources.length > 0 && m.content && !busy && (
                 <p className="mt-2 flex flex-wrap gap-1">
-                  {m.sources.slice(0, 3).map((s) => <span key={s} className="chip text-[10px]">{s}</span>)}
+                  {m.sources.slice(0, 3).map((s) => <Source key={s} title={s} onFollow={onClose} />)}
                 </p>
               )}
             </div>
@@ -229,6 +230,21 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
         </p>
       </form>
     </div>
+  );
+}
+
+/** Where an answer comes from, linked to that part of the site. On phones the panel covers the page, so it steps aside. */
+function Source({ title, onFollow }: { title: string; onFollow: () => void }) {
+  const href = sourceHref(title);
+  if (!href) return <span className="chip text-[10px]">{title}</span>;
+  return (
+    <a
+      href={href}
+      onClick={() => matchMedia("(max-width: 639px)").matches && onFollow()}
+      className="chip text-[10px] transition-colors hover:border-ember/50 hover:text-fg"
+    >
+      {title}
+    </a>
   );
 }
 

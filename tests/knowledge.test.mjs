@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { education, experience, person, projects } from "@/data/profile";
-import { localAnswer, retrieve } from "@/lib/knowledge";
+import { buildChunks, localAnswer, retrieve, sourceHref } from "@/lib/knowledge";
 
 const ask = (question) => localAnswer(question, retrieve(question, 6));
 
@@ -71,6 +71,13 @@ test("relocation and visa questions return the reviewed answer whole", () => {
   for (const q of ["Is Vivek open to relocation? Which countries?", "Does Vivek need a visa?"]) {
     assert.match(ask(q).text, /visa sponsorship/, q);
   }
+});
+
+test("sources link to the part of the page they quote", () => {
+  // These are facts for the assistant only; no section of the page shows them as such.
+  const unlinked = /^(summary|values|faq-)/;
+  for (const { id, title } of buildChunks()) assert.equal(!sourceHref(title), unlinked.test(id), title);
+  assert.equal(sourceHref(`Project: ${projects[0].title}`), `/#project-${projects[0].slug}`);
 });
 
 test("quoted sources are chunks that were retrieved", () => {

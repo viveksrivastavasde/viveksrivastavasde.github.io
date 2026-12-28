@@ -63,6 +63,20 @@ export function buildChunks(): Chunk[] {
   return chunks;
 }
 
+/** The part of the home page that shows what an answer quotes, or undefined when nothing does. */
+export function sourceHref(title: string): string | undefined {
+  const project = projects.find((p) => title === `Project: ${p.title}`);
+  if (project) return `/#project-${project.slug}`;
+  const study = caseStudies.find((c) => title === `Case study: ${c.title}`);
+  if (study) return `/#case-${study.slug}`;
+  if (title === "Projects") return "/#work";
+  if (title === "Experience" || experience.some((e) => title === `${e.role} at ${e.company}`)) return "/#experience";
+  if (title.startsWith("Skills: ")) return "/#skills";
+  if (title === "Story & mission") return "/#about";
+  if (title.startsWith("Education")) return "/#credentials";
+  return undefined;
+}
+
 const STOP = new Set(
   "a an and are as at be by do does for from has have he him his how i in is it its me my of on or tell that the this to was what when where which who why with you your about can did vivek kumar srivastava build built building know knows make made use used done any some there".split(" "),
 );
