@@ -12,10 +12,11 @@ import { ArrowUpRight, Close, GitHubIcon } from "./Icons";
 import { track } from "./PostHog";
 
 const filters = [
-  { key: "all", label: "All" },
-  { key: "ai", label: "AI / LLM" },
-  { key: "platform", label: "Platforms" },
-  { key: "frontend", label: "Frontend" },
+  { key: "all", label: "All", shows: () => true },
+  { key: "ai", label: "AI / LLM", shows: (p: Project) => p.category === "ai" },
+  { key: "platform", label: "Platforms", shows: (p: Project) => p.category === "platform" },
+  // Most products with real frontend work are filed under AI, so this one goes by role instead of category.
+  { key: "frontend", label: "Frontend", shows: (p: Project) => p.lens.includes("frontend") },
 ] as const;
 
 const projectHash = (slug: string) => `#project-${slug}`;
@@ -62,10 +63,10 @@ export function Projects() {
     requestAnimationFrame(() => grid.current?.children[PREVIEW]?.querySelector("a")?.focus({ preventScroll: true }));
   }
 
-  // Fit for the chosen role and flagship status count equally; ties keep the order in profile.ts.
-  const score = (p: Project) => Number(p.lens.includes(lens)) + Number(!!p.featured);
+  // Work filed under the chosen filter leads. Then fit for the role and flagship status count equally; ties keep the order in profile.ts.
+  const score = (p: Project) => 3 * Number(p.category === filter) + Number(p.lens.includes(lens)) + Number(!!p.featured);
   const matching = projects
-    .filter((p) => filter === "all" || p.category === filter)
+    .filter(filters.find((f) => f.key === filter)!.shows)
     .sort((a, b) => score(b) - score(a));
   const list = filter === "all" && !showAll ? matching.slice(0, PREVIEW) : matching;
   const hidden = matching.length - list.length;
