@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { caseStudies } from "@/data/profile";
+import { CaseStudyLinks } from "./CaseStudyLinks";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
 import { ArrowUpRight } from "./Icons";
@@ -7,6 +8,7 @@ import { ArrowUpRight } from "./Icons";
 export function CaseStudies() {
   return (
     <Section id="case-studies">
+      <CaseStudyLinks />
       <SectionHeader
         eyebrow="Engineering thinking"
         title="How I think, not just what I shipped."

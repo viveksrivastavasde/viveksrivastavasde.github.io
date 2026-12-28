@@ -282,9 +282,8 @@ function ProjectDialog({
                 Live demo <ArrowUpRight />
               </a>
             )}
-            {/* Leaving the project's own address closes the dialog, and the browser opens the study it points to. */}
             {study && (
-              <a href={`#case-${study.slug}`} className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm transition-colors hover:border-line-strong hover:bg-white/5">
+              <a href={`#case-${study.slug}`} onClick={() => ref.current?.close()} className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm transition-colors hover:border-line-strong hover:bg-white/5">
                 Approach and trade-offs <span aria-hidden="true">↓</span>
               </a>
             )}
