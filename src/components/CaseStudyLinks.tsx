@@ -7,11 +7,11 @@ export function CaseStudyLinks() {
   useEffect(() => {
     const onHash = () => {
       if (!location.hash.startsWith("#case-")) return;
-      const study = document.getElementById(location.hash.slice(1));
-      const details = study?.closest("details");
-      if (!study || !details) return;
+      const details = document.getElementById(location.hash.slice(1))?.closest("details");
+      if (!details) return;
       details.open = true;
-      study.scrollIntoView();
+      // Not the element the link names: Chrome ignores scrolling to content that is still sliding open.
+      details.scrollIntoView();
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
