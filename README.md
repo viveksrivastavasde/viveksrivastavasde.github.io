@@ -7,7 +7,7 @@ AI Engineer & Full-Stack Engineer portfolio. Next.js 16 · React 19 · TypeScrip
 **Signature features**
 
 - **AI recruiter assistant**: a RAG chatbot grounded in the profile. It uses BM25 retrieval, Claude generation and streamed answers, and falls back to OpenAI or to keyword-based answers built from your own text when no key is set.
-- **"Hiring for" lens**: recruiters pick AI / Full-Stack / Backend / Frontend, and the pitch, skill map and project order re-rank to match.
+- **"Hiring for" lens**: recruiters pick AI / Full-Stack / Backend / Frontend, and the pitch, skill map and project order re-rank to match. The choice is kept in the address, so `/?role=backend` (or `ai`, `fullstack`, `frontend`) can be sent to someone hiring for that role.
 - **Project case files**: each project has problem, solution, an animated architecture diagram, challenges, stack and impact.
 - **GitHub intelligence dashboard**: live repos, stars, languages and a contribution heatmap, refreshed every 6 hours.
 - **Command center**: a terminal (`whoami`, `projects`, `skills ai`, `ask …`) plus a ⌘K command palette.
