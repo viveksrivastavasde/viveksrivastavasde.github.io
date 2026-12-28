@@ -287,6 +287,17 @@ main { counter-reset: section; }
 .prose-blog th, .prose-blog td { border-bottom: 1px solid var(--color-line); padding: 0.5rem 0.75rem; text-align: left; }
 .prose-blog th { color: #fff; font-weight: 600; }
 
+/* Brighter greys and visible edges for visitors who ask their system for more contrast. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: #c9cad2;
+    --color-faint: #b4b6c0;
+    --color-line: rgb(255 255 255 / 0.32);
+    --color-line-strong: rgb(255 255 255 / 0.5);
+  }
+  .section-art { display: none; }
+}
+
 /* Windows contrast themes replace every background, so a chosen filter or role would look like the others. */
 @media (forced-colors: active) {
   :is([aria-pressed="true"], [aria-checked="true"], [role="option"][aria-selected="true"]) {
