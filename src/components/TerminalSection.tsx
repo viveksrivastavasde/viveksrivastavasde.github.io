@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { awards, certifications, experience, person, projects, skillGroups } from "@/data/profile";
+import { awards, certifications, education, experience, person, projects, skillGroups } from "@/data/profile";
 import { Section } from "./Section";
 import { Linked } from "./Linked";
 import { openChat } from "./ui";
@@ -16,6 +16,7 @@ const HELP = `Available commands:
   projects      featured projects
   skills [ai|backend|frontend]
   awards        awards & certifications
+  education     degree and university
   stack         tools I use daily
   resume        download the PDF resume
   contact       how to reach me
@@ -26,9 +27,17 @@ const HELP = `Available commands:
 Tip: Tab completes a command, ↑/↓ browse history.`;
 
 const COMPLETIONS = [
-  "help", "whoami", "experience", "projects", "skills ai", "skills backend", "skills frontend", "awards", "stack",
+  "help", "whoami", "experience", "projects", "skills ai", "skills backend", "skills frontend", "awards", "education", "stack",
   "resume", "contact", "ask ", "open github", "open linkedin", "open leetcode", "clear",
 ];
+
+/** What to try after an unknown command: the one it nearly was, or the assistant when it reads like a question. */
+function hint(raw: string): string {
+  const words = raw.trim().split(/\s+/);
+  const near = COMPLETIONS.find((c) => c.trim().length > 2 && !c.trim().includes(" ") && (c.startsWith(words[0].toLowerCase()) || words[0].toLowerCase().startsWith(c.trim())));
+  if (near) return `did you mean '${near.trim()}'?`;
+  return words.length > 2 ? `to ask that as a question, type: ask ${raw.trim()}` : "try 'help'";
+}
 
 /** Longest unambiguous completion for what's typed, or null when there is nothing to add. */
 function complete(typed: string): string | null {
@@ -63,6 +72,8 @@ function run(raw: string): string | null {
     }
     case "awards":
       return [...awards.map((a) => `★ ${a.name} ${a.year} — ${a.org}`), ...certifications.map((c) => `✓ ${c.name} — ${c.issuer}`)].join("\n");
+    case "education":
+      return `${education.degree}\n  ${education.school}\n  ${education.period} · ${education.grade}`;
     case "stack":
       return "TypeScript · React · Next.js · Angular · Node.js · Python/FastAPI · LangChain · LangGraph · PGVector · PostgreSQL · Redis · RabbitMQ · AWS · Docker";
     case "resume":
@@ -119,7 +130,7 @@ export function TerminalSection() {
       setLines((l) => [
         ...l,
         { kind: "in", text: cmd },
-        ...(out === null ? [{ kind: "err" as const, text: `command not found: ${cmd.split(" ")[0]} — try 'help'` }] : out ? [{ kind: "out" as const, text: out }] : []),
+        ...(out === null ? [{ kind: "err" as const, text: `command not found: ${cmd.trim().split(/\s+/)[0]} — ${hint(cmd)}` }] : out ? [{ kind: "out" as const, text: out }] : []),
       ]);
     }
     if (cmd.trim()) setHistory((x) => [cmd, ...x].slice(0, 50));
