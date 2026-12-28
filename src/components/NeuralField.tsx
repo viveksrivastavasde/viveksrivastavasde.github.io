@@ -32,13 +32,15 @@ export function NeuralField({ className = "" }: { className?: string }) {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
+      const [oldW, oldH] = [w, h];
       w = rect.width;
       h = rect.height;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.round(Math.min(70, (w * h) / 14000));
-      nodes = Array.from({ length: count }, () => ({
+      // Dragging the window edge fires this many times a second: stretch the dots with it instead of scattering them again.
+      nodes = Array.from({ length: count }, (_, i) => nodes[i] && oldW && oldH ? { ...nodes[i], x: (nodes[i].x / oldW) * w, y: (nodes[i].y / oldH) * h } : ({
         x: Math.random() * w,
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.25,
