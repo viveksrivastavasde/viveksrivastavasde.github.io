@@ -127,12 +127,8 @@ export function Projects() {
                 <ArrowUpRight />
               </span>
             </div>
-            <ul className="mt-4 flex flex-1 flex-wrap content-start gap-x-5 gap-y-1.5">
-              {p.impact.slice(0, i === 0 && filter === "all" ? 3 : 2).map((m) => (
-                <li key={m} className="font-mono text-xs text-fg/80">
-                  <span aria-hidden="true" className="text-ember">▲</span> {m}
-                </li>
-              ))}
+            <ul className="mt-4 flex flex-1 flex-wrap content-start gap-x-5 gap-y-1.5 font-mono text-xs text-fg/80">
+              {p.impact.slice(0, i === 0 && filter === "all" ? 3 : 2).map((m) => <Result key={m}>{m}</Result>)}
             </ul>
             <p className="mt-4 truncate border-t border-line pt-3 text-xs text-muted">{p.stack.slice(0, 5).join(" · ")}</p>
             </div>
@@ -262,12 +258,8 @@ function ProjectDialog({
             </div>
             <div>
               <p className="eyebrow mb-3">Results</p>
-              <ul className="space-y-2">
-                {project.impact.map((m) => (
-                  <li key={m} className="font-mono text-sm text-fg/90">
-                    <span aria-hidden="true" className="text-ember">▲</span> {m}
-                  </li>
-                ))}
+              <ul className="space-y-2 font-mono text-sm text-fg/90">
+                {project.impact.map((m) => <Result key={m}>{m}</Result>)}
               </ul>
             </div>
           </div>
@@ -305,6 +297,16 @@ function ProjectDialog({
         </div>
       )}
     </dialog>
+  );
+}
+
+/** The marker is neutral on purpose: an up arrow next to "−40% latency" reads as a contradiction. */
+function Result({ children }: { children: string }) {
+  return (
+    <li className="flex gap-2">
+      <span aria-hidden="true" className="text-ember">▸</span>
+      <span>{children}</span>
+    </li>
   );
 }
 
