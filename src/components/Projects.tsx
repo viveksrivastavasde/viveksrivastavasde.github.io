@@ -222,16 +222,13 @@ function ProjectDialog({
     >
       {project && (
         <div className="p-6 sm:p-10">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="eyebrow">Case file</p>
-              <h3 ref={title} tabIndex={-1} id="project-title" className="mt-2 outline-none text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h3>
-              <p className="mt-2 text-muted">{project.tagline}</p>
-            </div>
-            <button onClick={() => ref.current?.close()} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line hover:bg-white/5">
-              <Close />
-            </button>
-          </div>
+          {/* Stays in reach while the details scroll: on phones they run to several screens. */}
+          <button onClick={() => ref.current?.close()} aria-label="Close" className="sticky top-4 z-10 float-right ml-4 grid h-9 w-9 place-items-center rounded-full border border-line bg-surface hover:bg-raised sm:top-6">
+            <Close />
+          </button>
+          <p className="eyebrow">Case file</p>
+          <h3 ref={title} tabIndex={-1} id="project-title" className="mt-2 outline-none text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h3>
+          <p className="mt-2 text-muted">{project.tagline}</p>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <Block label="Problem">{project.problem}</Block>
