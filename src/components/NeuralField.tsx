@@ -48,18 +48,20 @@ export function NeuralField({ className = "" }: { className?: string }) {
       }));
     };
 
-    const draw = () => {
+    /** `step` is the time since the last frame, in 60ths of a second. */
+    const draw = (step = 1) => {
       ctx.clearRect(0, 0, w, h);
       const link = 130;
       for (const n of nodes) {
         if (!reduce) {
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < 0 || n.x > w) n.vx *= -1;
-          if (n.y < 0 || n.y > h) n.vy *= -1;
+          n.x += n.vx * step;
+          n.y += n.vy * step;
+          // Point back inside rather than flip: with uneven steps a dot could still be outside next frame.
+          if (n.x < 0 || n.x > w) n.vx = Math.abs(n.vx) * (n.x < 0 ? 1 : -1);
+          if (n.y < 0 || n.y > h) n.vy = Math.abs(n.vy) * (n.y < 0 ? 1 : -1);
         }
         const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-        n.hot = Math.max(n.hot * 0.94, dm < 160 ? 1 - dm / 160 : 0);
+        n.hot = Math.max(n.hot * 0.94 ** step, dm < 160 ? 1 - dm / 160 : 0);
       }
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
@@ -85,9 +87,14 @@ export function NeuralField({ className = "" }: { className?: string }) {
       }
     };
 
-    const loop = () => {
-      draw();
+    // 120 and 144 Hz screens ask for more frames than this slow drift needs: skip about every other one, and drift at the same speed everywhere.
+    let last = 0;
+    const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
+      const step = (now - last) * 0.06;
+      if (step < 0.7) return;
+      last = now;
+      draw(Math.min(step, 3));
     };
     // Schedule frames only while the canvas is on screen, so the rest of the page scrolls on an idle CPU.
     const update = () => {
