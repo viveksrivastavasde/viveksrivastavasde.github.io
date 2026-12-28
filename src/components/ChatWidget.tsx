@@ -118,7 +118,9 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
   const followUps = starters.filter((s) => !msgs.some((m) => m.content === s)).slice(-2);
 
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
+    // An explicit "smooth" ignores the reduced-motion rule in globals.css, so ask here.
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior });
   }, [msgs, busy]);
 
   useEffect(() => {
