@@ -19,9 +19,10 @@ test("project and case study slugs are unique and safe to use in a link", () => 
   }
 });
 
-test("case studies link to blog posts that exist", () => {
-  for (const { post } of caseStudies.filter((c) => c.post)) {
-    assert.ok(existsSync(new URL(`../content/blog/${post}.md`, import.meta.url)), post);
+test("case studies link to projects and blog posts that exist", () => {
+  for (const { slug, project, post } of caseStudies) {
+    assert.ok(projects.some((p) => p.slug === project), slug);
+    if (post) assert.ok(existsSync(new URL(`../content/blog/${post}.md`, import.meta.url)), post);
   }
 });
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { projects, type Project } from "@/data/profile";
+import { caseStudies, projects, type Project } from "@/data/profile";
 import Image from "next/image";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { Section } from "./Section";
@@ -199,6 +199,7 @@ function ProjectDialog({
   // Keep the last project on screen while the dialog fades out.
   const [project, setProject] = useState(current);
   if (current && current !== project) setProject(current);
+  const study = caseStudies.find((c) => c.project === project?.slug);
 
   useEffect(() => {
     if (current) {
@@ -279,6 +280,12 @@ function ProjectDialog({
             {project.live && (
               <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm">
                 Live demo <ArrowUpRight />
+              </a>
+            )}
+            {/* Leaving the project's own address closes the dialog, and the browser opens the study it points to. */}
+            {study && (
+              <a href={`#case-${study.slug}`} className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm transition-colors hover:border-line-strong hover:bg-white/5">
+                Approach and trade-offs <span aria-hidden="true">↓</span>
               </a>
             )}
             {project.sourceNote && <p className="text-xs text-muted">{project.sourceNote}</p>}

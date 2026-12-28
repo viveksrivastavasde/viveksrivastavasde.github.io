@@ -553,9 +553,10 @@ export const projects: Project[] = [
   },
 ];
 
-/** `post` is the file name of the blog post that tells the same story at length. */
+/** `project` is the slug of the project the study is about, `post` the file name of the blog post that tells the same story at length. */
 export const caseStudies: {
   slug: string;
+  project: string;
   post?: string;
   title: string;
   context: string;
@@ -566,6 +567,7 @@ export const caseStudies: {
 }[] = [
   {
     slug: "rag-in-production",
+    project: "enterprise-rag",
     post: "rag-in-production-lessons",
     title: "Shipping RAG on a regulated identity platform",
     context: "Concentrix Catalyst · T-Mobile IAM · 1M+ users",
@@ -584,6 +586,7 @@ export const caseStudies: {
   },
   {
     slug: "latency-40",
+    project: "iam-microservices",
     post: "cutting-api-latency-40-percent",
     title: "Cutting API latency by 40% without a rewrite",
     context: "Concentrix Catalyst · Node.js · FastAPI · RabbitMQ",
@@ -602,6 +605,7 @@ export const caseStudies: {
   },
   {
     slug: "agents-people-trust",
+    project: "langgraph-automation",
     title: "Designing LLM agents operations teams trust",
     context: "LangGraph · classification & routing",
     question: "How do you get from an impressive demo to automation people rely on daily?",
