@@ -10,7 +10,7 @@ export const site = {
   shortName: "Vivek Kumar Srivastava",
   title: "Vivek Kumar Srivastava — AI Engineer & Full-Stack Engineer",
   description:
-    "AI Engineer and Senior Full-Stack Engineer with 5+ years shipping production GenAI (RAG, LangGraph agents, LLM automation) and high-scale platforms serving 1M+ users. Open to roles in Europe, the UK, US, UAE and remote.",
+    "AI Engineer and Senior Full-Stack Engineer. 5+ years shipping RAG, LLM agents and platforms for 1M+ users. Open to roles in Europe, the UK, US, UAE and remote.",
   keywords: [
     "AI Engineer",
     "Generative AI Engineer",

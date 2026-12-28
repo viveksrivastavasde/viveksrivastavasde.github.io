@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { about, caseStudies, experience, person, projects, systemDesigns } from "@/data/profile";
+import { about, caseStudies, experience, person, projects, site, systemDesigns } from "@/data/profile";
 
 const inPublic = (path) => existsSync(new URL(`../public${path}`, import.meta.url));
 
@@ -9,6 +9,10 @@ test("files the profile points at exist", () => {
   for (const path of [person.photo, person.resumePdf, ...projects.flatMap((p) => p.cover ?? [])]) {
     assert.ok(inPublic(path), path);
   }
+});
+
+test("the site description fits in a search result, so its ending is not cut off", () => {
+  assert.ok(site.description.length <= 160, `${site.description.length} characters`);
 });
 
 test("project and case study slugs are unique and safe to use in a link", () => {
