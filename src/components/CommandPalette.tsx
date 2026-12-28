@@ -149,7 +149,8 @@ export function CommandPalette() {
               id={`cmd-opt-${idx}`}
               role="option"
               aria-selected={idx === i}
-              onMouseEnter={() => setI(idx)}
+              // Not mouseenter: that also fires when the arrow keys scroll a row under a resting pointer, and would move the selection.
+              onMouseMove={() => setI(idx)}
               onClick={() => choose(it)}
               className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm ${idx === i ? "bg-white/[0.06] text-fg" : "text-muted"}`}
             >
