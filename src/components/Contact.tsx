@@ -157,7 +157,8 @@ export function Contact() {
             {/* Honeypot: hidden from humans, bots fill it */}
             <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-xs text-muted" aria-live="polite">
+              <p className="max-w-64 text-xs text-muted" aria-live="polite">
+                {status.state === "idle" && process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" && "Opens in your email app, ready to send."}
                 {status.state === "sent" && <span className="text-lime">{status.message ?? "Thanks — message received. I'll be in touch."}</span>}
                 {status.state === "error" && <span className="text-red-400">{status.message}</span>}
               </p>
