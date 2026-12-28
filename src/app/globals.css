@@ -287,6 +287,15 @@ main { counter-reset: section; }
 .prose-blog th, .prose-blog td { border-bottom: 1px solid var(--color-line); padding: 0.5rem 0.75rem; text-align: left; }
 .prose-blog th { color: #fff; font-weight: 600; }
 
+/* Windows contrast themes replace every background, so a chosen filter or role would look like the others. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-checked="true"], [role="option"][aria-selected="true"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
