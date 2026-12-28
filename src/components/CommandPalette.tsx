@@ -28,6 +28,8 @@ export function CommandPalette() {
       { label: "Skill map", keywords: "skills tech stack", hint: "Section", run: go("#skills") },
       { label: "Case studies & system design", keywords: "architecture trade-offs", hint: "Section", run: go("#case-studies") },
       { label: "GitHub dashboard", keywords: "repositories open source contributions", hint: "Section", run: go("#github") },
+      { label: "About Vivek", keywords: "story bio visa relocation languages", hint: "Section", run: go("#about") },
+      { label: "Awards, certifications, education", keywords: "degree university college recognition", hint: "Section", run: go("#credentials") },
       { label: "Terminal", keywords: "shell command line", hint: "Section", run: go("#terminal") },
       // A plain address change, so Projects.tsx sees the new hash and opens the card.
       ...projects.map((p) => ({ label: p.title, keywords: p.stack.join(" "), hint: "Project", run: () => location.assign(`/#project-${p.slug}`) })),
