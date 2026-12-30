@@ -5,7 +5,7 @@ import { person } from "@/data/profile";
 import { Section } from "./Section";
 import { RelocationMap } from "./SectionArt";
 import { Reveal, SectionHeader } from "./Reveal";
-import { GitHubIcon, LinkedInIcon, Mail, Send } from "./Icons";
+import { ArrowRight, GitHubIcon, LinkedInIcon, Mail } from "./Icons";
 import { track } from "./PostHog";
 
 type Status = { state: "idle" | "sending" | "sent" | "error"; message?: string };
@@ -166,7 +166,7 @@ export function Contact() {
                 disabled={status.state === "sending"}
                 className="inline-flex items-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-semibold text-black transition hover:scale-[1.02] disabled:opacity-60"
               >
-                {status.state === "sending" ? "Sending…" : "Send message"} <Send />
+                {status.state === "sending" ? "Sending…" : "Send message"} <ArrowRight />
               </button>
             </div>
           </form>

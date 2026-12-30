@@ -13,7 +13,8 @@ export const Download = ({ className = "h-4 w-4" }: P) => (
 export const Close = ({ className = "h-4 w-4" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
-export const Send = ({ className = "h-4 w-4" }: P) => (
+/** Leads on within this site; ArrowUpRight opens something. */
+export const ArrowRight = ({ className = "h-4 w-4" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 export const GitHubIcon = ({ className = "h-4 w-4" }: P) => (

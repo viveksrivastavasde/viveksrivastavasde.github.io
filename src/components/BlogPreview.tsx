@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/blog";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
-import { ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 
 export function BlogPreview() {
   const posts = getPosts().slice(0, 3);
@@ -25,7 +25,7 @@ export function BlogPreview() {
         ))}
       </div>
       <Link href="/blog" className="mt-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-        All posts <ArrowUpRight />
+        All posts <ArrowRight />
       </Link>
     </Section>
   );

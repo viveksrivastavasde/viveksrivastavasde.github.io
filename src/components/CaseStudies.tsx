@@ -3,7 +3,7 @@ import { caseStudies } from "@/data/profile";
 import { CaseStudyLinks } from "./CaseStudyLinks";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
-import { ArrowUpRight } from "./Icons";
+import { ArrowRight } from "./Icons";
 
 export function CaseStudies() {
   return (
@@ -57,7 +57,7 @@ export function CaseStudies() {
                   </div>
                   {c.post && (
                     <Link href={`/blog/${c.post}`} className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm text-ember hover:text-fg">
-                      Read the full write-up <ArrowUpRight />
+                      Read the full write-up <ArrowRight />
                     </Link>
                   )}
                 </div>

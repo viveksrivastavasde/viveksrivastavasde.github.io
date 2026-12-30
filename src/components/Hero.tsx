@@ -3,7 +3,7 @@
 import { experience, lenses, metrics, person } from "@/data/profile";
 import { NeuralField } from "./NeuralField";
 import { openChat, useLens } from "./ui";
-import { ArrowUpRight, Download, Sparkle } from "./Icons";
+import { ArrowRight, Download, Sparkle } from "./Icons";
 import { track } from "./PostHog";
 
 export function Hero() {
@@ -100,7 +100,7 @@ export function Hero() {
               href="#work"
               className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3 text-sm font-medium transition-colors hover:bg-white/5"
             >
-              See the work <ArrowUpRight />
+              See the work <ArrowRight className="h-4 w-4 rotate-90" />
             </a>
             <a
               href={person.resumePdf}

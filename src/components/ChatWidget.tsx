@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Close, Send, Sparkle } from "./Icons";
+import { ArrowRight, Close, Sparkle } from "./Icons";
 import { Linked } from "./Linked";
 import { localAnswer, retrieve, sourceHref } from "@/lib/knowledge";
 import { track } from "./PostHog";
@@ -222,7 +222,7 @@ export function ChatWidget({ open, request, onClose }: { open: boolean; request:
             aria-label="Your question"
           />
           <button disabled={busy || !input.trim()} className="grid h-8 w-8 place-items-center rounded-lg bg-ember text-black disabled:opacity-40" aria-label="Send">
-            <Send />
+            <ArrowRight />
           </button>
         </div>
         <p className="mt-2 text-center text-[10px] text-faint">
