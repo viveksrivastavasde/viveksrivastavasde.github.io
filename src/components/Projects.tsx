@@ -130,7 +130,12 @@ export function Projects() {
             <ul className="mt-4 flex flex-1 flex-wrap content-start gap-x-5 gap-y-1.5 font-mono text-xs text-fg/80">
               {p.impact.slice(0, i === 0 && filter === "all" ? 3 : 2).map((m) => <Result key={m}>{m}</Result>)}
             </ul>
-            <p className="mt-4 truncate border-t border-line pt-3 text-xs text-muted">{p.stack.slice(0, 5).join(" · ")}</p>
+            {/* One line high: a name that does not fit wraps out of sight whole instead of being cut in half. */}
+            <div className="mt-4 border-t border-line pt-3">
+              <ul className="flex h-4 flex-wrap overflow-hidden text-xs text-muted">
+                {p.stack.slice(0, 5).map((s, n) => <li key={s} className="whitespace-pre">{n > 0 && " · "}{s}</li>)}
+              </ul>
+            </div>
             </div>
           </article>
         ))}
