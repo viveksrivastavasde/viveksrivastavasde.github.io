@@ -54,6 +54,19 @@ test("the things recruiters ask for first get a direct answer", () => {
   assert.match(ask("Where is Vivek based?").text, /India/);
 });
 
+test("a question about one employer is answered with the job held there", () => {
+  for (const [q, company] of [
+    ["What did Vivek do at BridgeNext?", "BridgeNext"],
+    ["Tell me about the T-Mobile project", "Concentrix Catalyst"],
+    ["What was Vivek's role at Concentrix?", "Concentrix Catalyst"],
+  ]) {
+    const job = experience.find((e) => e.company === company);
+    assert.ok(ask(q).text.includes(job.summary), q);
+    assert.deepEqual(ask(q).sources, [`${job.role} at ${company}`], q);
+  }
+  assert.match(ask("Did Vivek win an award at BridgeNext?").text, /Award/);
+});
+
 test("a longer question about the same topic still searches the profile", () => {
   assert.doesNotMatch(ask("How does the visa project score a resume?").text, /Download the PDF/);
   assert.doesNotMatch(ask("Does Vivek use GitHub Actions?").text, /code is on GitHub/);

@@ -181,6 +181,24 @@ const DIRECT: { topic: Set<string>; answer: () => Answer }[] = [
   },
 ];
 
+/** A role in brief: what it was, and the two results listed first in the profile. */
+const roleAnswer = (e: (typeof experience)[number]): Answer => ({
+  text: `**${e.role}** at ${e.company}${e.client ? ` (client: ${e.client})` : ""}, ${e.period}.\n\n${e.summary}\n\n${e.highlights.slice(0, 2).map((h) => `• ${h}`).join("\n")}`,
+  sources: [`${e.role} at ${e.company}`],
+});
+
+const spaced = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+
+/** "What did Vivek do at BridgeNext?" is about the job there. A question that also names a topic ("RAG at Concentrix") still searches. */
+function companyAnswer(question: string, terms: Set<string>): Answer | undefined {
+  const job = experience.find((e) =>
+    [e.company, e.company.replace(/ (AI|Catalyst)$/, ""), e.client?.replace(/ \(.*/, "")].some((name) => name && spaced(question).includes(spaced(name))),
+  );
+  if (!job) return;
+  const known = new Set([...tokenize(`${job.company} ${job.client ?? ""}`), "project", "projects", "role", "job", "company"]);
+  return [...terms].every((t) => known.has(t) || FILLER.has(t) || FRAMING.has(t)) ? roleAnswer(job) : undefined;
+}
+
 function directAnswer(terms: Set<string>): Answer | undefined {
   return DIRECT.find(({ topic }) => {
     const rest = [...terms].filter((t) => !topic.has(t));
@@ -231,14 +249,10 @@ export function localAnswer(question: string, chunks: Chunk[]): Answer {
   }
 
   if (CURRENT_JOB.test(question)) {
-    const e = experience[0];
-    return {
-      text: `**${e.role}** at ${e.company} (${e.period}).\n\n${e.summary}\n\n• ${e.highlights[0]}`,
-      sources: [`${e.role} at ${e.company}`],
-    };
+    return roleAnswer(experience[0]);
   }
 
-  const direct = directAnswer(q);
+  const direct = companyAnswer(question, q) ?? directAnswer(q);
   if (direct) return direct;
 
   // FAQ matches already hold a complete, reviewed answer: return it whole.
