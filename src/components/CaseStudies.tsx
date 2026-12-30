@@ -2,12 +2,13 @@ import Link from "next/link";
 import { caseStudies } from "@/data/profile";
 import { CaseStudyLinks } from "./CaseStudyLinks";
 import { Section } from "./Section";
+import { RequestTrace } from "./SectionArt";
 import { Reveal, SectionHeader } from "./Reveal";
 import { ArrowRight } from "./Icons";
 
 export function CaseStudies() {
   return (
-    <Section id="case-studies">
+    <Section id="case-studies" art={<RequestTrace />}>
       <CaseStudyLinks />
       <SectionHeader
         eyebrow="Engineering thinking"

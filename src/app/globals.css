@@ -433,6 +433,12 @@ main { counter-reset: section; }
   35%, 80% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
+.span { transform-box: fill-box; transform-origin: 0 50%; animation: span 8s ease-out infinite backwards; }
+@keyframes span {
+  0% { transform: scaleX(0); }
+  12%, 92% { transform: none; opacity: 1; }
+  100% { opacity: 0; }
+}
 .packet { stroke-dasharray: 3 97; animation: packet 9s linear infinite; }
 @keyframes packet { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .ping { transform-box: fill-box; transform-origin: center; animation: ping-out 2.6s ease-out infinite; }

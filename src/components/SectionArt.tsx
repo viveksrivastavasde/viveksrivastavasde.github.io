@@ -121,6 +121,39 @@ export function PayrollMapping() {
   );
 }
 
+/** [name, start, length, depth]; the last three left the request path for the queue. */
+const SPANS: [string, number, number, number][] = [
+  ["request", 0, 150, 0],
+  ["gateway", 6, 138, 1],
+  ["auth", 16, 44, 2],
+  ["resolver", 64, 74, 2],
+  ["notify", 158, 62, 0],
+  ["audit", 158, 46, 0],
+  ["enrich", 158, 80, 0],
+];
+
+/** Case studies: a trace of one request, with the side effects moved behind a queue so it can end sooner. */
+export function RequestTrace() {
+  return (
+    <SectionArt className="hidden xl:block">
+      <svg viewBox="0 0 340 170" className="absolute right-[max(2rem,calc(50%-34.5rem))] top-[84px] w-[340px] opacity-80" fontFamily="var(--font-mono)" fontSize="11">
+        <line x1="231" y1="0" x2="231" y2="160" stroke="#7dd3fc" strokeOpacity="0.35" strokeDasharray="3 5" />
+        <text x="238" y="10" fill="#7dd3fc" fillOpacity="0.8">queue</text>
+        {SPANS.map(([name, start, length, depth], i) => (
+          <g key={name}>
+            <text x={depth * 8} y={i * 22 + 13} fill="#7d808c">{name}</text>
+            <rect
+              x={78 + start} y={i * 22 + 4} width={length} height="11" rx="3"
+              fill={i < 4 ? "#ff7a45" : "#7dd3fc"} fillOpacity={i < 4 ? 0.75 - depth * 0.2 : 0.4}
+              className="span" style={{ animationDelay: `${i * 0.18}s` }}
+            />
+          </g>
+        ))}
+      </svg>
+    </SectionArt>
+  );
+}
+
 /** Work: a blueprint grid lit from above, so the screenshots stay the focus. */
 export function Blueprint() {
   return (
