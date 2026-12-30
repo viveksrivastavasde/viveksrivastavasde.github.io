@@ -8,14 +8,14 @@ import { Reveal, SectionHeader } from "./Reveal";
 import { ArrowRight, GitHubIcon, LinkedInIcon, Mail } from "./Icons";
 import { track } from "./PostHog";
 
-type Status = { state: "idle" | "sending" | "sent" | "error"; message?: string };
+type Status = { state: "idle" | "sending" | "sent" | "error"; message?: string; /** The written message, offered for copying when no email app may have opened. */ draft?: string };
 
 const reasons = ["Full-time role", "Contract / freelance", "Consulting", "Just saying hi"];
 
 export function Contact() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [reason, setReason] = useState(reasons[0]);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"email" | "draft" | null>(null);
 
   // Standard radio behaviour: one Tab stop, arrow keys move the selection.
   function onReasonKey(e: React.KeyboardEvent<HTMLDivElement>) {
@@ -27,6 +27,14 @@ export function Contact() {
     (e.currentTarget.children[next] as HTMLElement).focus();
   }
 
+  function copy(what: "email" | "draft", text: string) {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopied(what);
+      setTimeout(() => setCopied(null), 2000);
+    });
+    track(`${what}_copy`);
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -36,12 +44,10 @@ export function Contact() {
     if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
       if (data.website) return setStatus({ state: "sent" });
       const subject = `[Portfolio] ${reason} — ${data.name}${data.company ? ` (${data.company})` : ""}`;
-      const body = `${data.message}
-
-— ${data.name} <${data.email}>`;
-      window.location.href = `mailto:${person.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const body = `${data.message}\n\n— ${data.name} <${data.email}>`;
+      window.location.href = `mailto:${person.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`;
       track("contact_submit", { reason, via: "mailto" });
-      return setStatus({ state: "sent", message: `Opening your email app — just press send. Nothing opened? Write to ${person.email}.` });
+      return setStatus({ state: "sent", message: "Opening your email app — just press send.", draft: `${subject}\n\n${body}` });
     }
     try {
       const res = await fetch("/api/contact", {
@@ -97,17 +103,11 @@ export function Contact() {
           ))}
           <button
             type="button"
-            onClick={() => {
-              navigator.clipboard?.writeText(person.email).then(() => {
-                setCopied(true);
-                setTimeout(() => setCopied(false), 2000);
-              });
-              track("email_copy");
-            }}
+            onClick={() => copy("email", person.email)}
             className="no-print w-full rounded-xl border border-dashed border-line px-4 py-2.5 text-xs text-muted transition-colors hover:border-ember/50 hover:text-fg"
             aria-live="polite"
           >
-            {copied ? "✓ Email copied to clipboard" : "Copy email address"}
+            {copied === "email" ? "✓ Email copied to clipboard" : "Copy email address"}
           </button>
           <div className="card p-5 text-sm text-muted">
             <p className="text-fg">Recruiter quick facts</p>
@@ -157,11 +157,21 @@ export function Contact() {
             {/* Honeypot: hidden from humans, bots fill it */}
             <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="max-w-64 text-xs text-muted" aria-live="polite">
+              <div className="max-w-72 text-xs text-muted" aria-live="polite">
                 {status.state === "idle" && process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" && "Opens in your email app, ready to send."}
                 {status.state === "sent" && <span className="text-lime">{status.message ?? "Thanks — message received. I'll be in touch."}</span>}
                 {status.state === "error" && <span className="text-red-400">{status.message}</span>}
-              </p>
+                {/* Many people read email in a browser tab, where nothing opens. What they wrote should not be lost. */}
+                {status.draft && (
+                  <p className="mt-1">
+                    Nothing opened?{" "}
+                    <button type="button" onClick={() => copy("draft", status.draft!)} className="text-ember underline underline-offset-2 hover:text-fg">
+                      {copied === "draft" ? "✓ Copied" : "Copy your message"}
+                    </button>{" "}
+                    and send it to {person.email}.
+                  </p>
+                )}
+              </div>
               <button
                 disabled={status.state === "sending"}
                 className="inline-flex items-center gap-2 rounded-xl bg-ember px-5 py-3 text-sm font-semibold text-black transition hover:scale-[1.02] disabled:opacity-60"
