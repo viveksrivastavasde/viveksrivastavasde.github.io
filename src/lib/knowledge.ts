@@ -95,13 +95,14 @@ const SYNONYMS: Record<string, string> = {
   study: "education", studied: "education", college: "education", university: "education", degree: "education", school: "education",
   certs: "certifications", certified: "certifications", certificates: "certifications", prizes: "awards", recognition: "awards",
   k8s: "kubernetes", js: "javascript", ts: "typescript", postgres: "postgresql", llms: "llm", genai: "generative",
+  testing: "test", tests: "test", tested: "test",
 };
-/** Words that frame a question. They only count when nothing more specific was asked: "AWS experience" is about AWS. */
+/** Words that frame a question. Like FILLER below, they only count when nothing more specific was asked: "AWS experience" is about AWS. */
 const FRAMING = new Set("experience experienced expertise skill skills skilled worked familiar knowledge proficient strong good much many years".split(" "));
 
 function queryTerms(question: string): string[] {
   const terms = tokenize(question).map((t) => SYNONYMS[t] ?? t);
-  const topic = terms.filter((t) => !FRAMING.has(t));
+  const topic = terms.filter((t) => !FRAMING.has(t) && !FILLER.has(t));
   return topic.length ? topic : terms;
 }
 
@@ -170,6 +171,13 @@ const DIRECT: { topic: Set<string>; /** Words that narrow the topic but do not n
     answer: () => ({
       text: projects.filter((p) => p.featured).slice(0, 5).map((p) => `• **${p.title}**: ${p.tagline}`).join("\n"),
       sources: ["Projects"],
+    }),
+  },
+  {
+    topic: new Set(["stack", "tech", "technology", "technologies", "tools", "strongest", "skill", "skills"]),
+    answer: () => ({
+      text: skillGroups.map((g) => `• **${g.name}**: ${[...g.skills].sort((a, b) => b.level - a.level).slice(0, 4).map((s) => s.name).join(", ")}`).join("\n"),
+      sources: skillGroups.slice(0, 3).map((g) => `Skills: ${g.name}`),
     }),
   },
   {

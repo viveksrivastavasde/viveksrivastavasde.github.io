@@ -76,6 +76,13 @@ test("the production AI question on the home page lists systems, without demos o
   }
 });
 
+test("the tech stack and strongest skills are listed by group", () => {
+  for (const q of ["What is his tech stack?", "What is Vivek's strongest skill?", "What are his top skills?", "Which technologies does Vivek use?"]) {
+    for (const skill of ["RAG pipelines", "Node.js / Express", "React 18/19"]) assert.ok(ask(q).text.includes(skill), `${q} ${skill}`);
+  }
+  assert.match(ask("Does he have testing experience?").text, /coverage|1,650\+ automated tests/);
+});
+
 test("a longer question about the same topic still searches the profile", () => {
   assert.doesNotMatch(ask("How does the visa project score a resume?").text, /Download the PDF/);
   assert.doesNotMatch(ask("Does Vivek use GitHub Actions?").text, /code is on GitHub/);
