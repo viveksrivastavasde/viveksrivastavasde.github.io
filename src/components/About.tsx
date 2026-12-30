@@ -1,8 +1,15 @@
-import { about, person } from "@/data/profile";
+import { about, experience, person } from "@/data/profile";
 import { Section } from "./Section";
 import { Reveal, SectionHeader } from "./Reveal";
 
-const years = ["2021", "2021–25", "2025–26", "2026 —"];
+/** One label per role, oldest first like the story: "2021", "2021–25", "2026 – now". */
+const years = experience
+  .map(({ start, end }) => {
+    const from = start.slice(0, 4);
+    if (!end) return `${from} – now`;
+    return end.startsWith(from) ? from : `${from}–${end.slice(2, 4)}`;
+  })
+  .reverse();
 
 /** The career story as one row, oldest to newest, with the practical facts underneath. */
 export function About() {
