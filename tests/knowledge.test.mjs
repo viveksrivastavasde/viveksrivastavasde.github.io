@@ -67,6 +67,15 @@ test("a question about one employer is answered with the job held there", () => 
   assert.match(ask("Did Vivek win an award at BridgeNext?").text, /Award/);
 });
 
+test("the production AI question on the home page lists systems, without demos or prototypes", () => {
+  for (const q of ["What production AI systems has Vivek built?", "What has Vivek built with RAG and LLM agents?", "Does Vivek have AI experience?"]) {
+    const { text } = ask(q);
+    for (const slug of ["enterprise-rag", "langgraph-automation"]) assert.ok(text.includes(projects.find((p) => p.slug === slug).title), q);
+    assert.ok(text.includes(experience[0].company), q);
+    for (const slug of ["matchline", "rag-evaluation"]) assert.ok(!text.includes(projects.find((p) => p.slug === slug).title), q);
+  }
+});
+
 test("a longer question about the same topic still searches the profile", () => {
   assert.doesNotMatch(ask("How does the visa project score a resume?").text, /Download the PDF/);
   assert.doesNotMatch(ask("Does Vivek use GitHub Actions?").text, /code is on GitHub/);

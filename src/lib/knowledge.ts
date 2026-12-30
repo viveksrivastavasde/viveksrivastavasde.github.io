@@ -152,7 +152,19 @@ const FILLER = new Set(
 );
 
 /** Requests with one obvious answer. Used only when the question asks for nothing beyond the topic. */
-const DIRECT: { topic: Set<string>; answer: () => Answer }[] = [
+const DIRECT: { topic: Set<string>; /** Words that narrow the topic but do not name it. */ also?: Set<string>; answer: () => Answer }[] = [
+  {
+    // Only what real users have: demos and research prototypes are left out.
+    topic: new Set(["ai", "llm", "generative", "agent", "agents", "agentic"]),
+    also: new Set(["production", "rag", "system", "systems", "product", "products", "application", "applications", "app", "apps", "feature", "features", "project", "projects"]),
+    answer: () => ({
+      text: [
+        `• **${experience[0].company}** (current role): ${experience[0].summary}`,
+        ...projects.filter((p) => p.category === "ai" && p.featured && (p.confidential || p.live)).map((p) => `• **${p.title}**: ${p.tagline}${p.live ? "" : ` ${p.impact[0]}.`}`),
+      ].join("\n"),
+      sources: ["Experience", "Projects"],
+    }),
+  },
   {
     topic: new Set(["project", "projects", "portfolio"]),
     answer: () => ({
@@ -200,9 +212,9 @@ function companyAnswer(question: string, terms: Set<string>): Answer | undefined
 }
 
 function directAnswer(terms: Set<string>): Answer | undefined {
-  return DIRECT.find(({ topic }) => {
+  return DIRECT.find(({ topic, also }) => {
     const rest = [...terms].filter((t) => !topic.has(t));
-    return rest.length < terms.size && rest.every((t) => FILLER.has(t) || FRAMING.has(t) || GENERIC.has(t));
+    return rest.length < terms.size && rest.every((t) => also?.has(t) || FILLER.has(t) || FRAMING.has(t) || GENERIC.has(t));
   })?.answer();
 }
 
