@@ -95,7 +95,7 @@ const SYNONYMS: Record<string, string> = {
   study: "education", studied: "education", college: "education", university: "education", degree: "education", school: "education",
   certs: "certifications", certified: "certifications", certificates: "certifications", prizes: "awards", recognition: "awards",
   k8s: "kubernetes", js: "javascript", ts: "typescript", postgres: "postgresql", llms: "llm", genai: "generative",
-  testing: "test", tests: "test", tested: "test",
+  remotely: "remote", testing: "test", tests: "test", tested: "test",
 };
 /** Words that frame a question. Like FILLER below, they only count when nothing more specific was asked: "AWS experience" is about AWS. */
 const FRAMING = new Set("experience experienced expertise skill skills skilled worked familiar knowledge proficient strong good much many years".split(" "));
@@ -188,6 +188,20 @@ const DIRECT: { topic: Set<string>; /** Words that narrow the topic but do not n
     }),
   },
   {
+    topic: new Set(["leadership", "lead", "leads", "led", "leading", "leader", "team", "teams", "manage", "managed", "mentor", "mentored", "mentoring"]),
+    answer: () => {
+      const led = experience.flatMap((e) => {
+        const line = [e.summary, ...e.highlights].find((s) => /\b(leading|lead engineer|mentored)\b/i.test(s));
+        return line ? [`• **${e.company}**: ${line}`] : [];
+      });
+      return { text: led.join("\n"), sources: ["Experience"] };
+    },
+  },
+  {
+    topic: new Set(["industry", "industries", "sector", "sectors", "domain", "domains"]),
+    answer: () => ({ text: faq.find((f) => f.q.startsWith("How much experience"))!.a, sources: ["Experience"] }),
+  },
+  {
     topic: new Set(["resume", "cv"]),
     answer: () => ({ text: `Download the PDF: ${site.url}${person.resumePdf}\n\nOr read it online: ${site.url}/resume/`, sources: [] }),
   },
@@ -229,7 +243,7 @@ function directAnswer(terms: Set<string>): Answer | undefined {
 const GREETING = /^\W*(hi|hello|hey|good (morning|afternoon|evening)|thanks|thank you)( there| so much| a lot)?\W*$/i;
 
 /** Things recruiters ask that the profile deliberately leaves out. */
-const UNSTATED = /\b(salary|compensation|ctc|pay expectations?|day rate|notice period|start date|how soon)\b/i;
+const UNSTATED = /\b(salary|compensation|ctc|pay expectations?|day rate|notice period|start date|how soon|freelanc\w*|part[- ]time|contract (work|role|position|basis))\b|\bwhy\b.*\b(leave|left|leaving|quit)\b/i;
 const CURRENT_JOB = /\b(current|currently|present|latest|now)\b.*\b(job|role|work|working|company|employer|position|doing)\b|\b(job|role|work|working|company|employer|position|doing)\b.*\b(currently|now|today)\b/i;
 const CONTACT = /\b(e-?mail|contact|reach|phone|linkedin)\b/i;
 

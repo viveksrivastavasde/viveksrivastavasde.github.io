@@ -24,7 +24,7 @@ test("a greeting is greeted", () => {
 });
 
 test("questions the profile cannot answer are declined, without sources", () => {
-  for (const q of ["What are Vivek's salary expectations?", "What is the notice period?", "What is the weather in Paris?"]) {
+  for (const q of ["What are Vivek's salary expectations?", "What is the notice period?", "Why did Vivek leave Concentrix?", "Is Vivek open to contract work?", "Can Vivek work in Canada?", "What is the weather in Paris?"]) {
     const { text, sources } = ask(q);
     assert.match(text, /won't guess/, q);
     assert.deepEqual(sources, [], q);
@@ -83,6 +83,14 @@ test("the tech stack and strongest skills are listed by group", () => {
   assert.match(ask("Does he have testing experience?").text, /coverage|1,650\+ automated tests/);
 });
 
+test("leadership and industry questions are answered from the career history", () => {
+  for (const q of ["Has he led a team?", "What is Vivek's leadership experience?"]) {
+    assert.match(ask(q).text, /6–10 engineers/, q);
+    assert.match(ask(q).text, /6-person team/, q);
+  }
+  assert.match(ask("What industries has Vivek worked in?").text, /telecom, fintech/);
+});
+
 test("a longer question about the same topic still searches the profile", () => {
   assert.doesNotMatch(ask("How does the visa project score a resume?").text, /Download the PDF/);
   assert.doesNotMatch(ask("Does Vivek use GitHub Actions?").text, /code is on GitHub/);
@@ -97,7 +105,7 @@ test("everyday wording finds the right facts", () => {
 });
 
 test("relocation and visa questions return the reviewed answer whole", () => {
-  for (const q of ["Is Vivek open to relocation? Which countries?", "Does Vivek need a visa?"]) {
+  for (const q of ["Is Vivek open to relocation? Which countries?", "Does Vivek need a visa?", "Can Vivek work remotely?"]) {
     assert.match(ask(q).text, /visa sponsorship/, q);
   }
 });
