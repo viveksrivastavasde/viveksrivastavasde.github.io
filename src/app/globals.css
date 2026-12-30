@@ -35,6 +35,8 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  /* Keeps the page from shifting sideways when a dialog hides the scrollbar. */
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -187,7 +189,8 @@ html {
 @media (min-width: 40rem) {
   .project-dialog { margin: auto; border-radius: 1.5rem; }
 }
-body:has(.project-dialog[open]) { overflow: hidden; }
+/* The page behind an open project or the command palette stays where it was. */
+body:has(.project-dialog[open], .pop:not(.pop-panel, [hidden])) { overflow: hidden; }
 
 /* The chat and the command palette fade and settle in when `hidden` is removed, and back out when it returns. */
 .pop, .pop-panel { transition: opacity 0.2s, display 0.2s allow-discrete, translate 0.25s cubic-bezier(0.21, 0.47, 0.32, 0.98), scale 0.25s cubic-bezier(0.21, 0.47, 0.32, 0.98); }
