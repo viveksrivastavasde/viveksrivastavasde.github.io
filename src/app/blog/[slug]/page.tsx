@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { person, site } from "@/data/profile";
+import { caseStudies, person, projects, site } from "@/data/profile";
 import { getPost, getPosts } from "@/lib/blog";
 import { pageUrl, rssAlternate, socialMeta } from "@/lib/seo";
 
@@ -34,6 +34,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const at = posts.findIndex((p) => p.slug === slug);
   const newer = posts[at - 1];
   const older = at >= 0 ? posts[at + 1] : undefined;
+  const study = caseStudies.find((c) => c.post === slug);
+  const project = projects.find((p) => p.slug === study?.project);
   const breadcrumbs = {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -74,8 +76,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           {post.meta.tags.map((t) => <span key={t} className="chip">{t}</span>)}
         </div>
         <article className="prose-blog mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
+        {project && (
+          // A plain link: a full page load lets the home page open the project from its address.
+          <a href={`/#project-${project.slug}`} className="no-print card card-hover group mt-12 block p-5">
+            <span className="block font-mono text-xs text-ember">The project behind this post</span>
+            <span className="mt-2 block font-medium leading-snug transition-colors group-hover:text-ember">{project.title}</span>
+            <span className="mt-1 block text-sm text-muted">{project.tagline}</span>
+          </a>
+        )}
         {(newer || older) && (
-          <nav aria-label="More posts" className="no-print mt-16 grid gap-4 sm:grid-cols-2">
+          <nav aria-label="More posts" className="no-print mt-4 grid gap-4 sm:grid-cols-2">
             {[{ label: "Newer post", p: newer }, { label: "Older post", p: older }].map(({ label, p }) =>
               p ? (
                 <Link key={label} href={`/blog/${p.slug}`} className="card card-hover group p-5 only:sm:col-span-2">
