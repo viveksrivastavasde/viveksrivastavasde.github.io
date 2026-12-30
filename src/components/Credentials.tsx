@@ -7,9 +7,9 @@ export function Credentials() {
     <Section id="credentials">
       <SectionHeader eyebrow="Recognition" title="Awards, certifications, education." />
       <div className="grid gap-4 lg:grid-cols-3">
-        <Reveal className="card p-6 lg:col-span-2">
+        <Reveal className="card flex flex-col p-6 lg:col-span-2">
           <p className="eyebrow mb-5">Awards</p>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid flex-1 gap-3 sm:grid-cols-2">
             {awards.map((a) => (
               <li key={`${a.name}-${a.year}`} className="rounded-xl border border-line bg-bg/40 p-4">
                 <div className="flex items-baseline justify-between gap-3">
@@ -33,7 +33,7 @@ export function Credentials() {
             {certifications.map((c) => (
               <li key={c.name} className="text-sm leading-snug">
                 {c.name}
-                <span className="text-xs text-muted"> · {c.issuer}{c.year ? `, ${c.year}` : ""}</span>
+                <span className="block text-xs text-muted">{c.issuer}{c.year ? `, ${c.year}` : ""}</span>
               </li>
             ))}
           </ul>
