@@ -12,7 +12,8 @@ export type GitHubStats = {
   ok: boolean;
   publicRepos: number;
   since: string;
-  totalStars: number;
+  /** Null when the repositories could not be loaded. */
+  totalStars: number | null;
   languages: { name: string; count: number }[];
   recent: Repo[];
   contributions: { total: number; days: { date: string; count: number; level: number }[] };
@@ -88,7 +89,7 @@ export async function getGitHubStats(): Promise<GitHubStats> {
     ok: Boolean(profile && repos),
     publicRepos: profile?.public_repos ?? 160,
     since: profile?.created_at?.slice(0, 4) ?? "2018",
-    totalStars: own.reduce((n, r) => n + r.stargazers_count, 0),
+    totalStars: repos && own.reduce((n, r) => n + r.stargazers_count, 0),
     languages: [...langCount.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6),
     // The repository named after the account only holds the GitHub profile README.
     recent: own.filter((r) => r.name !== login).slice(0, 4).map(toRepo),

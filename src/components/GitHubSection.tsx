@@ -54,9 +54,9 @@ export async function GitHubSection() {
   const stats = [
     { label: "Public repositories", value: gh.publicRepos },
     { label: "Stars on my own repositories", value: gh.totalStars },
-    { label: "Contributions (12 mo)", value: gh.contributions.total || "—" },
+    { label: "Contributions (12 mo)", value: gh.contributions.total || null },
     { label: "On GitHub since", value: gh.since },
-  ];
+  ].filter((s) => s.value !== null); // A figure that could not be loaded is left out, not shown as zero.
 
   return (
     <Section id="github">
@@ -96,6 +96,7 @@ export async function GitHubSection() {
         </Reveal>
       )}
 
+      {gh.recent.length > 0 && (
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.6fr]">
         <Reveal className="card p-6">
           <p className="mb-5 text-sm font-medium">Languages across repositories</p>
@@ -141,6 +142,7 @@ export async function GitHubSection() {
           </ul>
         </Reveal>
       </div>
+      )}
 
       {/* Coding profile dashboard */}
       <div id="coding" className="mt-4">
