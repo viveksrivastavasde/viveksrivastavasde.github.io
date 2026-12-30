@@ -232,6 +232,19 @@ body:has(.project-dialog[open], .pop:not(.pop-panel, [hidden])) { overflow: hidd
     details[open]::details-content { height: auto; }
   }
 }
+/* An ember line marks the section being read; brightness alone is easy to miss. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.75rem 0.25rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-ember);
+  scale: 0 1;
+  transition: scale 0.3s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+.nav-link[aria-current]::after { scale: 1 1; }
+
 .more-icon { transition: rotate 0.25s; }
 .more[open] .more-icon { rotate: 45deg; }
 

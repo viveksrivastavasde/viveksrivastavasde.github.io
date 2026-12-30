@@ -94,7 +94,7 @@ export function Nav() {
               <Link
                 href={l.href}
                 aria-current={current(l.href)}
-                className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current]:text-fg"
+                className="nav-link relative rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current]:text-fg"
               >
                 {l.label}
               </Link>
